@@ -20,16 +20,26 @@ function out = ecc327_recreate_rev1(opts)
 %   P.452-18 (nicklasorte/matlab_itu_p452) stands in for the P.452-16 the
 %   report used; P.2108-1 (nicklasorte/itu_p2108) for P.2108-0.
 %
-%   Name-value options: n_az (surface azimuth samples, 361), r_max_km
+%   Name-value options: n_az (surface azimuth samples, 721), r_max_km
 %   (surface radius limit, 2), clutter_p (FS clutter percentages,
-%   [1 10 50 90]).
+%   [1 10 50 90]), fss_noise ("kTe" default or "kT0F").
+%
+%   Noise convention. Table 14 prints the FS criterion as -130 dBm/MHz
+%   "including 4 dB NF", that is N = k T0 F B (-174 + 60 + NF). The FSS
+%   figures (42 and 43) print only NF. With N = k T0 F B, the 9 m dish
+%   exceeds nowhere beyond 5 m; with the receiver excess noise
+%   N = k T0 (F - 1) B ("kTe"), the circle and peak radii come out at
+%   34.6 m against the published 34 m. "kTe" is therefore the default for
+%   the FSS rows. This is a diagnosis from the published numbers, not a
+%   statement in the report; the 1.2 m dish isn't reproduced by either.
 %
 %   Sources: ECC Report 327 (October 2021), https://docdb.cept.org/download/3511,
 %   Tables 13 and 14 (pages 42-44) and Figures 42-43 (page 72).
 arguments
-    opts.n_az (1,1) double {mustBeInteger, mustBePositive} = 361
+    opts.n_az (1,1) double {mustBeInteger, mustBePositive} = 721
     opts.r_max_km (1,1) double {mustBePositive} = 2
     opts.clutter_p (1,:) double = [1 10 50 90]
+    opts.fss_noise (1,1) string {mustBeMember(opts.fss_noise, ["kTe", "kT0F"])} = "kTe"
 end
 dt = 5;                                       % ECC 327 Table 13: UWB down-tilt mitigation, dB
 eirp = -41.3;                                 % ECC 327 Table 13, dBm/MHz
@@ -61,10 +71,15 @@ pub_los = [5356 25386]; pub_nlos = [326 1428];                  % "Main beam <->
 pub_circle = [6 34]; pub_peak = [156 34];                       % "Circle radius" and "Peak radius", metres
 rows = cell(numel(dish), 1);
 % Loss table for the surface evaluation (line of sight, no clutter, as the published radii)
-r_tab = logspace(log10(0.005), log10(opts.r_max_km), 120);
+r_tab = logspace(log10(0.003), log10(opts.r_max_km), 400);
 L_tab = p452_smooth_earth_rev1(r_tab, h_tx, h_rx, f_ghz, 20);
 for k = 1:numel(dish)
-    i_ant_main = noise(nf(k)) + in_dB - gmax(k) + feeder;
+    if opts.fss_noise == "kTe"
+        n_k = -174 + 60 + 10 * log10(10^(nf(k) / 10) - 1);   % k T0 (F-1) B, dBm/MHz
+    else
+        n_k = noise(nf(k));
+    end
+    i_ant_main = n_k + in_dB - gmax(k) + feeder;
     a_req_k = eirp - i_ant_main;
     l_prop_k = a_req_k - dt;
     lf = @(d) p452_smooth_earth_rev1(d, h_tx, h_rx, f_ghz, 20);
@@ -81,12 +96,12 @@ for k = 1:numel(dish)
     phi = acosd(min(max(cphi, -1), 1));
     g = rr_ap7_gain_rev1(phi, dish(k), 1000 * f_ghz, gmax(k));
     i_rx = eirp - dt - repmat(L_tab, numel(az), 1) + g - feeder;
-    exceed = i_rx > noise(nf(k)) + in_dB;
+    exceed = i_rx > n_k + in_dB;
     r_max_by_az = max(R .* exceed, [], 2);                                 % farthest exceeding radius per azimuth
-    rows{k} = table(string(dish(k)) + " m", gmax(k), a_req_k, l_prop_k, ...
+    rows{k} = table(string(dish(k)) + " m", opts.fss_noise, n_k, gmax(k), a_req_k, l_prop_k, ...
         1000 * d_los, pub_los(k), l_at_pub, 1000 * d_nlos, pub_nlos(k), ...
         1000 * min(r_max_by_az), pub_circle(k), 1000 * max(r_max_by_az), pub_peak(k), ...
-        'VariableNames', {'dish', 'gmax_dBi', 'required_attenuation_dB', 'propagation_loss_dB', ...
+        'VariableNames', {'dish', 'noise_model', 'noise_dBm_MHz', 'gmax_dBi', 'required_attenuation_dB', 'propagation_loss_dB', ...
         'los_recreated_m', 'los_published_m', 'p452_loss_at_published_los_dB', ...
         'nlos_recreated_m', 'nlos_published_m', 'circle_recreated_m', 'circle_published_m', ...
         'peak_recreated_m', 'peak_published_m'});

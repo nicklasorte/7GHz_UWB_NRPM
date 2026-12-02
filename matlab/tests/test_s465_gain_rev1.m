@@ -34,7 +34,11 @@ classdef test_s465_gain_rev1 < matlab.unittest.TestCase
             phi = 0:0.01:180;
             g = s465_gain_rev1(phi, 3, 7500, 0.6);
             tc.verifyLessThanOrEqual(g, s465_gain_rev1(0, 3, 7500, 0.6) + 1e-12);
-            tc.verifyTrue(all(g(2:end) <= g(1:end-1) + 1e-12));   % non-increasing; compared directly, not via diff
+            % S.465-6 itself steps up 0.03 dB at 48 deg: 32 - 25*log10(48) = -10.03 dBi, then -10 dBi.
+            lo = phi < 48;
+            gl = g(lo);
+            tc.verifyTrue(all(gl(2:end) <= gl(1:end-1) + 1e-12));   % non-increasing below 48 deg; compared directly, not via diff
+            tc.verifyEqual(g(~lo), -10 * ones(1, nnz(~lo)), 'AbsTol', 1e-12);
         end
 
         function rejects_bad_angle(tc)
