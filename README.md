@@ -86,3 +86,9 @@ The 10 figures in Working Paper Rev 1.1 are in `docs/figures/viz/` (PNG, PDF, al
 - MATLAB figures 3, 4, and 5: `matlab -batch "run('matlab/viz/run_all_viz_rev1.m')"`. Requires `itu_p528` cloned next to this repository.
 
 Every figure reads its numbers from `docs/bridge_results/`, written by `matlab/example_bridge_rev1.m`.
+
+## Paper 2: FSS earth stations and fixed P-P links (DoW concerns)
+
+- Plan: `docs/plan_dow_fss_fs_rev0.md`. Working paper: `docs/working_paper_uwb_fs_fss_rev0.md` and `.docx`.
+- ECC recreation: `matlab -batch "run('matlab/ecc/example_ecc_recreate_rev1.m')"`, writing `docs/ecc_recreate/`. Requires `nicklasorte/matlab_itu_p452` (set `MATLAB_P452_DIR` and `MATLAB_P452_ITM_DIR`) and `itu_p2108` next to this repository.
+- Crossing figures: `matlab/viz/viz11_fs_crossing_rev1.m` (fixed link) and `matlab/viz/viz12_fss_crossing_rev1.m` (FSS earth station), writing `docs/dow_results/` and `docs/figures/viz/`.

@@ -263,6 +263,14 @@ Patterns, channel power, and the P.528 tables are independent, so they run in pa
 - Data gap: federal FS link locations, heights, and gains aren't public. The model uses ITU ranges and synthetic links.
 - Data gap: no public drone UWB transmit duty cycle. The plan carries over paper 1's citation table (0.006%-5%, NPRM 1%).
 
+## Citations to the ECC reports
+
+The working paper carries these as footnotes; the code that reproduces them is `matlab/ecc/`.
+
+- **ECC Report 251 (April 29, 2016).** FS criteria: section 2.1.1 (I/N −20 dB for 20% of the time; I/N +19 dB for 0.00045% of the time, from ITU-R SF.1650). Event duration: section 2.1.2, Table 1 (1.7 s at 200 km/h). Inputs: section 2.1.5, Table 2 (6.77 GHz, N −109 dBm/MHz, G 45 dBi, two devices, 10 dB aircraft screening, 6 dB blocking). Distances: section 2.1.5.1 (0.153 km in motion, 13.627 km stationary). https://docdb.cept.org/download/1267
+- **ECC Report 327 (October 1, 2021).** FS criteria: section 4.1.2 (I/N −20 dB for 20%; +19 dB for 4.5 × 10⁻⁵ %). FS parameters: Tables 8 and 9 (heights 15-110 m, mode 55 m). Link lengths: section 4.1.4. Propagation: section 5.2.1.2 (P.452 at 20% time, P.2108, P.2109). MCL inputs and results: Tables 13 and 14 (pages 42-44; LoS 11,226 m). FSS parameters: section 5.3.1.1 and Table 37 (dish 1.2-9 m, 71-150 K, 10° uptilt, 25 m, 2 dB loss, 7575 MHz). FSS results: Figures 42 and 43 (page 72; 156 m with vertical geometry, 25,386 m LoS for 9 m). FSS Monte Carlo inputs: Table 38 (S.465-6 pattern; short-term I/N −1.33 dB for 0.005%). https://docdb.cept.org/download/3511
+- **ECC Report 64 (2005).** FS criteria: Annex 1 (I/N −20 dB RMS in 1 MHz; I_peak/N +5 dB in 50 MHz). https://docdb.cept.org/download/359
+
 ## Sources
 
 - ECC Report 251, "The impact of UWB applications on board aircraft in the band 6-8.5 GHz on FS links used around airports and on EESS earth stations" (April 2016). https://docdb.cept.org/download/1267
