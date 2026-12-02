@@ -38,6 +38,6 @@ cos_phi = (dx * b(1) + dy * b(2) + dz * b(3)) ./ slant_m;
 phi_deg = acosd(min(max(cos_phi, -1), 1));
 lambda_m = 299.792458 / rx.f_MHz;
 L_fs = fspl(slant_m, lambda_m);
-g = feval(gain_fn, phi_deg);
+g = feval(gain_fn, phi_deg); %#ok<FVAL> feval keeps the handle callable inside parfor (matlab-builtin-first rule)
 i_dBm = budget.eirp_dBm - budget.pol_dB - budget.feeder_dB + g - L_fs;
 end
