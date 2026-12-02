@@ -27,10 +27,11 @@ thr_long = p.fs.n_dBm_MHz + p.fs.in_long_dB;
 thr_short = p.fs.n_dBm_MHz + p.fs.in_short_dB;
 in_of = @(i) i - p.fs.n_dBm_MHz;
 
-% Crossings: north-to-south tracks across the link
-x_cross = [0.15 2 8 2];
-h_cross = [p.fs.h_m p.fs.h_m p.fs.h_m p.drone.h_max_m];
-lab = ["150 m out, 55 m high", "2 km out, 55 m high", "8 km out, 55 m high", "2 km out, 400 ft"];
+% Crossings: north-to-south tracks across the link, on the beam centreline or at 400 ft
+h_bore = @(xk) p.fs.h_m + 1000 * xk * tand(rx.el_deg) + (1000 * xk).^2 / (2000 * ae_km);   % boresight height above ground
+x_cross = [0.08 2 6 2];
+h_cross = [h_bore(0.08) h_bore(2) h_bore(6) p.drone.h_max_m];
+lab = ["80 m out, in the beam", "2 km out, in the beam", "6 km out, in the beam", "2 km out, at 400 ft"];
 t = -60:0.05:60;                                    % s
 y = -p.drone.speed_mps * t / 1000;                  % km, north to south
 n_c = numel(x_cross);
@@ -54,7 +55,7 @@ xs = linspace(0.02, 12, 1200); zs = linspace(0, 160, 641);
 I_side = fixed_victim_interference_rev1(rx, XS, zeros(size(XS)), ZS, gain_fn, budget);
 xp = linspace(0.02, 12, 1200); yp = linspace(-0.25, 0.25, 501);
 [XP, YP] = meshgrid(xp, yp);
-I_plan = fixed_victim_interference_rev1(rx, XP, YP, p.fs.h_m * ones(size(XP)), gain_fn, budget);
+I_plan = fixed_victim_interference_rev1(rx, XP, YP, h_bore(XP), gain_fn, budget);   % drone at the beam height for each distance
 far_long = max(XP(I_plan > thr_long)); far_short = max(XP(I_plan > thr_short));
 w2 = 1000 * (max(YP(I_plan > thr_long & abs(XP - 2) < 0.006)) - min(YP(I_plan > thr_long & abs(XP - 2) < 0.006)));
 fprintf('Long-term region along the beam out to %.1f km (plot limit 12 km); width at 2 km %.0f m; short-term out to %.2f km.\n', ...
@@ -86,7 +87,7 @@ end
 plot(ax2, 0, 0, '^', 'MarkerFaceColor', c.text, 'MarkerEdgeColor', c.text);
 xlim(ax2, [0 12]); ylim(ax2, [-250 250]);
 xlabel(ax2, 'Distance from the receiver along the link (km)'); ylabel(ax2, 'Across the link (m)');
-title(ax2, '(b) Plan view at 55 m: drone tracks cross the beam', 'FontWeight', 'normal', 'FontSize', 10);
+title(ax2, '(b) Plan view at beam height: drone tracks cross the beam', 'FontWeight', 'normal', 'FontSize', 10);
 set(ax2, 'FontName', c.font, 'FontSize', 9, 'XColor', c.text, 'YColor', c.text, 'Layer', 'top'); box(ax2, 'off');
 % (c) I/N against time
 ax3 = axes(fig, 'Position', [0.56 0.15 0.40 0.55]); hold(ax3, 'on');
@@ -107,9 +108,9 @@ title(ax3, '(c) I/N as the drone crosses', 'FontWeight', 'normal', 'FontSize', 1
 set(ax3, 'FontName', c.font, 'FontSize', 9, 'XColor', c.text, 'YColor', c.text); box(ax3, 'off');
 
 viz_page_rev1(fig, ...
-    sprintf("A drone crossing a fixed link at its antenna height is above the long-term criterion for %.0f s at 2 km; at 400 ft it misses the beam", dur_long(2)), ...
+    sprintf("A drone crossing a fixed link in its beam is above the long-term criterion for %.0f s at 2 km; at 400 ft it passes over the beam", dur_long(2)), ...
     sprintf("Generic 40 km link over smooth earth, both ends 55 m high, CommScope VHLP6-7W 1.8 m antenna (40.1 dBi, ITU-R F.699 envelope), all-outdoor radio, N = -109 dBm/MHz, 7400 MHz. One drone, channel 8 UWB at -41.3 dBm/MHz, 15 mph, free-space loss. Blue: I/N above -20 dB; purple: above +19 dB."), ...
     "Source: nicklasorte/7GHz_UWB_NRPM, matlab/viz/viz11_fs_crossing_rev1.m; criteria from ITU-R F.758-8 Table 4 and ECC Report 251 sec. 2.1.1; antenna from the CommScope VHLP6-7W datasheet.", ...
-    sprintf("Three panels for a drone crossing a fixed point-to-point link. Side and plan views show the region where one drone exceeds the long-term criterion following the beam at 55 m height out past 12 km. I/N against time: at 150 m the drone exceeds the short-term criterion for %.0f s; at 2 km and 55 m it exceeds the long-term criterion for %.0f s; at 2 km and 400 ft it stays below.", dur_short(1), dur_long(2)), ...
+    sprintf("Three panels for a drone crossing a fixed point-to-point link. Side and plan views show the region where one drone exceeds the long-term criterion following the beam near 55 m height out to about %.1f km. I/N against time: at 80 m the drone exceeds the short-term criterion for %.1f s; at 2 km in the beam it exceeds the long-term criterion for %.0f s; at 2 km and 400 ft it stays below.", far_long, dur_short(1), dur_long(2)), ...
     "viz11_fs_crossing", out_dir);
 close(fig);
