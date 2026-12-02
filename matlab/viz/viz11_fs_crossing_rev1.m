@@ -57,6 +57,9 @@ xp = linspace(0.02, 12, 1200); yp = linspace(-0.25, 0.25, 501);
 [XP, YP] = meshgrid(xp, yp);
 I_plan = fixed_victim_interference_rev1(rx, XP, YP, h_bore(XP), gain_fn, budget);   % drone at the beam height for each distance
 far_long = max(XP(I_plan > thr_long)); far_short = max(XP(I_plan > thr_short));
+band = I_side > thr_long & ZS >= p.drone.h_max_m - 1 & ZS <= p.drone.h_max_m;   % region touches the 400 ft ceiling
+x_ceil = [min(XS(band)) max(XS(band))];
+fprintf('Long-term region reaches the 400 ft ceiling from %.1f km to %.1f km.\n', x_ceil(1), x_ceil(2));
 w2 = 1000 * (max(YP(I_plan > thr_long & abs(XP - 2) < 0.006)) - min(YP(I_plan > thr_long & abs(XP - 2) < 0.006)));
 fprintf('Long-term region along the beam out to %.1f km (plot limit 12 km); width at 2 km %.0f m; short-term out to %.2f km.\n', ...
     far_long, w2, far_short);
@@ -74,7 +77,7 @@ text(ax1, 11.8, p.drone.h_max_m + 8, 'Part 107 ceiling, 400 ft', 'HorizontalAlig
 text(ax1, 0.3, p.fs.h_m + 22, 'Receiver, 55 m', 'FontName', c.font, 'FontSize', 9, 'Color', c.text);
 xlim(ax1, [0 12]); ylim(ax1, [0 160]);
 xlabel(ax1, 'Distance from the receiver along the link (km)'); ylabel(ax1, 'Height (m)');
-title(ax1, '(a) Side view: the beam runs at drone height', 'FontWeight', 'normal', 'FontSize', 10);
+title(ax1, '(a) Side view: the beam runs at drone height (vertical scale exaggerated)', 'FontWeight', 'normal', 'FontSize', 10);
 set(ax1, 'FontName', c.font, 'FontSize', 9, 'XColor', c.text, 'YColor', c.text, 'Layer', 'top'); box(ax1, 'off');
 % (b) plan view at 55 m
 ax2 = axes(fig, 'Position', [0.07 0.15 0.40 0.24]); hold(ax2, 'on');
@@ -82,7 +85,7 @@ contourf(ax2, XP, 1000 * YP, double(I_plan > thr_long), [0.5 0.5], 'FaceColor', 
 contourf(ax2, XP, 1000 * YP, double(I_plan > thr_short), [0.5 0.5], 'FaceColor', c.alert, 'LineColor', 'none');
 for k = 1:3
     plot(ax2, [x_cross(k) x_cross(k)], [250 -250], '--', 'Color', c.text, 'LineWidth', 1);
-    text(ax2, x_cross(k) + 0.12, 200, lab(k), 'FontName', c.font, 'FontSize', 8.5, 'Color', c.text);
+    text(ax2, x_cross(k) + 0.12, 220 - 40 * (k - 1), lab(k), 'FontName', c.font, 'FontSize', 8.5, 'Color', c.text);
 end
 plot(ax2, 0, 0, '^', 'MarkerFaceColor', c.text, 'MarkerEdgeColor', c.text);
 xlim(ax2, [0 12]); ylim(ax2, [-250 250]);
@@ -92,10 +95,10 @@ set(ax2, 'FontName', c.font, 'FontSize', 9, 'XColor', c.text, 'YColor', c.text, 
 % (c) I/N against time
 ax3 = axes(fig, 'Position', [0.56 0.15 0.40 0.55]); hold(ax3, 'on');
 cols = [c.alert; c.accent; c.text; c.context];
+y_lab = label_positions_rev1(in_peak, 5);          % spread labels at least 5 dB apart
 for k = 1:n_c
     plot(ax3, t, in_dB(k, :), '-', 'Color', cols(k, :), 'LineWidth', 1.8);
-    [~, im] = max(in_dB(k, :));
-    text(ax3, t(im) + 2, in_dB(k, im), sprintf('%s: %.0f s above -20 dB', lab(k), dur_long(k)), ...
+    text(ax3, 12, y_lab(k), sprintf('%s: %.0f s above -20 dB', lab(k), dur_long(k)), ...
         'FontName', c.font, 'FontSize', 8.5, 'Color', cols(k, :), 'FontWeight', 'bold');
 end
 yline(ax3, p.fs.in_long_dB, '--', 'Color', c.text);
@@ -108,9 +111,10 @@ title(ax3, '(c) I/N as the drone crosses', 'FontWeight', 'normal', 'FontSize', 1
 set(ax3, 'FontName', c.font, 'FontSize', 9, 'XColor', c.text, 'YColor', c.text); box(ax3, 'off');
 
 viz_page_rev1(fig, ...
-    sprintf("A drone crossing a fixed link in its beam is above the long-term criterion for %.0f s at 2 km; at 400 ft it passes over the beam", dur_long(2)), ...
+    sprintf("A drone crossing a fixed link's beam is above the long-term criterion for %.0f-%.0f s, and from %.1f to %.1f km out the beam fills the whole drone band", ...
+        min(dur_long(1:3)), max(dur_long(1:3)), x_ceil(1), x_ceil(2)), ...
     sprintf("Generic 40 km link over smooth earth, both ends 55 m high, CommScope VHLP6-7W 1.8 m antenna (40.1 dBi, ITU-R F.699 envelope), all-outdoor radio, N = -109 dBm/MHz, 7400 MHz. One drone, channel 8 UWB at -41.3 dBm/MHz, 15 mph, free-space loss. Blue: I/N above -20 dB; purple: above +19 dB."), ...
     "Source: nicklasorte/7GHz_UWB_NRPM, matlab/viz/viz11_fs_crossing_rev1.m; criteria from ITU-R F.758-8 Table 4 and ECC Report 251 sec. 2.1.1; antenna from the CommScope VHLP6-7W datasheet.", ...
-    sprintf("Three panels for a drone crossing a fixed point-to-point link. Side and plan views show the region where one drone exceeds the long-term criterion following the beam near 55 m height out to about %.1f km. I/N against time: at 80 m the drone exceeds the short-term criterion for %.1f s; at 2 km in the beam it exceeds the long-term criterion for %.0f s; at 2 km and 400 ft it stays below.", far_long, dur_short(1), dur_long(2)), ...
+    sprintf("Three panels for a drone crossing a fixed point-to-point link. Side and plan views show the region where one drone exceeds the long-term criterion following the beam near 55 m height out to about %.1f km. The region reaches the 400 ft ceiling from %.1f to %.1f km. I/N against time: at 80 m the drone exceeds the short-term criterion for %.1f s; at 2 km in the beam it exceeds the long-term criterion for %.0f s; at 2 km and 400 ft it stays below.", far_long, x_ceil(1), x_ceil(2), dur_short(1), dur_long(2)), ...
     "viz11_fs_crossing", out_dir);
 close(fig);
