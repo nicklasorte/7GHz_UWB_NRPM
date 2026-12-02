@@ -1,0 +1,5 @@
+crossing,x_km,h_m,peak_IN_dB,s_above_long_term,s_above_short_term
+"80 m out, in the beam",0.08,54.8120228822289,19.9057585694496,10.65,0.15
+"2 km out, in the beam",2,50.526596227753,-8.05304160399119,16.25,0
+"6 km out, in the beam",6,42.9924397584434,-17.5954666983844,21.85,0
+"2 km out, at 400 ft",2,121.92,-21.4425901041144,0,0

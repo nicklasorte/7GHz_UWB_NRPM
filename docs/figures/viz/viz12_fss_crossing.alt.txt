@@ -1,0 +1,1 @@
+Three panels for a drone crossing the pointing azimuth of an FSS earth station. The region where one drone exceeds the long-term criterion follows the beam up and leaves the 400 ft band at about 550 m. At that point a crossing at 15 mph is above the long-term criterion for 21 s; 1.5 km out at 400 ft the drone stays below.
