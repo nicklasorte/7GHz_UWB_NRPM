@@ -20,9 +20,15 @@ function out = ldpc_pulsed_dvbs2_rev1(interf, esn0_dB, scale_dB, opts)
 %     received power exceeds the frame's mean received power by this many
 %     dB), seed (1).
 %
-%   The demodulator computes Gaussian LLRs with the total mean noise
-%   (thermal plus interference), as a receiver that estimates its noise
-%   from the signal would. The DVB-S2 BCH outer code is not modeled: it
+%     noise_est ("total": the LLRs use thermal noise plus the mean
+%     interference power over the symbols that are decoded, as a receiver
+%     that estimates its noise from the signal would; "thermal": the LLRs
+%     use thermal noise only, as a receiver that tracks the noise floor
+%     between pulses would). Sparse strong pulses inflate a "total"
+%     estimate and shrink every LLR; a "thermal" estimate leaves the hit
+%     symbols with large, wrong LLRs. The two bracket real estimators.
+%
+%   The DVB-S2 BCH outer code is not modeled: it
 %   corrects up to 8-12 bit errors per frame and removes the LDPC error
 %   floor, so post-LDPC BER here is before BCH and FER is conservative.
 %   QPSK has no DVB-S2 bit interleaver. Reference: EN 302 307-1 Table 13,
@@ -40,6 +46,7 @@ arguments
     opts.n_frames (1,1) double {mustBeInteger, mustBePositive} = 20
     opts.max_iter (1,1) double {mustBeInteger, mustBePositive} = 50
     opts.blank_dB (1,1) double = Inf
+    opts.noise_est (1,1) string {mustBeMember(opts.noise_est, ["total", "thermal"])} = "total"
     opts.seed (1,1) double = 1
 end
 if ~ismember(interf.type, ["pulse", "wave", "gauss"])
@@ -75,18 +82,23 @@ for k = 1:numel(scale_dB)
             on = abs(i_t).^2 > 10 * mean(abs(i_t).^2);
     end
     y = sym + w + i_t;
-    n_tot = n0 + mean(abs(i_t).^2);                           % noise variance a noise estimator would report
-    llr = zeros(2 * ns, 1);
-    llr(1:2:end) = 2 * sqrt(2) * real(y) / n_tot;             % log(P(0)/P(1)), Gaussian noise assumed
-    llr(2:2:end) = 2 * sqrt(2) * imag(y) / n_tot;
-    hard_pre = llr < 0;
     blanked = false(ns, 1);
     if isfinite(opts.blank_dB)
         p_y = abs(reshape(y, [], opts.n_frames)).^2;
         blanked = reshape(p_y > 10^(opts.blank_dB / 10) * mean(p_y, 1), [], 1);
-        llr(2 * find(blanked) - 1) = 0;                       % erase both bits of a blanked symbol
-        llr(2 * find(blanked)) = 0;
     end
+    switch opts.noise_est
+        case "total"
+            n_est = n0 + mean(abs(i_t(~blanked)).^2);        % thermal plus interference on the symbols decoded
+        case "thermal"
+            n_est = n0;                                       % receiver tracks the noise floor between pulses
+    end
+    llr = zeros(2 * ns, 1);
+    llr(1:2:end) = 2 * sqrt(2) * real(y) / n_est;             % log(P(0)/P(1)), Gaussian noise assumed
+    llr(2:2:end) = 2 * sqrt(2) * imag(y) / n_est;
+    hard_pre = llr < 0;
+    llr(2 * find(blanked) - 1) = 0;                           % erase both bits of a blanked symbol
+    llr(2 * find(blanked)) = 0;
     [dbits, n_it] = ldpcDecode(reshape(llr, N, opts.n_frames), dec, opts.max_iter);
     err = dbits ~= msg;
     out.level_dB(k) = scale_dB(k);
