@@ -34,9 +34,10 @@ ae_km = p.geo.k_factor * p.geo.re_km;
 rx = struct('h_m', p.fs.h_m, 'az_deg', 90, 'el_deg', -rad2deg(p.fs.link_km / (2 * ae_km)), ...
     'f_MHz', p.fs.f_MHz, 'k_factor', p.geo.k_factor, 're_km', p.geo.re_km);
 ub = struct('eirp_dBm', p.uwb.eirp_dBm_MHz, 'pol_dB', 0, 'feeder_dB', p.fs.feeder_dB);
-X = x_km + 0 * y_m + 0 * h_m;
-Y = y_m + 0 * x_km + 0 * h_m;
-H = h_m + 0 * x_km + 0 * y_m;
+z = zeros(size(x_km)) + zeros(size(y_m)) + zeros(size(h_m));   % expanded shape; 0*h_m would carry NaN
+X = x_km + z;
+Y = y_m + z;
+H = h_m + z;
 on = isnan(H);
 H(on) = p.fs.h_m + 1000 * X(on) * tand(rx.el_deg) + (1000 * X(on)).^2 / (2000 * ae_km);
 [i_dBm, phi, sl] = fixed_victim_interference_rev1(rx, X, Y / 1000, H, gain_fn, ub);
