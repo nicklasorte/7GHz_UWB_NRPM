@@ -1,1 +1,1 @@
-Two plan-view maps of single-device I/N. Exceedance is confined to the area close to each receiver where no clutter loss applies: 0.00 percent of the 20 km square around the fixed link and 0.1 percent of the 4 km square around the FSS earth station.
+Two plan-view maps of single-device I/N. Around the fixed link the peak is -27.2 dB, on the link azimuth close in; around the FSS earth station I/N reaches -20 dB only within 164 m of the dish.
