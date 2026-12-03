@@ -1,0 +1,1 @@
+Cumulative distributions of aggregate I/N for three populations under two short-path rules, with criterion lines. Fixed link, long-term (20% of time): the worst case (Indoor, traditional) sits at the criterion with no clutter loss within 250 m, and 7.2 dB below it with the 0.25 km loss held.

@@ -1,0 +1,1 @@
+At 2 km a drone flying in the fixed link's beam is 42 dB stronger than a phone on the ground: the drone, not the phone, is what the limits need to manage

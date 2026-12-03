@@ -1,0 +1,1 @@
+Step lines of worst-case I/N as assumptions change cumulatively. Satellite dish: -15.7 dB to -41.7 dB. Fixed link: -20.0 dB to -41.3 dB.

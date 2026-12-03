@@ -1,0 +1,1 @@
+Paired bars of margin for seven limits under two short-path rules. With no clutter loss within 250 m, 1 limit is exceeded (the satellite dish's -20 dB everyday limit, by 4.3 dB); with the 0.25 km loss held, all seven have at least 7.2 dB of room.

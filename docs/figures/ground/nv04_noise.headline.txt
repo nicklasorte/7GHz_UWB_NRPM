@@ -1,0 +1,1 @@
+Even the worst ground case raises the satellite dish's noise floor by 0.12 dB, about 3%, for 20% of the time

@@ -1,0 +1,1 @@
+FSS earth station, long-term (20% of time): the worst case (Indoor, traditional) exceeds the -20 dB criterion by 4.3 dB with no clutter loss within 250 m, and is 9.5 dB below it with the 0.25 km loss held; all are 5.2 dB below the -10.5 dB criterion

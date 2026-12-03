@@ -1,0 +1,1 @@
+Four lines of I/N against distance. At 2 km: drone in the beam -8.1 dB, drone at 122 m -21.4 dB, phone outdoors -50.4 dB, phone indoors -67.8 dB.

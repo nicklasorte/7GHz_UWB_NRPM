@@ -1,0 +1,1 @@
+Sorted bars of the percentage of layouts over the limit. 8 of 12 cases have none; the highest is 84.0% (Satellite dish, indoor devices (cautious)).

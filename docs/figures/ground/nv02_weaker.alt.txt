@@ -1,0 +1,1 @@
+Three bars of loss in dB with plain equivalents: distance 110 dB, clutter 32 dB (1,600 times), building wall 18 dB.
