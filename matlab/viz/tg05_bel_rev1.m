@@ -17,7 +17,9 @@ for q = 1:2
     [~, i] = min(abs(pb - 0.5));
     for k = 1:4
         plot(ax, B(:, k), pb, st(k), 'Color', cl(k, :), 'LineWidth', 1.8);
-        text(ax, B(i, k) + 1, 0.5 + 0.06 * (k - 2.5), lb(k), 'FontName', c.font, 'FontSize', 10, 'Color', cl(k, :), 'FontWeight', 'bold');
+        yk = 0.32 - 0.06 * (k - 1);   % key block in the empty lower right
+        plot(ax, [57 62], [yk yk], st(k), 'Color', cl(k, :), 'LineWidth', 1.8);
+        text(ax, 63, yk, lb(k), 'FontName', c.font, 'FontSize', 10, 'Color', cl(k, :), 'FontWeight', 'bold');
     end
     yline(ax, 0.5, ':', 'Color', c.text); xlim(ax, [0 80]); ylim(ax, [0 1]);
     hl = sprintf("Indoor devices lose a median %.0f dB getting out of a traditional building and %.0f dB from a thermally efficient one at the %s's frequency, with a wide spread", B(i, 1), B(i, 3), nml(q));

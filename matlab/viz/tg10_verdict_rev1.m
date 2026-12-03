@@ -37,7 +37,7 @@ for q = 1:2
     xline(ax3, 10, ':', '10 dB', 'Color', c.text, 'FontName', c.font, 'FontSize', 8, 'LabelVerticalAlignment', 'bottom');
     xline(ax3, 20, ':', '20 dB', 'Color', c.text, 'FontName', c.font, 'FontSize', 8, 'LabelVerticalAlignment', 'bottom');
     set(ax3, 'YTick', 1:height(Cq), 'YTickLabel', Cq.criterion, 'YDir', 'reverse', 'FontSize', 9); ylim(ax3, [0.4 height(Cq) + 0.6]); xlim(ax3, [-8 45]);
-    text(ax3, 24, height(Cq) + 0.45, sprintf('Blue: no clutter < 0.25 km\nGray: 0.25 km loss held'), 'FontName', c.font, 'FontSize', 8.5, 'Color', c.text, 'VerticalAlignment', 'top');
+    text(ax3, 22, 0.45, sprintf('Blue: no clutter < 0.25 km\nGray: 0.25 km loss held'), 'FontName', c.font, 'FontSize', 8.5, 'Color', c.text, 'VerticalAlignment', 'top');
     hl = sprintf("Two assumptions decide the %s's worst case: holding the 0.25 km clutter loss lowers it by %.1f dB, and counting densities as totals lowers it by %.1f dB", nml(q), -hd, -dd);
     tg_page_rev1(fig, hl, ...
         sprintf("Step 10, %s. (a) One-at-a-time changes to the 97.5th-percentile long-term aggregate for indoor traditional devices with no clutter loss inside 0.25 km. (b) Margin of the worst population to each criterion, both short-path rules.", nml(q)), ...

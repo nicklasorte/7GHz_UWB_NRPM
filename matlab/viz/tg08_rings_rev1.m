@@ -13,8 +13,9 @@ for q = 1:2
             st = "-"; if s == "hold", st = "--"; end
             semilogx(ax, r.radius_km, r.cumulative_share, st, 'Color', col, 'LineWidth', 2);
             lab = pl(k) + ", no clutter < 0.25 km"; if s == "hold", lab = pl(k) + ", 0.25 km loss held"; end
-            [~, i5] = min(abs(r.radius_km - 40));
-            text(ax, 45, r.cumulative_share(i5) - 0.03 * (s == "hold") + 0.03 * (k == 1) - 0.02, lab, 'FontName', c.font, 'FontSize', 9, 'Color', col, 'FontWeight', 'bold');
+            yk = 0.62 - 0.06 * (2 * (k - 1) + (s == "hold"));   % key block in the empty middle of the plot
+            semilogx(ax, [0.35 0.55], [yk yk], st, 'Color', col, 'LineWidth', 2);
+            text(ax, 0.6, yk, lab, 'FontName', c.font, 'FontSize', 10, 'Color', col, 'FontWeight', 'bold');
         end
     end
     xline(ax, 0.25, ':', '0.25 km', 'Color', c.text, 'FontName', c.font, 'FontSize', 9);
