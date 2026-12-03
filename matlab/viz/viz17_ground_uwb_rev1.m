@@ -27,7 +27,7 @@ pos = [0.07 0.15 0.26 0.55; 0.39 0.15 0.26 0.55];
 for q = 1:2
     ax = axes(fig, 'Position', pos(q, :)); hold(ax, 'on');
     for k = 1:numel(cases)
-        s = S(S.receiver == rxs(q) & S.case == cases(k), :);
+        s = S(S.receiver == rxs(q) & S.scenario == cases(k), :);
         semilogx(ax, s.distance_km, s.IN_on_azimuth_dB, sty(k), 'Color', cols(k, :), 'LineWidth', 1.8);
         [~, i3] = min(abs(s.distance_km - 3));
         text(ax, 3.3, s.IN_on_azimuth_dB(i3) + 2.5, lab(k), 'FontName', c.font, 'FontSize', 8, 'Color', cols(k, :), 'FontWeight', 'bold');
@@ -63,7 +63,7 @@ box(ax3, 'off');
 
 worst = L(L.receiver == "Fixed link" & L.short_path_rule == "none", :);
 [~, iw] = max(worst.ci_high_dB);
-dnc = D.farthest_km_at_or_above(D.receiver == "Fixed link" & D.case == "No clutter" & D.criterion == "Long-term");
+dnc = D.farthest_km_at_or_above(D.receiver == "Fixed link" & D.scenario == "No clutter" & D.criterion == "Long-term");
 viz_page_rev1(fig, ...
     sprintf("Ground UWB devices stay below the long-term criterion in aggregate (worst %.1f dB, indoor at the fixed link); one device in the open reaches it only on the link's azimuth, out to %.1f km", ...
         worst.ci_high_dB(iw), dnc), ...

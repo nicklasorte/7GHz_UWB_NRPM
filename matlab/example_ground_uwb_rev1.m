@@ -45,7 +45,7 @@ for q = 1:2
         o90 = ground_victim_interference_rev1(rx(q), Y, X, clutter = cases(k).clutter, short_rule = cases(k).rule, ...
             loc_pct = cases(k).loc, building = cases(k).bld, time_pct = 20);
         rows{end + 1, 1} = table(repmat(rx_lab(q), numel(x), 1), repmat(cases(k).lab, numel(x), 1), x(:), ...
-            o.in_dB(:), o90.in_dB(:), 'VariableNames', {'receiver', 'case', 'distance_km', 'IN_on_azimuth_dB', 'IN_90deg_off_dB'}); %#ok<SAGROW>
+            o.in_dB(:), o90.in_dB(:), 'VariableNames', {'receiver', 'scenario', 'distance_km', 'IN_on_azimuth_dB', 'IN_90deg_off_dB'}); %#ok<SAGROW>
         cr = crit([crit.rx] == rx(q));
         for c = 1:numel(cr)
             if cr(c).pct == 20
@@ -57,7 +57,7 @@ for q = 1:2
             j = find(v >= cr(c).in_dB, 1, 'last');                % farthest distance at or above the criterion
             dmax = NaN; if ~isempty(j), dmax = x(j); end
             drow{end + 1, 1} = table(rx_lab(q), cases(k).lab, cr(c).name, cr(c).in_dB, dmax, ...
-                'VariableNames', {'receiver', 'case', 'criterion', 'criterion_IN_dB', 'farthest_km_at_or_above'}); %#ok<SAGROW>
+                'VariableNames', {'receiver', 'scenario', 'criterion', 'criterion_IN_dB', 'farthest_km_at_or_above'}); %#ok<SAGROW>
         end
     end
 end
