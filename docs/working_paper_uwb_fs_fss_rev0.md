@@ -17,6 +17,7 @@ This paper answers the Department of War (DoW) concerns about interference to FS
 - **What the link actually loses (adaptive modulation).** With a public federal-band radio (Cambium PTP 820C NTIA), a drone 80 m out in the beam drops the link one modulation step, from 260 to 238 Mbit/s, for 0.35 seconds in clear sky. During a 30 dB fade it drops to QPSK for 2.55 seconds, without losing the link. A drone 2 km out matters only if a fade happens to sit within 0.6 dB of a modulation step.
 - **A drone flying toward the link.** On the beam centreline, a drone meets the long-term criterion 7.9 km out, but the radio first loses throughput only 108 m out in clear sky (1.3 km in a 30 dB fade). Across the link, the drone is above the criterion only within about 54 m of the path.
 - **UWB pulses inside these receivers.** A real IEEE 802.15.4z packet is spikier than noise inside a 25-30 MHz receiver, but its hard hits are short (at most 3 symbols). Uncoded, it acts like noise 0.6-0.9 dB stronger. After FEC, including the DVB-S2 LDPC code used by current FSS modems, it acts like noise of equal power. LDPC receivers do need blanking against rare, strong pulses, which HRP doesn't produce at these bandwidths. The I/N criterion is close to the right yardstick for these receivers.
+- **Drone displays.** Today's outdoor shows use satellite positioning and emit no UWB. A UWB swarm that only listens adds nothing. A swarm taking turns on one channel acts like one drone transmitting continuously. Only 100 drones transmitting independently and continuously add 20 dB, and a whole display fits in the fixed link's beam only several kilometers out.
 - **Time, not distance, is what protects either receiver.** The long-term criteria allow interference for 20% of the time. A drone that transmits less than 20% of the time can't exceed them on its own, at any distance. Every cited study in this band assumes average activity of 5% or less.
 
 These are threshold distances against ITU-R sharing criteria for one drone. They aren't a finding of harmful interference as defined in 47 CFR 2.1.
@@ -344,11 +345,48 @@ This matches the literature on belief-propagation decoders in impulsive noise:[^
 
 The answer would differ for a narrower receiver (a few MHz), where HRP bursts resolve into separate pulses, or for a low-rate impulse radio below the receiver bandwidth.
 
+# Drone displays: many drones in a small area
+
+Large drone displays put hundreds or thousands of drones in a volume a few hundred meters across. A natural question is whether 100 drones in one place add 20 dB to the interference. They don't necessarily. How much a display adds depends on how the swarm finds its position, more than on how many drones it has.
+
+**How displays position themselves today.**
+
+- **Outdoor shows use satellite positioning, not UWB.** Standard GPS isn't accurate enough for tight formations, so outdoor show drones use real-time kinematic (RTK) corrections from a fixed ground base station.[^verge] They carry no UWB transmitter.
+- **Indoor shows use radio positioning.** Indoor show companies use their own radio positioning systems, because GPS doesn't work well indoors.[^verity] Building walls attenuate those emissions toward outdoor receivers.
+
+**How UWB swarms use the channel.** When a swarm does use UWB, its design sets how much it emits:
+
+- **Listen-only mode.** In time-difference-of-arrival (TDoA) mode, fixed ground anchors transmit and the drones only listen. Adding drones adds no emissions, so any number can fly.[^bitcraze] The anchors are ground UWB devices, not airborne ones.
+- **Two-way ranging mode.** Each drone transmits to the anchors in time slots on a shared channel. More drones means less ranging per drone, not more power in the air.[^bitcraze] The swarm acts like at most one drone transmitting continuously on each UWB channel and network in use.
+- **Uncoordinated transmitters.** N drones transmitting independently, each active a fraction a of the time, add 10·log10(N × a) dB over one drone transmitting continuously.
+
+**Bounding numbers.** These use the paper's fixed link, on the beam centerline, in free space (derived from the one-drone result: I/N = −8.05 dB at 2 km, rising 6 dB per halving of distance).
+
+| Display | Equivalent to | I/N reaches −20 dB | I/N reaches +19 dB (short-term) |
+| --- | --- | --- | --- |
+| One drone transmitting continuously; 100 drones at 1% activity; or a swarm taking turns on one channel | One continuous drone | 7.9 km | 89 m |
+| 100 drones transmitting independently and continuously, all in the beam | One continuous drone + 20 dB | 79 km, beyond the 76 km radio horizon for 122 m and 55 m antennas, so anywhere in line of sight | 890 m |
+| Listen-only (TDoA) swarm | No airborne emission | Not applicable | Not applicable |
+
+Two facts limit the worst row:
+
+- **Beam width.** The fixed link's beam is 52 m wide at 2 km, 209 m at 8 km, and 524 m at 20 km. A whole display fits inside the beam only several kilometers out.
+- **Show length.** A show lasts minutes, a few times a year at any one place. It can't exceed a 20%-of-time criterion by itself. The question is whether one show close to a receiver uses up the short-term allowance (142 s a year for the fixed link under ECC Report 251).
+
+**How others treat many devices.**
+
+- ITU-R SM.1757 gives integral, Monte Carlo, and summation methods for the aggregate of many UWB devices, including an airborne aggregate model.[^sm1757]
+- ECC Report 64 studied aggregates of multiple UWB devices into fixed links and set aggregate protection objectives for the 7 and 8 GHz bands, apportioned under ITU-R F.1094.[^ecc64]
+- ECC Report 327 models outdoor UWB by device density and activity factor, for example up to 400 devices per km² for fixed outdoor installations.[^ecc327]
+- Academic work on drone swarms sharing the 6 GHz band with fixed links and FSS found no closed-form model for the swarm's aggregate interference, and used simulation instead.[^swarmshare]
+
+**Planned analysis.** The plan in `plan_further_analyses_fs_fss_rev1.md` (section G) places displays of 100, 500, and 2,000 drones around each receiver under each of the four swarm designs. It also tests whether one show can use up the short-term allowance, and cross-checks the result against the SM.1757 methods. The display size, show duration, and shows per year at a site are fixed jointly with DoW before the runs.
+
 # Scope and limitations
 
 - **Generic FEC.** The FEC runs use the public DVB-S and DVB-S2 (LDPC, without the BCH outer code) chains at an assumed Es/N0 of 6 dB, not the vendor's or DoW's modems.
 - **No hysteresis.** Adaptive-modulation switching delay and hysteresis aren't in the datasheet, so a mode change is instant in the model.
-- **One drone at a time.** The aggregate Monte Carlo analysis in the plan isn't in this revision.
+- **One drone at a time.** The aggregate Monte Carlo analysis isn't in this revision. Drone displays are bounded by arithmetic only ("Drone displays" section).
 - **Co-channel only.** The drone's emission is assumed to fill the victim's reference bandwidth (both receivers here are inside channel 8). The channel 9 skirt into 7250-7737.6 MHz isn't computed.
 - **Free space and worst-case pointing.** The UWB antenna is isotropic at the limit, and the receiver points its boresight along the link or azimuth. There is no clutter or terrain shielding.
 - **Generic geometry.** The fixed link is a smooth-earth example with commercial equipment, not a federal assignment. The FSS earth station is ECC's receiver, not a U.S. military terminal.
@@ -358,13 +396,16 @@ The answer would differ for a narrower receiver (a few MHz), where HRP bursts re
 
 - IEEE Std 802.15.4-2020 channel 8 center frequency and the transmit mask breakpoints.
 - Whether DoW uses its own short-term criterion for FSS earth stations.
+- **Fixed-link short-term criterion.** ECC Report 327 (sec. 4.1.2) uses 4.5×10⁻⁵% of the time, 10 times below the ECC Report 251 value used here (0.00045%), possibly per month. If it applies, the fixed-link short-term statements need revision. The further-analyses plan runs both.
 - Whether a public, cleared source of U.S. military X-band terminal parameters exists (for example, MIL-STD-188-164).
 - The CommScope radiation pattern envelope (RPE 7081D) in machine-readable form, to replace the F.699 envelope.
 - The FSS recreation gap for the 1.2 m dish and the main-beam distances: ECC's own inputs or code, or P.452-16 and P.2108-0, would settle it.
 - Aggregate drones, the channel 9 skirt, and the U.S. allocation rows for 7125-8500 MHz (NTIA Manual, Chapter 4), as in the plan.
 
-- The fixed-link radio's own LDPC code and frame size, and the DoW FSS modem's code rate and operating Es/N0.
-- Availability and errored seconds from P.530 fade statistics and drone occupancy (rung 8), and aggregate traffic (rung 9).
+- **The fixed-link radio's FEC.** The PTP 820C specification sheet names only "strong" and "light" FEC at 1024 QAM; no public document found gives the code type or block length. The PTP 820C HP datasheet states receive sensitivity at BER 10⁻⁶; the NTIA sheet used here doesn't state its BER.[^ptp820chp]
+- **The DoW FSS modem and operating point.** WGS-certified modems support Viterbi, turbo product, and LDPC codes and DVB-S2/S2X with ACM,[^slm5650b] so the DVB-S2 LDPC run is a fair stand-in. No public source gives a DoW earth station's operating Es/N0. With ACM there isn't one fixed operating point; the link runs with 1-2 dB of margin and steps down instead of failing at a cliff.
+- **DVB-S2 BCH outer code.** EN 302 307-1 Table 5a gives t = 12 for normal frames at rates 1/2 and 3/4.[^dvbs2] Adding it to the LDPC runs is a small change; failure points aren't expected to move, because LDPC failures leave far more than 12 errors per frame.
+- Availability and errored seconds from P.530 fade statistics and drone occupancy (rung 8), aggregate traffic (rung 9), and drone displays (plan section G). All further analyses, with decision rules set jointly with DoW before the runs, are in `plan_further_analyses_fs_fss_rev1.md`.
 - A laboratory measurement: an 802.15.4z signal injected into a PTP 820C-class radio and an FSS modem (rung 10).
 
 # References
@@ -391,5 +432,12 @@ The answer would differ for a narrower receiver (a few MHz), where HRP bursts re
 [^chiani]: M. Chiani and A. Giorgetti, "Coexistence between UWB and narrow-band wireless communication systems," *Proceedings of the IEEE*, vol. 97, no. 2, pp. 231-254 (2009), doi:10.1109/JPROC.2008.2008778.
 [^dvbs]: ETSI EN 300 421, *Digital Video Broadcasting (DVB); Framing structure, channel coding and modulation for 11/12 GHz satellite services* (DVB-S).
 [^dvbs2]: ETSI EN 302 307-1, *Digital Video Broadcasting (DVB); Second generation framing structure, channel coding and modulation systems for Broadcasting, Interactive Services, News Gathering and other broadband satellite applications; Part 1: DVB-S2*, Table 13 (ideal Es/N0 for quasi-error-free operation, normal frames, AWGN).
+[^verge]: Verge Aero, "How drone shows work: an overview" and "RTK GPS," drone show technology documentation, https://docs.verge.aero/drone-show-technology/how-drone-shows-work-an-overview and https://docs.verge.aero/drone-show-technology/gps-gnss/rtk-gps.
+[^verity]: Robohub, "Micro drones swarm above Metallica" (2017), https://robohub.org/micro-drones-swarm-above-metallica/; Commercial Integrator, "Drones Over Broadway: UAVs Play Big Role in Paramour Musical" (December 6, 2016).
+[^bitcraze]: Bitcraze, Loco Positioning System documentation (TWR, TDoA2, and TDoA3 modes), https://www.bitcraze.io/documentation/system/positioning/loco-positioning-system/; "First Crazyflie swarm flying with TDoA" (November 2016), https://www.bitcraze.io/2016/11/first-crazyflie-swarm-flying-with-tdoa-in-loco-positioning-sytem/.
+[^ecc64]: ECC Report 64, *The protection requirements of radiocommunications systems below 10.6 GHz from generic UWB applications* (2005), Annex 1, https://docdb.cept.org/download/359.
+[^swarmshare]: J. Hu et al., "SwarmShare: Mobility-Resilient Spectrum Sharing for Swarm UAV Networking in the 6 GHz Band," IEEE (2021), https://par.nsf.gov/servlets/purl/10294460.
+[^ptp820chp]: Cambium Networks, PTP 820C HP datasheet (2021), receive sensitivity at BER 10⁻⁶, https://www.alliancecorporation.ca/wp-content/uploads/2026/02/Cambium-Networks-PTP-820C-HP-Datasheet.pdf.
+[^slm5650b]: Comtech, SLM-5650B satellite modem datasheet (2025), https://comtech.com/wp-content/uploads/2025/05/ds-SLM5650B-13625.pdf.
 
 DRAFT//PRE-DECISIONAL
