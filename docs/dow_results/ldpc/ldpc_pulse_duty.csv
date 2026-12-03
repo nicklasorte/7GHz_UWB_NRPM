@@ -1,0 +1,10 @@
+pri_symbols,share_symbols_hit_pct,scenario,first_failing_peak_IC_dB,recovers_at_higher_level,dvbs_first_error_peak_IC_dB
+10,10,"LDPC, total-noise LLR",10,0,7.5
+10,10,"LDPC, thermal-noise LLR",10,0,7.5
+10,10,"LDPC, blanking 6 dB",10,1,7.5
+100,1,"LDPC, total-noise LLR",15,0,12.5
+100,1,"LDPC, thermal-noise LLR",15,0,12.5
+100,1,"LDPC, blanking 6 dB",NaN,0,12.5
+1000,0.1,"LDPC, total-noise LLR",20,0,NaN
+1000,0.1,"LDPC, thermal-noise LLR",20,0,NaN
+1000,0.1,"LDPC, blanking 6 dB",NaN,0,NaN

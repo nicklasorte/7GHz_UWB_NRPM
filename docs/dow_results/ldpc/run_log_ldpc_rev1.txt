@@ -1,0 +1,31 @@
+    rate     table13_esn0_dB    simulated_error_free_from_dB    difference_dB
+    _____    _______________    ____________________________    _____________
+
+    "1/2"            1                       0.8                     -0.2    
+    "3/4"         4.03                      3.88                    -0.15    
+
+    rate               case              first_failing_IN_dB    gaussian_prediction_IN_dB
+    _____    ________________________    ___________________    _________________________
+
+    "1/2"    "Gaussian"                           4                      3.3491          
+    "1/2"    "HRP, total-noise LLR"               4                      3.3491          
+    "1/2"    "HRP, thermal-noise LLR"             3                      3.3491          
+    "1/2"    "HRP, blanking 6 dB"                 4                      3.3491          
+    "3/4"    "Gaussian"                          -2                      -2.411          
+    "3/4"    "HRP, total-noise LLR"              -2                      -2.411          
+    "3/4"    "HRP, thermal-noise LLR"            -2                      -2.411          
+    "3/4"    "HRP, blanking 6 dB"                -2                      -2.411          
+
+    pri_symbols    share_symbols_hit_pct              case               first_failing_peak_IC_dB    recovers_at_higher_level    dvbs_first_error_peak_IC_dB
+    ___________    _____________________    _________________________    ________________________    ________________________    ___________________________
+
+         10                  10             "LDPC, total-noise LLR"                 10                        false                          7.5            
+         10                  10             "LDPC, thermal-noise LLR"               10                        false                          7.5            
+         10                  10             "LDPC, blanking 6 dB"                   10                        true                           7.5            
+        100                   1             "LDPC, total-noise LLR"                 15                        false                         12.5            
+        100                   1             "LDPC, thermal-noise LLR"               15                        false                         12.5            
+        100                   1             "LDPC, blanking 6 dB"                  NaN                        false                         12.5            
+       1000                 0.1             "LDPC, total-noise LLR"                 20                        false                          NaN            
+       1000                 0.1             "LDPC, thermal-noise LLR"               20                        false                          NaN            
+       1000                 0.1             "LDPC, blanking 6 dB"                  NaN                        false                          NaN            
+

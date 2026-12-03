@@ -15,7 +15,8 @@ This paper answers the Department of War (DoW) concerns about interference to FS
 - **Fixed link:** one drone flying in the link's main beam, transmitting at the regulatory limit, exceeds the long-term criterion out to 7.9 km. From 3.6 to 5.4 km out, the beam fills the whole band in which drones fly, so altitude limits don't keep a drone out of it. A drone crossing the beam at 15 mph is above the long-term criterion for 11-22 seconds per crossing. It exceeds the short-term criterion only within about 89 m of the receiver, and then for 0.15 seconds per crossing.
 - **FSS earth station:** the long-term free-space distance on boresight is 3.4 km. But at 400 ft, a drone meets the beam of a dish pointed at 10° only 550 m out, and it crosses that beam in about 21 seconds. Below 400 ft, the dish's side lobes reach 1.0 km.
 - **What the link actually loses (adaptive modulation).** With a public federal-band radio (Cambium PTP 820C NTIA), a drone 80 m out in the beam drops the link one modulation step, from 260 to 238 Mbit/s, for 0.35 seconds in clear sky. During a 30 dB fade it drops to QPSK for 2.55 seconds, without losing the link. A drone 2 km out matters only if a fade happens to sit within 0.6 dB of a modulation step.
-- **UWB pulses inside these receivers.** A real IEEE 802.15.4z packet is spikier than noise inside a 25-30 MHz receiver, but its hard hits are short (at most 3 symbols). Uncoded, it acts like noise 0.6-0.9 dB stronger. After FEC it acts almost like noise of equal power. The I/N criterion is close to the right yardstick for these receivers.
+- **A drone flying toward the link.** On the beam centreline, a drone meets the long-term criterion 7.9 km out, but the radio first loses throughput only 108 m out in clear sky (1.3 km in a 30 dB fade). Across the link, the drone is above the criterion only within about 54 m of the path.
+- **UWB pulses inside these receivers.** A real IEEE 802.15.4z packet is spikier than noise inside a 25-30 MHz receiver, but its hard hits are short (at most 3 symbols). Uncoded, it acts like noise 0.6-0.9 dB stronger. After FEC, including the DVB-S2 LDPC code used by current FSS modems, it acts like noise of equal power. LDPC receivers do need blanking against rare, strong pulses, which HRP doesn't produce at these bandwidths. The I/N criterion is close to the right yardstick for these receivers.
 - **Time, not distance, is what protects either receiver.** The long-term criteria allow interference for 20% of the time. A drone that transmits less than 20% of the time can't exceed them on its own, at any distance. Every cited study in this band assumes average activity of 5% or less.
 
 These are threshold distances against ITU-R sharing criteria for one drone. They aren't a finding of harmful interference as defined in 47 CFR 2.1.
@@ -186,10 +187,10 @@ The criteria above, and the −6 dB or −10 dB I/N criteria used in other feder
 | 1 | I/N against the ITU-R criterion | Does interference exceed the sharing criterion? | Link budget, Figures 1-2 |
 | 2 | Threshold degradation, 10 log10(1 + I/N) | How much fade margin does it cost? | Table below |
 | 3 | SINR against a fixed modulation | Does the link stay above its receiver threshold? | Wanted-link budget |
-| 4 | Adaptive coding and modulation (ACM) | How much throughput is lost, and for how long? | Figure 3 |
-| 5 | Is the UWB signal noise-like inside the victim receiver? | Is the I/N criterion the right yardstick? | Figure 4, panels a-b |
+| 4 | Adaptive coding and modulation (ACM) | How much throughput is lost, and for how long? | Figures 3-4 |
+| 5 | Is the UWB signal noise-like inside the victim receiver? | Is the I/N criterion the right yardstick? | Figure 5, panels a-b |
 | 6 | Uncoded symbol errors with the real waveform | How much worse than Gaussian noise of equal power? | Table below |
-| 7 | Forward error correction (FEC) | Does coding absorb the pulses? | Figure 4, panels c-d |
+| 7 | Forward error correction (FEC) | Does coding absorb the pulses? | Figure 5, panels c-d; Figure 6 |
 | 8 | Availability and error performance (ITU-R P.530 fades, ITU-R F.1668 objectives) | Added outage time and errored seconds a year | Planned |
 | 9 | Aggregate drone traffic | Throughput lost over a year | Planned |
 | 10 | Hardware measurement | Measured BER, errored seconds, and ACM steps with a real 802.15.4z signal | Recommended |
@@ -233,6 +234,21 @@ In clear sky the link runs at 2048 QAM with 17.4 dB of margin. Noise-like interf
 - A drone 2 km out, in the beam, raises the thresholds by 0.6 dB. That changes the mode only if a fade happens to sit within 0.6 dB of a step. At the fade depths in the table, it never does.
 
 ![Figure 3: A drone crossing an adaptive-modulation fixed link: margin of each mode, throughput against time, and throughput against fade depth.](figures/viz/viz13_fs_acm.png){width=6.3in}
+
+**A drone flying toward the receiver.** Figure 4 follows one drone as it flies in from 10 km: along the link at a fixed height, and across the link at three distances. It uses the same link, antenna, and radio as Figure 3.
+
+| Drone path | I/N reaches −20 dB | I/N reaches −6 dB | I/N reaches 0 dB |
+| --- | --- | --- | --- |
+| On the beam centreline | 7.9 km | 1.6 km | 791 m |
+| Level at 60 m height | 7.8 km | 1.5 km | 659 m |
+| Level at 122 m (400 ft, the Part 107 ceiling) | 5.3 km | Not reached | Not reached |
+
+- **Along the beam centreline,** I/N rises 6 dB each time the distance halves (free space at constant gain). The drone reaches the long-term criterion 7.9 km out and I/N = 0 dB at 791 m.
+- **At a fixed height,** the drone falls outside the narrow beam as it nears the receiver, because the beam is 1.5° wide and centered at 55 m. At 60 m, I/N peaks at +2.6 dB about 330 m out and then falls. At 122 m, the drone never reaches I/N = −6 dB.
+- **Across the link,** I/N is above the long-term criterion only within 35-54 m of the link path at 80 m to 2 km out (Figure 4, panel b).
+- **Throughput.** On the centreline, the radio first steps down 108 m from the receiver in clear sky. In a 20 dB fade it steps down from 819 m, and in a 30 dB fade from 1.3 km (Figure 4, panel c). The clear-sky distance is inside the antenna's far-field distance (2D²/λ = 160 m). There, the far-field gain overstates the real gain, so this distance is an upper bound.
+
+![Figure 4: A drone flying toward the fixed-link receiver: I/N along and across the link, and throughput on the beam centreline.](figures/viz/viz15_fs_approach.png){width=6.3in}
 
 ## Rungs 5-7: the pulsed nature of UWB
 
@@ -278,11 +294,44 @@ The same chain with the HRP waveform from the FSS receiver, against Gaussian int
 
 Both are error-free after FEC up to I/N = +1 dB at C/N = 6 dB. At I/N = +2 dB, the post-FEC bit error rate is 8.0e-03 with the HRP waveform and 2.1e-04 with Gaussian noise: the HRP cliff comes slightly earlier, by about half a dB. Before FEC the two give nearly the same bit error rate.
 
-![Figure 4: Is HRP UWB noise-like inside the victim receivers, and does FEC help?](figures/viz/viz14_pulsed_fec.png){width=6.3in}
+![Figure 5: Is HRP UWB noise-like inside the victim receivers, and does FEC help?](figures/viz/viz14_pulsed_fec.png){width=6.3in}
+
+**DVB-S2 LDPC.** Most current FSS modems use the DVB-S2 low-density parity-check (LDPC) code.[^dvbs2] The analysis builds it from the standard's parity-check matrices (MATLAB `dvbsLDPCPCM`, `ldpcEncode`, and `ldpcDecode`; normal 64,800-bit frames; layered belief propagation; 50 iterations). The BCH outer code isn't modeled, so the frame error rates are conservative. The model first reproduces the standard's waterfall in Gaussian noise:
+
+| Code rate | EN 302 307-1 Table 13 (QEF, packet error rate 10⁻⁷) | Simulated, error-free in 20 frames from | Difference |
+| --- | --- | --- | --- |
+| QPSK 1/2 | 1.00 dB | 0.80 dB | -0.20 dB |
+| QPSK 3/4 | 4.03 dB | 3.88 dB | -0.15 dB |
+
+The simulation is error-free slightly below the Table 13 values, as expected: 20 frames can't see the rare frame errors that the 10⁻⁷ target counts.
+
+With the real HRP waveform in the 25 MHz FSS receiver at Es/N0 = 6 dB (the same operating point as the DVB-S run), the LDPC code fails at the same I/N as with Gaussian noise of equal power, to within the 0.5 dB step of the run. Two receiver designs bracket how the decoder weighs each symbol: one that estimates its noise from the signal (thermal plus mean interference), and one that tracks only the thermal floor between bursts.
+
+| Interference | QPSK 1/2: first failing I/N | QPSK 3/4: first failing I/N |
+| --- | --- | --- |
+| Gaussian interference | +4.0 dB | −2.0 dB |
+| HRP, noise-estimating receiver | +4.0 dB | −2.0 dB |
+| HRP, floor-tracking receiver | +3.0 dB | −2.0 dB |
+| HRP, blanking 6 dB above the mean | +4.0 dB | −2.0 dB |
+| Gaussian prediction from Table 13 | +3.3 dB | −2.4 dB |
+
+The floor-tracking receiver fails 1 dB sooner at rate 1/2. Blanking neither helps nor hurts, because few HRP symbols stand far above the mean in this receiver. At rate 1/2, the LDPC link holds to I/N = +3.5 dB, about 2.5 dB more than the DVB-S chain at the same C/N (error-free to +1 dB).
+
+Rare, strong pulses are a different matter. With one-symbol pulses (the TR-02-393 test), the LDPC decoder fails at much lower peak levels than the DVB-S chain once pulses are rare, and blanking removes the problem:
+
+| Pulse on | LDPC (either noise estimate) | LDPC, blanking | DVB-S chain (model) | Measured, NTIA TR-02-393 |
+| --- | --- | --- | --- | --- |
+| 10% of symbols | +10 dB | +10 dB (recovers above, once blanked) | +7.5 dB | About 0 dB |
+| 1% of symbols | +15 dB | No failure to +80 dB | +12.5 dB | About +20 dB |
+| 0.1% of symbols | +20 dB | No failure to +80 dB | No failure to +80 dB | About +70 dB |
+
+This matches the literature on belief-propagation decoders in impulsive noise:[^ldpc] a few symbols with large, confidently wrong soft values can stop the decoder. It isn't what the HRP packet does in a 25-30 MHz receiver. It would matter for a low-rate impulse radio, or for a narrower receiver in which HRP bursts resolve into separate pulses. In those cases, an LDPC receiver without blanking is more vulnerable than the older DVB-S design.
+
+![Figure 6: The DVB-S2 LDPC code against the real HRP UWB waveform, Gaussian noise, and rare strong pulses, with and without blanking.](figures/viz/viz16_ldpc.png){width=6.3in}
 
 **Does FEC help?** Yes, for the kind of pulses HRP UWB produces in these receivers. Coding spreads short bursts across many codewords, so a few hard-hit symbols cost almost nothing. Coding fails when hits are long or frequent: NTIA measured failure once more than about 5% of symbols were hit continuously. Two cautions:
 
-- **Modern LDPC decoders.** Most current FSS modems (DVB-S2) and fixed-link radios use low-density parity-check (LDPC) codes. Belief-propagation decoders that assume Gaussian noise can degrade under impulsive interference unless the receiver blanks or reweights the hit symbols.[^ldpc] The DVB-S2 LDPC run is planned (rung 7, MATLAB `dvbs2ldpc`).
+- **Modern LDPC decoders.** For the HRP packet, LDPC behaves as with Gaussian noise. For rare strong pulses, it needs blanking (see the DVB-S2 LDPC results above and Figure 6).
 - **Unknown modems.** The X-band FSS earth stations DoW operates may use other modems. [CONFIRM: modem and FEC.]
 
 **The satellite downlink.** The FSS earth station receives a weak downlink, typically at low C/N, with long-frame FEC. That combination is the most sensitive to raised noise, and the least sensitive to short, rare spikes. NTIA's C-band measurements found that some UWB signal types act like Gaussian noise and some are more harmful, and that burst duration, burst interval, on-time, and peak-to-average ratio predict which.[^tr06437] Other measurements point the same way: in public safety radios, average UWB power in the receiver bandwidth predicted interference regardless of signal type,[^tr03402] and a generated 28 MHz QAM link showed no measurable impact from pulsed UWB radar at I/N = −20 dB.[^jrc] For the HRP packet modeled here, the I/N criterion is close to the right yardstick, and slightly optimistic for uncoded symbols.
@@ -297,7 +346,7 @@ The answer would differ for a narrower receiver (a few MHz), where HRP bursts re
 
 # Scope and limitations
 
-- **Generic FEC.** The FEC runs use the public DVB-S chain, not the vendor's or DoW's codes. Most current radios and FSS modems use LDPC codes, which aren't modeled yet.
+- **Generic FEC.** The FEC runs use the public DVB-S and DVB-S2 (LDPC, without the BCH outer code) chains at an assumed Es/N0 of 6 dB, not the vendor's or DoW's modems.
 - **No hysteresis.** Adaptive-modulation switching delay and hysteresis aren't in the datasheet, so a mode change is instant in the model.
 - **One drone at a time.** The aggregate Monte Carlo analysis in the plan isn't in this revision.
 - **Co-channel only.** The drone's emission is assumed to fill the victim's reference bandwidth (both receivers here are inside channel 8). The channel 9 skirt into 7250-7737.6 MHz isn't computed.
@@ -314,7 +363,7 @@ The answer would differ for a narrower receiver (a few MHz), where HRP bursts re
 - The FSS recreation gap for the 1.2 m dish and the main-beam distances: ECC's own inputs or code, or P.452-16 and P.2108-0, would settle it.
 - Aggregate drones, the channel 9 skirt, and the U.S. allocation rows for 7125-8500 MHz (NTIA Manual, Chapter 4), as in the plan.
 
-- DVB-S2 LDPC run with the HRP waveform (MATLAB `dvbs2ldpc`), with and without blanking of hit symbols.
+- The fixed-link radio's own LDPC code and frame size, and the DoW FSS modem's code rate and operating Es/N0.
 - Availability and errored seconds from P.530 fade statistics and drone occupancy (rung 8), and aggregate traffic (rung 9).
 - A laboratory measurement: an 802.15.4z signal injected into a PTP 820C-class radio and an FSS modem (rung 10).
 
@@ -341,5 +390,6 @@ The answer would differ for a narrower receiver (a few MHz), where HRP bursts re
 [^jrc]: D. Fuehrer, E. Cano-Pons, and J. Fortuny-Guasch, *Interference from Low-Duty Cycle 26 GHz Automotive Short Range Radar (SRR)*, European Commission Joint Research Centre, EUR 24833 EN (2011), https://core.ac.uk/download/38621443.pdf.
 [^chiani]: M. Chiani and A. Giorgetti, "Coexistence between UWB and narrow-band wireless communication systems," *Proceedings of the IEEE*, vol. 97, no. 2, pp. 231-254 (2009), doi:10.1109/JPROC.2008.2008778.
 [^dvbs]: ETSI EN 300 421, *Digital Video Broadcasting (DVB); Framing structure, channel coding and modulation for 11/12 GHz satellite services* (DVB-S).
+[^dvbs2]: ETSI EN 302 307-1, *Digital Video Broadcasting (DVB); Second generation framing structure, channel coding and modulation systems for Broadcasting, Interactive Services, News Gathering and other broadband satellite applications; Part 1: DVB-S2*, Table 13 (ideal Es/N0 for quasi-error-free operation, normal frames, AWGN).
 
 DRAFT//PRE-DECISIONAL

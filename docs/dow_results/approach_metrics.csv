@@ -1,0 +1,16 @@
+path,event,range_m
+"On the beam centreline","I/N reaches -20 dB",7913.66962161142
+"On the beam centreline","I/N reaches -6 dB",1578.98467691218
+"On the beam centreline","I/N reaches +0 dB",791.36696216147
+"At 60 m height","I/N reaches -20 dB",7819.50390553063
+"At 60 m height","I/N reaches -6 dB",1488.45667493021
+"At 60 m height","I/N reaches +0 dB",659.084521981032
+"At 122 m (Part 107 ceiling)","I/N reaches -20 dB",5290.42648453751
+"At 122 m (Part 107 ceiling)","I/N reaches -6 dB",NaN
+"At 122 m (Part 107 ceiling)","I/N reaches +0 dB",NaN
+"On the beam centreline","Throughput first drops, 0 dB fade (2048 QAM)",107.891058878298
+"On the beam centreline","Throughput first drops, 20 dB fade (1024 QAM light FEC)",818.842990864798
+"On the beam centreline","Throughput first drops, 30 dB fade (256 QAM)",1291.88022070924
+"Across the link, 80 m out","Half-width where I/N >= -20 dB",35
+"Across the link, 500 m out","Half-width where I/N >= -20 dB",52
+"Across the link, 2 km out","Half-width where I/N >= -20 dB",54
