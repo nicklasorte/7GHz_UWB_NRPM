@@ -12,6 +12,8 @@ Paper 2 (`working_paper_uwb_fs_fss_rev0.md`) answers the Department of War (DoW)
 
 The plan is a test with three possible answers for each receiver and UWB channel: no interference expected, interference possible but prevented by a stated condition, or interference likely, which leads to recommending against drone UWB on that channel. Analyses that can make the answer worse carry the same weight as those that can make it better.
 
+No ITU-R P.452 is used anywhere in this plan.
+
 Rev 1 fixes the findings of the red team review in `reviews/red-team/2026-12-03-further-analyses-plan.md` (branch `red-team/2026-12-03-further-analyses-plan`). The finding IDs (RT-01 to RT-16) are cited where each fix appears.
 
 # How the decision rules work
@@ -73,7 +75,7 @@ Error-performance objectives come from ITU-R F.1668. Their apportionment to inte
 | Far-field gain inside 160 m | Lower on-axis gain in the near field | Near-field sidelobes above the F.699 envelope off axis |
 | Satellite link at Es/N0 = 6 dB, fixed MODCOD | — | An ACM link runs with 1-2 dB of margin, so it fails at a much lower I/N (−5.9 dB for 1 dB of margin, derived) |
 | No BCH outer code | BCH, t = 12 at rates 1/2 and 3/4 (EN 302 307-1 Table 5a) | — |
-| Free space | Terrain at real sites | P.452 gives less loss than free space at short-term percentages (its Es term is negative below 50%; repo port `p452_core.m` line 108) |
+| Free space | Terrain at real sites | Free space is the floor; no model that gives less than free-space loss is used. ITU-R P.452 isn't used in this plan (its short-term terms give less loss than free space and it isn't meant for airborne terminals) |
 
 # Analyses
 
@@ -97,7 +99,7 @@ Effort: S (under a day), M (a few days), L (weeks or outside help). Every thresh
 | B2 | Same for the FSS earth station, over the dish and elevation ranges in the table above | As B1 | Either | As B1 |
 | B3 (RT-07) | Aggregate drones | Paper 1's aggregate Monte Carlo with the FS and FSS patterns, power sum in mW. Percentile per criterion: 80th (long-term), 99.995th (FSS short-term), 99.99955th (fixed link, ECC 251), 99.999955th (ECC 327). At least 10 samples beyond each: 2.2 million and 22 million iterations for the fixed-link tails | Either | Percentile I/N against the criterion at three frozen reference densities (proposed: paper 1 average hour, peak hour, and 10 times peak for growth) |
 | B4 (RT-06) | FSS elevation from real latitudes | `elevation` from public orbital positions of X-band GEO satellites over CONUS sites | Either | 5th-percentile elevation feeds B2 and W |
-| B5 (RT-06) | Terrain shielding at representative public sites | Diffraction over a public DEM (3DEP or SRTM); free space as the floor for airborne paths, since P.452's short-term terms aren't meant for airborne terminals | Either | Per site only; never applied to the generic case |
+| B5 (RT-06) | Terrain shielding at representative public sites | Free space plus knife-edge diffraction (ITU-R P.526) over a public DEM (3DEP or SRTM), never below free-space loss. No P.452 | Either | Per site only; never applied to the generic case |
 
 ## C. Receiver performance (core: C4)
 
