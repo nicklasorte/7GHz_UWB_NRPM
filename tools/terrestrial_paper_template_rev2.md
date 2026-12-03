@@ -18,7 +18,7 @@ This paper explains, step by step, what UWB devices on the ground do to the two 
 - **Those results stack worst-case assumptions.** The two largest: no clutter loss within 250 m, and 500 indoor devices per km² counted as transmitting at once. ECC Report 327 counts 5. On ECC Report 327's densities, every criterion at both receivers is met, the tightest by {ECC_FSS_LT} dB at the FSS earth station ([Where this analysis is worst case](#where-this-analysis-is-worst-case)).
 - **What the link actually loses.** At the fixed link's worst case, the receive thresholds rise {ACM_RISE} dB, and the radio drops one modulation step only when a fade sits within that margin of a step: {ACM_SHARE}% of fade depths, {ACM_MEAN} Mbit/s on average. At the FSS earth station, the worst case sits {FEC_LT} dB below where the most fragile modeled decoder fails (Figures {REF:lp01_acm_fs} and {REF:lp03_fec_fss}).
 - **Many devices look like noise.** In the worst-case realizations, the strongest device carries about {WV_SHARE_FSS}% of the interference, and the sum has rare peaks {WV_FSS_PAPR} dB above its mean, close to Gaussian noise (9.6 dB) and well below one device ({WV_ONE_FSS} dB). The I/N criteria are the right yardstick for ground devices.
-- **Earlier CEPT studies agree.** A recreation of ECC Report 327's terrestrial Monte Carlo study of a fixed link (Study B) gives the −20 dB criterion exceeded {SB_1A}% of the time against the published 0.93%, both far inside the 20% allowed.
+- **Earlier CEPT studies point the same way.** A recreation of ECC Report 327's terrestrial Monte Carlo study of a fixed link (Study B) reproduces its mean-power results within a factor of 2: the −20 dB criterion is exceeded {SB_1A}% of the time against the published 0.93%. Its peak-power results don't reproduce. Every value is far inside the 20% allowed.
 
 These are comparisons with ITU-R and ECC sharing criteria. They aren't a finding of harmful interference as defined in 47 CFR 2.1.
 
@@ -361,7 +361,7 @@ The ten figures in this section restate the results for readers who aren't engin
 # What this means
 
 - On the base case, which stacks worst-case assumptions, ground UWB devices legal today use most of the long-term allowance at both receivers, and they can exceed the FSS earth station's −20 dB criterion. They meet the −10.5 dB long-term criterion and every short-term criterion.
-- On ECC Report 327's densities, every criterion at both receivers is met, and a recreation of ECC Report 327's own fixed-link Monte Carlo study agrees with its published result.
+- On ECC Report 327's densities, every criterion at both receivers is met. A recreation of ECC Report 327's own fixed-link Monte Carlo study reproduces its mean-power results within a factor of 2, though not its peak-power results.
 - What the link loses is small: at the fixed link's worst case, one modulation step at {ACM_SHARE}% of fade depths; at the FSS earth station, {FEC_LT} dB below where the most fragile modeled decoder fails.
 - The answer turns on devices within 250 m. A survey of what is actually within 250 m of a given earth station, or a validated short-path clutter model, would settle it.
 - Drone UWB differs in two ways: drones get no clutter loss, and they can fly into the fixed link's main beam (DoW working paper). Drone results should be judged against what ground devices leave of each criterion, under the apportionment chosen with DoW.

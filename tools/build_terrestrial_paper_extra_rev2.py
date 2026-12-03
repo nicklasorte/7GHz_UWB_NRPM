@@ -74,10 +74,11 @@ V = rdc("docs/dow_results/ground_ecc327/ecc_verdict.csv")
 mv = lambda b, rx, c, rule: [f(r["margin_dB"]) for r in V if r["basis"] == b and r["receiver"] == rx and r["criterion"] == c and r["short_path_rule"] == rule][0]
 US, X2 = "ECC 327, U.S. rules", "ECC 327 x2, uneven channels"
 vals.update(ECC_FSS_LT=f"{mv(US, 'fss', 'Long-term, S.1432', 'none'):.1f}", ECC_X2_FSS_LT=f"{mv(X2, 'fss', 'Long-term, S.1432', 'none'):.1f}")
+pct2 = lambda x: "4.5×10⁻⁵" if abs(x - 4.5e-5) < 1e-12 else f"{x:g}"
 rxn2 = {"fs": "Fixed link", "fss": "FSS earth station"}
 t = "| Receiver | Criterion | Worst upper I/N, ECC 327 densities | Margin | Margin, 0.25 km loss held | Margin, devices doubled (uneven channels) |\n| --- | --- | --- | --- | --- | --- |\n"
 for r in [r for r in V if r["basis"] == US and r["short_path_rule"] == "none"]:
-    t += (f"| {rxn2[r['receiver']]} | {r['criterion'].split(',')[0]}, I/N {crit(f(r['criterion_IN_dB']))} dB | {mm(f(r['worst_p97_5_IN_dB']))} dB | "
+    t += (f"| {rxn2[r['receiver']]} | {r['criterion']} (I/N {crit(f(r['criterion_IN_dB']))} dB, {pct2(f(r['time_pct']))}% of time) | {mm(f(r['worst_p97_5_IN_dB']))} dB | "
           f"{f(r['margin_dB']):+.1f} dB | {mv(US, r['receiver'], r['criterion'], 'hold'):+.1f} dB | {mv(X2, r['receiver'], r['criterion'], 'none'):+.1f} dB |\n")
 vals["ECCT"] = t.strip()
 
@@ -96,15 +97,27 @@ for r in SB:
 vals["SBT"] = t.strip()
 vals["SB_1A"] = f"{f(SB[0]['median_pct_above_m20']):.2f}"
 main = [r for r in SB if f(r["pol_dB"]) == 0]
-miss = [r["scenario"] for r in main if r["within_factor_2"].lower() not in ("true", "1")]
-rat = [f(r["ratio_to_published"]) for r in main]
-if not miss:
-    vals["SB_TEXT"] = (f"Every recreated median is within the registered factor of 2 of the published value (ratios {min(rat):.2f} to {max(rat):.2f}). "
-                       "The recreation runs higher than the report, as expected: ITM over flat terrain gives free-space loss at every distance that matters, "
-                       "where P.452 adds diffraction and clutter-free path losses over real profiles. Both are far inside the 20% the long-term criterion allows.")
+ok = lambda r: r["within_factor_2"].lower() in ("true", "1")
+mean_r = [r for r in main if r["power"] == "mean"]; peak_r = [r for r in main if r["power"] == "peak"]
+rs_ = lambda rows: " and ".join(f"{f(r['ratio_to_published']):.1f}" for r in rows)
+parts = []
+if all(ok(r) for r in mean_r):
+    parts.append(f"The mean-power scenarios reproduce within the registered factor of 2 (ratios {rs_(mean_r)}).")
 else:
-    vals["SB_TEXT"] = (f"Scenarios {', '.join(miss)} miss the registered factor of 2 (ratios {min(rat):.2f} to {max(rat):.2f}); the likely cause, not proven, "
-                       "is ITM over flat terrain in place of P.452-16, which gives free-space loss at every distance that matters. All results stay far inside the 20% allowed.")
+    parts.append(f"The mean-power scenarios miss the registered factor of 2 (ratios {rs_(mean_r)}).")
+if peak_r and not all(ok(r) for r in peak_r):
+    pk2 = [r for r in peak_r if f(r["published_pct_above_p5"]) > 0 and f(r["median_pct_above_p5"]) > 0]
+    pk_txt = "".join(f" On the peak criterion, scenario {r['scenario']} gives {pct(f(r['median_pct_above_p5']))} against the published {pct(f(r['published_pct_above_p5']))}." for r in pk2)
+    parts.append(f"The peak-power scenarios don't: their long-term exceedance is {rs_(peak_r)} times the published value.{pk_txt} "
+                 "The likely cause, not proven: in the recreation a device at peak power is 22.1 dB stronger but active 0.62% as often, so it reaches the "
+                 "criterion from about 160 times the area and the exceedance barely changes from the mean-power case; the published peak results fall by "
+                 "a factor of 15, which points to a detail of Study B's peak model that the report doesn't state. This is a miss against the registered check.")
+pol = [r for r in SB if f(r["pol_dB"]) > 0]
+if pol:
+    parts.append(f"A 3 dB polarization loss, which Study B doesn't state, changes scenario 1a from {pct(f(main[0]['median_pct_above_m20']))} to "
+                 f"{pct(f(pol[0]['median_pct_above_m20']))}: the result is steep in any fixed loss.")
+parts.append("Every recreated and published value is far inside the 20% of time the long-term criterion allows.")
+vals["SB_TEXT"] = " ".join(parts)
 
 def number_figures(text):
     stems = re.findall(r"!\[Figure #:[^\]]*\]\(figures/ground/([A-Za-z0-9_]+)\.png\)", text)
