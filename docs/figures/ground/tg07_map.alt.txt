@@ -1,0 +1,1 @@
+Two plan-view maps of single-device I/N. Exceedance is confined to the area close to each receiver where no clutter loss applies: 0.00 percent of the 20 km square around the fixed link and 0.1 percent of the 4 km square around the FSS earth station.

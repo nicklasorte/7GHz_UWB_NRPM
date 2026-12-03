@@ -1,0 +1,8 @@
+receiver,criterion,IN_dB,time_pct
+fs,"Long-term, F.758",-20,20
+fs,"Short-term, ECC 251",19,0.00045
+fs,"Short-term, ECC 327",19,4.5e-05
+fss,"Long-term, S.1432",-20,20
+fss,"Long-term, -10.5 dB",-10.5,20
+fss,"Short-term, -6 dB",-6,0.03
+fss,"Short-term, ECC 327",-1.33,0.005

@@ -1,0 +1,66 @@
+fs | handheld | none | ITM, 20% of time: median -29.99, 97.5th -22.02
+fs | handheld | hold | ITM, 20% of time: median -35.35, 97.5th -32.60
+fs | indoor_trad | none | ITM, 20% of time: median -22.25, 97.5th -20.03
+fs | indoor_trad | hold | ITM, 20% of time: median -27.96, 97.5th -27.18
+fs | indoor_mix | none | ITM, 20% of time: median -24.82, 97.5th -21.80
+fs | indoor_mix | hold | ITM, 20% of time: median -30.52, 97.5th -29.52
+fs | handheld | none | ITM, 0.00045% of time, in-packet: median -22.42, 97.5th -14.67
+fs | handheld | hold | ITM, 0.00045% of time, in-packet: median -27.18, 97.5th -24.81
+fs | indoor_trad | none | ITM, 0.00045% of time, in-packet: median -14.70, 97.5th -12.57
+fs | indoor_trad | hold | ITM, 0.00045% of time, in-packet: median -19.79, 97.5th -19.14
+fs | indoor_mix | none | ITM, 0.00045% of time, in-packet: median -17.27, 97.5th -14.38
+fs | indoor_mix | hold | ITM, 0.00045% of time, in-packet: median -22.35, 97.5th -21.52
+fs | handheld | none | ITM, 4.5e-05% of time, in-packet: median -22.39, 97.5th -14.66
+fs | handheld | hold | ITM, 4.5e-05% of time, in-packet: median -27.07, 97.5th -24.75
+fs | indoor_trad | none | ITM, 4.5e-05% of time, in-packet: median -14.67, 97.5th -12.55
+fs | indoor_trad | hold | ITM, 4.5e-05% of time, in-packet: median -19.69, 97.5th -19.06
+fs | indoor_mix | none | ITM, 4.5e-05% of time, in-packet: median -17.24, 97.5th -14.36
+fs | indoor_mix | hold | ITM, 4.5e-05% of time, in-packet: median -22.25, 97.5th -21.43
+fs | handheld | none | Free-space bound, in-packet: median -22.34, 97.5th -14.66
+fs | handheld | hold | Free-space bound, in-packet: median -26.92, 97.5th -24.67
+fs | indoor_trad | none | Free-space bound, in-packet: median -14.63, 97.5th -12.53
+fs | indoor_trad | hold | Free-space bound, in-packet: median -19.54, 97.5th -18.93
+fs | indoor_mix | none | Free-space bound, in-packet: median -17.19, 97.5th -14.34
+fs | indoor_mix | hold | Free-space bound, in-packet: median -22.10, 97.5th -21.31
+fss | handheld | none | ITM, 20% of time: median -28.05, 97.5th -17.17
+fss | handheld | hold | ITM, 20% of time: median -43.27, 97.5th -31.76
+fss | indoor_trad | none | ITM, 20% of time: median -18.50, 97.5th -15.68
+fss | indoor_trad | hold | ITM, 20% of time: median -33.89, 97.5th -29.47
+fss | indoor_mix | none | ITM, 20% of time: median -21.13, 97.5th -17.53
+fss | indoor_mix | hold | ITM, 20% of time: median -36.55, 97.5th -31.82
+fss | handheld | none | ITM, 0.03% of time, in-packet: median -20.75, 97.5th -9.87
+fss | handheld | hold | ITM, 0.03% of time, in-packet: median -35.80, 97.5th -24.45
+fss | indoor_trad | none | ITM, 0.03% of time, in-packet: median -11.19, 97.5th -8.38
+fss | indoor_trad | hold | ITM, 0.03% of time, in-packet: median -26.49, 97.5th -22.13
+fss | indoor_mix | none | ITM, 0.03% of time, in-packet: median -13.82, 97.5th -10.23
+fss | indoor_mix | hold | ITM, 0.03% of time, in-packet: median -29.14, 97.5th -24.49
+fss | handheld | none | ITM, 0.005% of time, in-packet: median -20.75, 97.5th -9.87
+fss | handheld | hold | ITM, 0.005% of time, in-packet: median -35.75, 97.5th -24.45
+fss | indoor_trad | none | ITM, 0.005% of time, in-packet: median -11.19, 97.5th -8.38
+fss | indoor_trad | hold | ITM, 0.005% of time, in-packet: median -26.45, 97.5th -22.12
+fss | indoor_mix | none | ITM, 0.005% of time, in-packet: median -13.82, 97.5th -10.23
+fss | indoor_mix | hold | ITM, 0.005% of time, in-packet: median -29.11, 97.5th -24.48
+fss | handheld | none | Free-space bound, in-packet: median -20.74, 97.5th -9.87
+fss | handheld | hold | Free-space bound, in-packet: median -35.53, 97.5th -24.43
+fss | indoor_trad | none | Free-space bound, in-packet: median -11.19, 97.5th -8.38
+fss | indoor_trad | hold | Free-space bound, in-packet: median -26.32, 97.5th -22.07
+fss | indoor_mix | none | Free-space bound, in-packet: median -13.82, 97.5th -10.23
+fss | indoor_mix | hold | Free-space bound, in-packet: median -28.96, 97.5th -24.43
+    receiver                   change                    median_IN_dB    p97_5_IN_dB
+    ________    _____________________________________    ____________    ___________
+
+     "fs"       "Base"                                     -22.255         -20.026  
+     "fs"       "0.25 km clutter loss held"                -27.958          -27.18  
+     "fs"       "50/50 building mix"                       -24.823         -21.805  
+     "fs"       "Densities are totals at 5% activity"      -37.306         -28.034  
+     "fs"       "Measured device EIRP (-0.54 dB)"          -22.795         -20.566  
+     "fs"       "Monte Carlo boundary at 10 km"            -22.343          -19.77  
+     "fs"       "Second random seed"                       -22.304         -19.899  
+     "fss"      "Base"                                     -18.497         -15.683  
+     "fss"      "0.25 km clutter loss held"                -33.893          -29.47  
+     "fss"      "50/50 building mix"                       -21.128         -17.531  
+     "fss"      "Densities are totals at 5% activity"      -34.169         -24.219  
+     "fss"      "Measured device EIRP (-0.54 dB)"          -19.037         -16.223  
+     "fss"      "Monte Carlo boundary at 10 km"            -18.626         -15.347  
+     "fss"      "Second random seed"                       -18.521         -15.834  
+
