@@ -1,0 +1,1 @@
+Four panels. The amplitude distribution of an HRP packet in the fixed-link and FSS receivers has a heavier tail than Gaussian noise. The power envelope shows short spikes. A recreation of NTIA TR-02-393 shows an FEC chain tolerating rare pulses far above the carrier. After FEC, HRP and Gaussian interference of equal power give similar error rates.

@@ -263,6 +263,38 @@ Patterns, channel power, and the P.528 tables are independent, so they run in pa
 - Data gap: federal FS link locations, heights, and gains aren't public. The model uses ITU ranges and synthetic links.
 - Data gap: no public drone UWB transmit duty cycle. The plan carries over paper 1's citation table (0.006%-5%, NPRM 1%).
 
+## From I/N to link performance: the analysis ladder (added December 2, 2026)
+
+I/N criteria (−20 dB here; −6 dB or −10 dB in other federal studies) assume interference that behaves like added Gaussian noise. HRP UWB is pulsed, so each rung below tests that assumption one step closer to what the link actually delivers. Rungs 1-7 are built; rungs 8-10 are planned.
+
+| Rung | Method | Metric | Needs | Status |
+| --- | --- | --- | --- | --- |
+| 1 | I/N against the ITU-R criterion | I/N (dB), threshold distance | Victim noise, gain, criterion | Built (`fixed_victim_interference_rev1`, Figures 1-2) |
+| 2 | Threshold degradation | Fade margin lost, 10 log10(1 + I/N) | Rung 1 | Built |
+| 3 | SINR against a fixed modulation | Margin to the receiver threshold | Wanted-link budget, radio thresholds | Built (`acm_link_budget.csv`) |
+| 4 | Adaptive coding and modulation | Mode and throughput against time per crossing, and against fade depth | Per-mode power, threshold, and throughput (Cambium PTP 820C NTIA datasheet) | Built (`acm_select_rev1`, `viz13_fs_acm_rev1`) |
+| 5 | Is the UWB signal noise-like in the victim receiver? | APD, 99.99% peak-to-average ratio, share of symbols hit, hit run lengths, against Gaussian noise | IEEE 802.15.4z HRP waveform (`lrwpanWaveformGenerator`), victim receive filter | Built (`uwb_hrp_fs_rx_rev1`) |
+| 6 | Uncoded symbol errors with the real waveform | SER and the noise-equivalent I/N (penalty over Gaussian) | Rung 5 waveform, victim modulation | Built (`pulsed_vs_gaussian_ser_rev1`) |
+| 7 | Coded performance (forward error correction) | Pre- and post-FEC BER, pulsed against Gaussian | FEC chain; recreate NTIA TR-02-393 first | Built for the DVB-S chain (`fec_pulsed_dvbs_rev1`); DVB-S2 LDPC planned |
+| 8 | Availability and error performance | Added unavailability and errored seconds (ITU-R F.1668 objectives), from fade statistics (ITU-R P.530) and drone occupancy of the beam | Geoclimatic factor for a site (P.530), occupancy from the crossing model | Planned |
+| 9 | Aggregate traffic | Distribution of throughput loss from many drones over a year | FAA density chain (paper 1), rungs 4 and 8 | Planned |
+| 10 | Hardware measurement | Measured BER, errored seconds, and ACM steps with an 802.15.4z signal injected into a real fixed-link radio and an FSS modem | Laboratory, radios, vector signal generator (the NTIA ITS method of TR-05-419 and TR-06-437) | Recommended |
+
+### Research on pulsed interference, forward error correction, and the FSS downlink
+
+| Source | What it did | Bearing on this plan |
+| --- | --- | --- |
+| NTIA TR-02-393, Sanders (2002) | Injected co-channel pulses into an operational 4 GHz digital earth station (QPSK, about 20 Msps, Viterbi, Reed-Solomon, interleaving) | Low duty cycle pulses are tolerated far above the carrier; failure when more than about 5% of symbols are hit continuously. Recreated in rung 7. |
+| NTIA TR-05-419 and TR-06-437, Cotton et al. (2005-2006) | Measured C-band satellite DTV receivers against dithered-pulse, direct-sequence, and multiband OFDM UWB | Some UWB signals act like Gaussian noise, some are more harmful; burst duration, burst interval, on-time, and peak-to-average ratio predict which. Caution for narrower receivers. |
+| NTIA TR-03-402 (2003) | UWB into public safety P25 and analog radios | Average UWB power in the receiver bandwidth predicted interference; signal type mattered little. |
+| JRC EUR 24833, Fuehrer et al. (2011) | Pulsed UWB short-range radar against a generated 28 MHz single-carrier QAM link at 26 GHz | No measurable impact at I/N −20 dB; at equal mean power, longer pulse intervals (higher peaks) hurt more. |
+| ECC Report 327, sec. 5.2.1.5 and Annex 3 | Peak power criterion for FS, I_P50/N_A50 ≤ +5 dB, from Report ITU-R SM.2057 | ITU-R found both the mean (I/N) and the peak criteria needed to protect FS. The paper checks both. |
+| Chiani and Giorgetti, Proc. IEEE 97(2), 2009 | Theory of UWB-narrowband coexistence | The pulse rate against the victim bandwidth decides whether UWB looks like noise or like pulses. |
+| ECC Report 94 (2006); ITU-R SM.2022 | Measured low duty cycle UWB against a WiMAX link's services; BER of fixed links under interference against noise | Service-level measurement method; interference-limited planning. |
+| LDPC decoding in impulsive noise (Savard et al., 2018-2019; PLOS One 2021) | Belief-propagation decoders fed Gaussian log-likelihoods degrade under impulsive interference; blanking or adapted log-likelihoods recover it | Bears on DVB-S2 FSS modems and LDPC fixed-link radios. |
+
+[CONFIRM] Which modem and FEC the DoW X-band earth stations use (for example DVB-S2 or MIL-STD-188-165B); the plan assumes a public DVB-S2-like LDPC chain until told otherwise.
+
 ## Citations to the ECC reports
 
 The working paper carries these as footnotes; the code that reproduces them is `matlab/ecc/`.

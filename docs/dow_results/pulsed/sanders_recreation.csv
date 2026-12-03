@@ -1,0 +1,4 @@
+pri_symbols,share_symbols_hit_pct,threshold_peak_IC_dB,published_threshold_dB
+10,10,7.5,0
+100,1,12.5,20
+1000,0.1,NaN,70
