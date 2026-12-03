@@ -22,15 +22,14 @@ classdef test_f1245_gain_rev1 < matlab.unittest.TestCase
         end
 
         function large_dish_branch(tc)
-            % 3.0 m at 7500 MHz, Gmax 45 dBi: lambda = 0.039972 m, D/lambda = 75.05 -> still <= 100.
-            % Use 6.0 m at 7500 MHz instead: D/lambda = 150.10 (> 100: recommends 2.1.1), Gmax 50 dBi.
-            % G1 = 2 + 15 log10(150.10) = 34.643; phi_m = (20/150.10) sqrt(50 - 34.643) = 0.52215 deg
-            % phi_r = 12.02 * 150.10^-0.6 = 0.59008 deg
-            % phi = 0.55 (between phi_m and phi_r): G1 = 34.643
+            % 6.0 m at 7500 MHz instead: D/lambda = 150.10 (> 100: recommends 2.1.1), Gmax 50 dBi.
+            % G1 = 2 + 15 log10(150.10) = 34.646; phi_m = (20/150.10) sqrt(50 - 34.646) = 0.52210 deg
+            % phi_r = 12.02 * 150.10^-0.6 = 0.59439 deg
+            % phi = 0.55 (between phi_m and phi_r): G1 = 34.646
             % phi = 5:   29 - 25 log10(5) = 11.526
             % phi = 100: -13
             g = f1245_gain_rev1([0.55 5 100], 6.0, 7500, 50);
-            tc.verifyEqual(g, [34.643 11.526 -13], 'AbsTol', 2e-3);
+            tc.verifyEqual(g, [34.646 11.526 -13], 'AbsTol', 2e-3);
         end
     end
 end
