@@ -45,6 +45,8 @@ L = L_ITM(d, time %) + L_clutter(d, location %)
 
 # Code
 
+**Dependencies.** P.2108 comes only from `nicklasorte/itu_p2108` (`src/p2108_terrestrial_rev1`), and ITM only from `nicklasorte/matlab_itm` (`itm_p2p_rev1`). Both are cloned next to this repo and added to the path, the way `aggregate_drone_mc_rev4.m` loads `itu_p2108` (a `p2108_src` option defaulting to the sibling clone, with an error naming the repo if it's missing). The older local copy `matlab/p2108_terrestrial_clutter_rev1.m` isn't used by the new code.
+
 - `ground_path_loss_rev1.m`: flat profile, ITM, short-path rules, P.2108. Vectorized over distance and location percentage.
 - `ground_victim_interference_rev1.m`: device position to receiver off-axis angle and gain (reusing the geometry of `fixed_victim_interference_rev1`), then I/N.
 - `example_ground_uwb_rev1.m`: T1-T4, writing `docs/dow_results/ground/*.csv`.
