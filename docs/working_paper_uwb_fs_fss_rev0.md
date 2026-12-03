@@ -18,6 +18,7 @@ This paper answers the Department of War (DoW) concerns about interference to FS
 - **A drone flying toward the link.** On the beam centreline, a drone meets the long-term criterion 7.9 km out, but the radio first loses throughput only 108 m out in clear sky (1.3 km in a 30 dB fade). Across the link, the drone is above the criterion only within about 54 m of the path.
 - **UWB pulses inside these receivers.** A real IEEE 802.15.4z packet is spikier than noise inside a 25-30 MHz receiver, but its hard hits are short (at most 3 symbols). Uncoded, it acts like noise 0.6-0.9 dB stronger. After FEC, including the DVB-S2 LDPC code used by current FSS modems, it acts like noise of equal power. LDPC receivers do need blanking against rare, strong pulses, which HRP doesn't produce at these bandwidths. The I/N criterion is close to the right yardstick for these receivers.
 - **Drone displays.** Today's outdoor shows use satellite positioning and emit no UWB. A UWB swarm that only listens adds nothing. A swarm taking turns on one channel acts like one drone transmitting continuously. Only 100 drones transmitting independently and continuously add 20 dB, and a whole display fits in the fixed link's beam only several kilometers out.
+- **Ground devices legal today.** Phones and indoor devices, with ITM over flat terrain and P.2108 clutter, stay below the long-term criterion at the fixed link and reach it at the FSS earth station only if devices within 250 m get no clutter loss. Holding the 0.25 km clutter loss puts every case at least 7.2 dB below. All short-term criteria are met.
 - **Time, not distance, is what protects either receiver.** The long-term criteria allow interference for 20% of the time. A drone that transmits less than 20% of the time can't exceed them on its own, at any distance. Every cited study in this band assumes average activity of 5% or less.
 
 These are threshold distances against ITU-R sharing criteria for one drone. They aren't a finding of harmful interference as defined in 47 CFR 2.1.
@@ -382,10 +383,60 @@ Two facts limit the worst row:
 
 **Planned analysis.** The plan in `plan_further_analyses_fs_fss_rev1.md` (section G) places displays of 100, 500, and 2,000 drones around each receiver under each of the four swarm designs. It also tests whether one show can use up the short-term allowance, and cross-checks the result against the SM.1757 methods. The display size, show duration, and shows per year at a site are fixed jointly with DoW before the runs.
 
+# Terrestrial UWB devices
+
+UWB devices on the ground, such as a phone or a tag in someone's hand, are legal today under 47 CFR 15.519 (handheld) and 15.517 (indoor).[^cfr519][^cfr517] They set a baseline: the share of each criterion already used before any drone flies. This section applies paper 2's two receivers to them, following `plan_terrestrial_uwb_fs_fss_rev1.md`.
+
+**Devices.** One device or a population of devices at 1.5 m, at −41.3 dBm/MHz, on channel 8. Handheld devices are outdoors at street level. Indoor devices are on the ground floor. Populations use paper 1's urban densities: 7 handheld devices per km² outdoors and 500 per km² indoors (ECC Report 327, as summarized by FiRa). Paper 1 codes these as active devices, so no activity factor is applied. ECC Report 327's Table 1 lists density and activity factor separately, so the densities may count all devices, not only active ones. If so, the aggregate results below fall by 10·log10(1/activity), for example 13 dB at 5% activity. [CONFIRM: active or total.]
+
+**Propagation.**
+
+- **ITM over flat terrain.** NTIA's Irregular Terrain Model (ITM) v1.4, point-to-point mode, from a MATLAB port matched to the NTIA C++ reference,[^itm] over a flat profile, with climate 5, N₀ = 301, vertical polarization, and 50% confidence. ITM's location variability is turned off because the clutter model supplies location statistics. The loss is never allowed below free space. Below 1 km, ITM's minimum distance, free space is used. ITU-R P.452 isn't used.
+- **Clutter at the device end.** ITU-R P.2108 section 3.2, from a validated MATLAB port,[^p2108] for paths of 0.25 km or more. Both receivers sit above the clutter. Below 0.25 km the model doesn't apply, so two rules bracket every result: no clutter loss (paper 1's conservative rule), or the 0.25 km loss held.
+- **Building entry loss.** ITU-R P.2109, drawn per device, from a MATLAB port,[^p2109] for traditional buildings and for a 50/50 mix of traditional and thermally efficient buildings.
+- **Short-term criteria.** ITM at the criterion's own time percentage, and free space plus clutter as a bound, both at in-packet power 7.3 dB above the 1 ms average. Neither includes multipath or anomalous-propagation enhancement. ITM flags these percentages as far in the tail of its distribution (60 flags per receiver in this run).
+- **Aggregate method.** Monte Carlo out to 5 km (1,000 realizations of device positions and clutter and building draws), and the ITU-R SM.1757 integral method beyond, to 60 km. The time percentage is shared by every device, because atmospheric variability is common to all paths. Moving the Monte Carlo boundary from 5 km to 10 km changed the median by 0.7 dB.
+
+**What ITM adds.** Over flat terrain, ITM equals free space (with the floor) out to about 10 km at 20% of time for both receivers. It adds 6 dB at 30 km for the fixed link and 9 dB at 20 km for the FSS earth station, near their radio horizons (35.6 km and 25.7 km). So for these paths the clutter model, not ITM, decides the result.
+
+**One device (long-term, if it transmits at least 20% of the time).**
+
+| Receiver | Case | I/N reaches −20 dB |
+| --- | --- | --- |
+| Fixed link | No clutter, on the link's azimuth | Out to 7.4 km |
+| Fixed link | P.2108 clutter, either short-path rule; or indoors | Never |
+| Fixed link | Device 30 m up with line of sight (hill or upper floor), free space | Out to 7.7 km (peak −8.9 dB at 1.4 km) |
+| FSS earth station | No clutter, or within 0.25 km under the no-clutter rule | Within 185 m |
+| FSS earth station | Clutter with the 0.25 km loss held; or indoors | Never |
+| FSS earth station | Device 30 m up with line of sight | Within 400 m |
+
+**Aggregate.** Upper end of the 95% interval over location realizations, against each criterion:
+
+| Receiver | Population | Short-path rule | Long-term (−20 dB) | Short-term |
+| --- | --- | --- | --- | --- |
+| Fixed link | Handheld, 7/km² | No clutter < 0.25 km | −22.0 dB, pass | −14.7 dB against +19 dB, pass |
+| Fixed link | Indoor, traditional, 500/km² | No clutter < 0.25 km | −20.0 dB, pass by 0.02 dB | −12.5 dB, pass |
+| Fixed link | Indoor, 50/50 mix | No clutter < 0.25 km | −21.8 dB, pass | −14.3 dB, pass |
+| Fixed link | All three | 0.25 km loss held | −27.2 dB or lower, pass | −18.9 dB or lower, pass |
+| FSS earth station | Handheld | No clutter < 0.25 km | −17.2 dB, inconclusive (median −28.1 dB) | −9.9 dB against −1.33 dB, pass |
+| FSS earth station | Indoor, traditional | No clutter < 0.25 km | −15.7 dB, inconclusive (median −18.5 dB) | −8.4 dB, pass |
+| FSS earth station | Indoor, 50/50 mix | No clutter < 0.25 km | −17.5 dB, inconclusive (median −21.1 dB) | −10.2 dB, pass |
+| FSS earth station | All three | 0.25 km loss held | −29.5 dB or lower, pass | −22.1 dB or lower, pass |
+
+The ITM estimate and the free-space bound differ by at most 0.3 dB on every short-term row, so the short-term verdicts don't depend on that choice. With 10 dB of apportionment, every row under the no-clutter rule fails the long-term criterion, and with the 0.25 km loss held three of six rows fail by 0.5 to 2.8 dB (fixed link indoor traditional and mix, FSS indoor traditional).
+
+**What this means.** Ground devices legal today use most of the long-term criterion at both receivers when devices within 250 m get no clutter loss, and they can reach it at the FSS earth station. The result turns on that short-path assumption: holding the 0.25 km clutter loss puts every case at least 7.2 dB below. Drones differ in two ways: they get no clutter loss, and they can fly into the main beam (sections above). The drone results should be judged against what ground devices leave of each criterion.
+
+**Not done yet.** The regression check against paper 1's ground baseline (plan T6) and the aggregate comparison with drones on a common propagation basis (T3, which needs the drone aggregate, plan B3) haven't run.
+
+![Figure 7: Terrestrial UWB devices into the fixed link and the FSS earth station: one device against distance, and the aggregate of handheld and indoor populations.](figures/viz/viz17_ground_uwb.png){width=6.3in}
+
 # Scope and limitations
 
 - **Generic FEC.** The FEC runs use the public DVB-S and DVB-S2 (LDPC, without the BCH outer code) chains at an assumed Es/N0 of 6 dB, not the vendor's or DoW's modems.
 - **No hysteresis.** Adaptive-modulation switching delay and hysteresis aren't in the datasheet, so a mode change is instant in the model.
+- **Ground densities.** The 7 and 500 per km² densities are treated as active devices; if they count all devices, the ground aggregate falls by about 13 dB at 5% activity.
+- **Flat terrain.** Real terrain can give a nearby device a clear path; the 30 m elevated case shows the effect for one device.
 - **One drone at a time.** The aggregate Monte Carlo analysis isn't in this revision. Drone displays are bounded by arithmetic only ("Drone displays" section).
 - **Co-channel only.** The drone's emission is assumed to fill the victim's reference bandwidth (both receivers here are inside channel 8). The channel 9 skirt into 7250-7737.6 MHz isn't computed.
 - **Free space and worst-case pointing.** The UWB antenna is isotropic at the limit, and the receiver points its boresight along the link or azimuth. There is no clutter or terrain shielding.
@@ -420,7 +471,7 @@ Two facts limit the worst row:
 [^s465]: Recommendation ITU-R S.465-6 (01/2010), *Reference radiation pattern of earth station antennas in the fixed-satellite service for use in coordination and interference assessment in the frequency range from 2 to 31 GHz*, https://www.itu.int/rec/R-REC-S.465/en.
 [^f699]: Recommendation ITU-R F.699, *Reference radiation patterns for fixed wireless system antennas for use in coordination studies and interference assessment in the frequency range from 100 MHz to about 86 GHz*, https://www.itu.int/rec/R-REC-F.699/en.
 [^p452]: Recommendation ITU-R P.452-18; MATLAB port at https://github.com/nicklasorte/matlab_itu_p452 (commit cf2b6db), adapted from the ITU-R reference code by I. Stevanovic, https://github.com/eeveetza/p452.
-[^p2108]: Recommendation ITU-R P.2108-1, section 3.2; MATLAB port at https://github.com/nicklasorte/itu_p2108 of the NTIA reference implementation.
+[^p2108]: Recommendation ITU-R P.2108-1, section 3.2 (unchanged in P.2108-2, November 2026); MATLAB port at https://github.com/nicklasorte/itu_p2108 of the NTIA reference implementation.
 [^commscope]: CommScope, VHLP6-7W, 1.8 m (6 ft) ValuLine High Performance Low Profile Antenna, 7.125-8.500 GHz, product datasheet (revised March 12, 2025), https://www.commscope.com/globalassets/digizuite/471785-p360-vhlp6-7w-4wh-d-external.pdf; radiation pattern envelope RPE 7081D, https://Commscope.com/globalassets/digizuite/46707-7081d-pdf.pdf.
 [^aviat]: Aviat Networks, WTM 4000 all-outdoor radio datasheet (ANSI), https://aviat-store.aviatnetworks.com/amfile/file/download/file/299/product/15240; WTM 4100 7 GHz model W41-7H06-DP2, https://aviat-store.aviatnetworks.com/W41-7H06-DP2.
 [^ptp820c]: Cambium Networks, NTIA PTP 820C Specification Sheet, Rev08152018, transmit power, receive sensitivity (30 MHz), and Ethernet throughput tables, https://www.cambiumnetworks.com/wp-content/uploads/2017/05/PTP-820C-NTIA-FIPS-Jan-2019.pdf.
@@ -439,5 +490,8 @@ Two facts limit the worst row:
 [^swarmshare]: J. Hu et al., "SwarmShare: Mobility-Resilient Spectrum Sharing for Swarm UAV Networking in the 6 GHz Band," IEEE (2021), https://par.nsf.gov/servlets/purl/10294460.
 [^ptp820chp]: Cambium Networks, PTP 820C HP datasheet (2021), receive sensitivity at BER 10⁻⁶, https://www.alliancecorporation.ca/wp-content/uploads/2026/02/Cambium-Networks-PTP-820C-HP-Datasheet.pdf.
 [^slm5650b]: Comtech, SLM-5650B satellite modem datasheet (2025), https://comtech.com/wp-content/uploads/2025/05/ds-SLM5650B-13625.pdf.
+[^cfr517]: 47 CFR 15.517, technical requirements for indoor UWB systems, https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-F/section-15.517.
+[^itm]: NTIA Irregular Terrain Model v1.4 (https://github.com/NTIA/itm); MATLAB port at https://github.com/nicklasorte/matlab_itm (`itm_p2p_rev1`).
+[^p2109]: Recommendation ITU-R P.2109, *Prediction of building entry loss*; MATLAB port at https://github.com/nicklasorte/BEL_itu_p2109 (`bel_itu_p2109_rev1`).
 
 DRAFT//PRE-DECISIONAL

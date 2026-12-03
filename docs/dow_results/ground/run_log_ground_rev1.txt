@@ -1,0 +1,79 @@
+         receiver                                 case                                      criterion               criterion_IN_dB    farthest_km_at_or_above
+    ___________________    __________________________________________________    _______________________________    _______________    _______________________
+
+    "Fixed link"           "No clutter"                                          "Long-term"                               -20                 7.3635         
+    "Fixed link"           "No clutter"                                          "Short-term (ECC 251)"                     19                    NaN         
+    "Fixed link"           "No clutter"                                          "Short-term (ECC 327)"                     19                    NaN         
+    "Fixed link"           "Clutter 50%, no clutter < 0.25 km"                   "Long-term"                               -20                    NaN         
+    "Fixed link"           "Clutter 50%, no clutter < 0.25 km"                   "Short-term (ECC 251)"                     19                    NaN         
+    "Fixed link"           "Clutter 50%, no clutter < 0.25 km"                   "Short-term (ECC 327)"                     19                    NaN         
+    "Fixed link"           "Clutter 50%, 0.25 km loss held"                      "Long-term"                               -20                    NaN         
+    "Fixed link"           "Clutter 50%, 0.25 km loss held"                      "Short-term (ECC 251)"                     19                    NaN         
+    "Fixed link"           "Clutter 50%, 0.25 km loss held"                      "Short-term (ECC 327)"                     19                    NaN         
+    "Fixed link"           "Clutter 5%, no clutter < 0.25 km"                    "Long-term"                               -20                    NaN         
+    "Fixed link"           "Clutter 5%, no clutter < 0.25 km"                    "Short-term (ECC 251)"                     19                    NaN         
+    "Fixed link"           "Clutter 5%, no clutter < 0.25 km"                    "Short-term (ECC 327)"                     19                    NaN         
+    "Fixed link"           "Indoor (P.2109 traditional, median), clutter 50%"    "Long-term"                               -20                    NaN         
+    "Fixed link"           "Indoor (P.2109 traditional, median), clutter 50%"    "Short-term (ECC 251)"                     19                    NaN         
+    "Fixed link"           "Indoor (P.2109 traditional, median), clutter 50%"    "Short-term (ECC 327)"                     19                    NaN         
+    "FSS earth station"    "No clutter"                                          "Long-term"                               -20                 0.1849         
+    "FSS earth station"    "No clutter"                                          "Short-term (ECC 327 Table 38)"         -1.33                    NaN         
+    "FSS earth station"    "Clutter 50%, no clutter < 0.25 km"                   "Long-term"                               -20                 0.1849         
+    "FSS earth station"    "Clutter 50%, no clutter < 0.25 km"                   "Short-term (ECC 327 Table 38)"         -1.33                    NaN         
+    "FSS earth station"    "Clutter 50%, 0.25 km loss held"                      "Long-term"                               -20                    NaN         
+    "FSS earth station"    "Clutter 50%, 0.25 km loss held"                      "Short-term (ECC 327 Table 38)"         -1.33                    NaN         
+    "FSS earth station"    "Clutter 5%, no clutter < 0.25 km"                    "Long-term"                               -20                 0.1849         
+    "FSS earth station"    "Clutter 5%, no clutter < 0.25 km"                    "Short-term (ECC 327 Table 38)"         -1.33                    NaN         
+    "FSS earth station"    "Indoor (P.2109 traditional, median), clutter 50%"    "Long-term"                               -20                    NaN         
+    "FSS earth station"    "Indoor (P.2109 traditional, median), clutter 50%"    "Short-term (ECC 327 Table 38)"         -1.33                    NaN         
+
+fs: ITM tail cautions 60; floor binds at 20% on 47 of 60 distances
+fss: ITM tail cautions 60; floor binds at 20% on 38 of 60 distances
+fs | Handheld outdoors, 7/km^2 | none | Long-term | ITM: median -29.99 [-36.41 -22.02] -> Pass
+fs | Handheld outdoors, 7/km^2 | none | Short-term (ECC 251) | ITM: median -22.42 [-28.02 -14.67] -> Pass
+fs | Handheld outdoors, 7/km^2 | none | Short-term (ECC 251) | Free-space bound: median -22.34 [-27.72 -14.66] -> Pass
+fs | Handheld outdoors, 7/km^2 | none | Short-term (ECC 327) | ITM: median -22.39 [-27.90 -14.66] -> Pass
+fs | Handheld outdoors, 7/km^2 | none | Short-term (ECC 327) | Free-space bound: median -22.34 [-27.72 -14.66] -> Pass
+fs | Handheld outdoors, 7/km^2 | hold | Long-term | ITM: median -35.35 [-36.53 -32.60] -> Pass
+fs | Handheld outdoors, 7/km^2 | hold | Short-term (ECC 251) | ITM: median -27.18 [-28.11 -24.81] -> Pass
+fs | Handheld outdoors, 7/km^2 | hold | Short-term (ECC 251) | Free-space bound: median -26.92 [-27.80 -24.67] -> Pass
+fs | Handheld outdoors, 7/km^2 | hold | Short-term (ECC 327) | ITM: median -27.07 [-27.98 -24.75] -> Pass
+fs | Handheld outdoors, 7/km^2 | hold | Short-term (ECC 327) | Free-space bound: median -26.92 [-27.80 -24.67] -> Pass
+fs | Indoor, 500/km^2, traditional | none | Long-term | ITM: median -22.25 [-24.38 -20.03] -> Pass
+fs | Indoor, 500/km^2, traditional | none | Short-term (ECC 251) | ITM: median -14.70 [-16.68 -12.57] -> Pass
+fs | Indoor, 500/km^2, traditional | none | Short-term (ECC 251) | Free-space bound: median -14.63 [-16.56 -12.53] -> Pass
+fs | Indoor, 500/km^2, traditional | none | Short-term (ECC 327) | ITM: median -14.67 [-16.63 -12.55] -> Pass
+fs | Indoor, 500/km^2, traditional | none | Short-term (ECC 327) | Free-space bound: median -14.63 [-16.56 -12.53] -> Pass
+fs | Indoor, 500/km^2, traditional | hold | Long-term | ITM: median -27.96 [-28.33 -27.18] -> Pass
+fs | Indoor, 500/km^2, traditional | hold | Short-term (ECC 251) | ITM: median -19.79 [-20.09 -19.14] -> Pass
+fs | Indoor, 500/km^2, traditional | hold | Short-term (ECC 251) | Free-space bound: median -19.54 [-19.83 -18.93] -> Pass
+fs | Indoor, 500/km^2, traditional | hold | Short-term (ECC 327) | ITM: median -19.69 [-19.98 -19.06] -> Pass
+fs | Indoor, 500/km^2, traditional | hold | Short-term (ECC 327) | Free-space bound: median -19.54 [-19.83 -18.93] -> Pass
+fs | Indoor, 500/km^2, 50/50 mix | none | Long-term | ITM: median -24.82 [-27.34 -21.80] -> Pass
+fs | Indoor, 500/km^2, 50/50 mix | none | Short-term (ECC 251) | ITM: median -17.27 [-19.60 -14.38] -> Pass
+fs | Indoor, 500/km^2, 50/50 mix | none | Short-term (ECC 251) | Free-space bound: median -17.19 [-19.46 -14.34] -> Pass
+fs | Indoor, 500/km^2, 50/50 mix | none | Short-term (ECC 327) | ITM: median -17.24 [-19.54 -14.36] -> Pass
+fs | Indoor, 500/km^2, 50/50 mix | none | Short-term (ECC 327) | Free-space bound: median -17.19 [-19.46 -14.34] -> Pass
+fs | Indoor, 500/km^2, 50/50 mix | hold | Long-term | ITM: median -30.52 [-30.96 -29.52] -> Pass
+fs | Indoor, 500/km^2, 50/50 mix | hold | Short-term (ECC 251) | ITM: median -22.35 [-22.71 -21.52] -> Pass
+fs | Indoor, 500/km^2, 50/50 mix | hold | Short-term (ECC 251) | Free-space bound: median -22.10 [-22.44 -21.31] -> Pass
+fs | Indoor, 500/km^2, 50/50 mix | hold | Short-term (ECC 327) | ITM: median -22.25 [-22.60 -21.43] -> Pass
+fs | Indoor, 500/km^2, 50/50 mix | hold | Short-term (ECC 327) | Free-space bound: median -22.10 [-22.44 -21.31] -> Pass
+fss | Handheld outdoors, 7/km^2 | none | Long-term | ITM: median -28.05 [-48.65 -17.17] -> Inconclusive
+fss | Handheld outdoors, 7/km^2 | none | Short-term (ECC 327 Table 38) | ITM: median -20.75 [-40.64 -9.87] -> Pass
+fss | Handheld outdoors, 7/km^2 | none | Short-term (ECC 327 Table 38) | Free-space bound: median -20.74 [-40.00 -9.87] -> Pass
+fss | Handheld outdoors, 7/km^2 | hold | Long-term | ITM: median -43.27 [-48.74 -31.76] -> Pass
+fss | Handheld outdoors, 7/km^2 | hold | Short-term (ECC 327 Table 38) | ITM: median -35.75 [-40.71 -24.45] -> Pass
+fss | Handheld outdoors, 7/km^2 | hold | Short-term (ECC 327 Table 38) | Free-space bound: median -35.53 [-40.06 -24.43] -> Pass
+fss | Indoor, 500/km^2, traditional | none | Long-term | ITM: median -18.50 [-21.51 -15.68] -> Inconclusive
+fss | Indoor, 500/km^2, traditional | none | Short-term (ECC 327 Table 38) | ITM: median -11.19 [-14.20 -8.38] -> Pass
+fss | Indoor, 500/km^2, traditional | none | Short-term (ECC 327 Table 38) | Free-space bound: median -11.19 [-14.19 -8.38] -> Pass
+fss | Indoor, 500/km^2, traditional | hold | Long-term | ITM: median -33.89 [-36.29 -29.47] -> Pass
+fss | Indoor, 500/km^2, traditional | hold | Short-term (ECC 327 Table 38) | ITM: median -26.45 [-28.76 -22.12] -> Pass
+fss | Indoor, 500/km^2, traditional | hold | Short-term (ECC 327 Table 38) | Free-space bound: median -26.32 [-28.52 -22.07] -> Pass
+fss | Indoor, 500/km^2, 50/50 mix | none | Long-term | ITM: median -21.13 [-24.85 -17.53] -> Inconclusive
+fss | Indoor, 500/km^2, 50/50 mix | none | Short-term (ECC 327 Table 38) | ITM: median -13.82 [-17.54 -10.23] -> Pass
+fss | Indoor, 500/km^2, 50/50 mix | none | Short-term (ECC 327 Table 38) | Free-space bound: median -13.82 [-17.53 -10.23] -> Pass
+fss | Indoor, 500/km^2, 50/50 mix | hold | Long-term | ITM: median -36.55 [-39.34 -31.82] -> Pass
+fss | Indoor, 500/km^2, 50/50 mix | hold | Short-term (ECC 327 Table 38) | ITM: median -29.11 [-31.78 -24.48] -> Pass
+fss | Indoor, 500/km^2, 50/50 mix | hold | Short-term (ECC 327 Table 38) | Free-space bound: median -28.96 [-31.52 -24.43] -> Pass

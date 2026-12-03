@@ -1,0 +1,26 @@
+receiver,scenario,criterion,criterion_IN_dB,farthest_km_at_or_above
+Fixed link,"No clutter",Long-term,-20,7.36348038484114
+Fixed link,"No clutter",Short-term (ECC 251),19,NaN
+Fixed link,"No clutter",Short-term (ECC 327),19,NaN
+Fixed link,"Clutter 50%, no clutter < 0.25 km",Long-term,-20,NaN
+Fixed link,"Clutter 50%, no clutter < 0.25 km",Short-term (ECC 251),19,NaN
+Fixed link,"Clutter 50%, no clutter < 0.25 km",Short-term (ECC 327),19,NaN
+Fixed link,"Clutter 50%, 0.25 km loss held",Long-term,-20,NaN
+Fixed link,"Clutter 50%, 0.25 km loss held",Short-term (ECC 251),19,NaN
+Fixed link,"Clutter 50%, 0.25 km loss held",Short-term (ECC 327),19,NaN
+Fixed link,"Clutter 5%, no clutter < 0.25 km",Long-term,-20,NaN
+Fixed link,"Clutter 5%, no clutter < 0.25 km",Short-term (ECC 251),19,NaN
+Fixed link,"Clutter 5%, no clutter < 0.25 km",Short-term (ECC 327),19,NaN
+Fixed link,"Indoor (P.2109 traditional, median), clutter 50%",Long-term,-20,NaN
+Fixed link,"Indoor (P.2109 traditional, median), clutter 50%",Short-term (ECC 251),19,NaN
+Fixed link,"Indoor (P.2109 traditional, median), clutter 50%",Short-term (ECC 327),19,NaN
+FSS earth station,"No clutter",Long-term,-20,0.184900030651214
+FSS earth station,"No clutter",Short-term (ECC 327 Table 38),-1.33,NaN
+FSS earth station,"Clutter 50%, no clutter < 0.25 km",Long-term,-20,0.184900030651214
+FSS earth station,"Clutter 50%, no clutter < 0.25 km",Short-term (ECC 327 Table 38),-1.33,NaN
+FSS earth station,"Clutter 50%, 0.25 km loss held",Long-term,-20,NaN
+FSS earth station,"Clutter 50%, 0.25 km loss held",Short-term (ECC 327 Table 38),-1.33,NaN
+FSS earth station,"Clutter 5%, no clutter < 0.25 km",Long-term,-20,0.184900030651214
+FSS earth station,"Clutter 5%, no clutter < 0.25 km",Short-term (ECC 327 Table 38),-1.33,NaN
+FSS earth station,"Indoor (P.2109 traditional, median), clutter 50%",Long-term,-20,NaN
+FSS earth station,"Indoor (P.2109 traditional, median), clutter 50%",Short-term (ECC 327 Table 38),-1.33,NaN
