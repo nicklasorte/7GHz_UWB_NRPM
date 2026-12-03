@@ -41,7 +41,7 @@ Each analysis produces a metric with a 95% interval (a Monte Carlo interval or a
 
 For each receiver (fixed link, FSS earth station) and each UWB channel (8, 9):
 
-1. **No interference expected:** every core analysis passes. The core analyses are B1, B2, B3, C4, F1 at the frozen apportionment case, and every row of the worse-case set W.
+1. **No interference expected:** every core analysis passes. The core analyses are B1, B2, B3, C4, F1 at the frozen apportionment case, every row of the worse-case set W, and G1-G2 when drone displays are in scope.
 2. **Interference possible, preventable:** a core analysis fails, and the core set passes again with one or more conditions from E2 applied. The verdict names the conditions.
 3. **Interference likely:** no tested condition makes the core set pass. The verdict recommends against drone UWB on that channel for that receiver class.
 4. **Inconclusive:** any core analysis is inconclusive after its rerun. The verdict says which one and what data would settle it (often D1).
@@ -135,6 +135,32 @@ Effort: S (under a day), M (a few days), L (weeks or outside help). Every thresh
 ## W. Worse-case set (core) (RT-05)
 
 Each row is a rerun of B1-B3 with one input at its severe end from the table above: 9 m FSS dish at 71 K; fixed-link noise −111.5 dBm/MHz; 48.6 dBi fixed-link dish; 5th-percentile FSS elevation; in-packet power +7.3 dB for the short-term criteria; several radios per drone; continuous activity; ACM satellite margin 1 dB (C2). Each row uses the same outcome rule.
+
+## G. Drone displays: many drones in a small area (core when the scenario is in scope)
+
+Large shows put 100 to several thousand drones in a volume a few hundred metres across. How much they add depends on how the swarm positions itself, more than on the drone count:
+
+- **Outdoor shows today use RTK GNSS,** not UWB (Verge Aero documentation). They add no UWB emission unless a future system adopts UWB.
+- **UWB swarms in time-difference-of-arrival (TDoA) mode:** fixed ground anchors transmit and the drones only listen (Bitcraze Loco Positioning System), so the swarm adds no airborne emission. The anchors are ground UWB (F2).
+- **UWB swarms in two-way ranging:** drones transmit in time slots on a shared channel, so adding drones divides the airtime rather than adding power (Bitcraze). The cluster then acts like at most one continuously transmitting drone per UWB channel and network in use.
+- **Uncoordinated transmitters:** N drones transmitting independently add 10·log10(N × activity) dB over one continuous drone.
+
+Bounding arithmetic from paper 2's link (derived, centreline, free space):
+
+| Case | Equivalent to | I/N reaches −20 dB | I/N reaches +19 dB |
+| --- | --- | --- | --- |
+| One drone continuous; 100 drones at 1% activity; one TDMA swarm on one channel | 0 dB over one continuous drone | 7.9 km | 89 m |
+| 100 drones transmitting independently and continuously, all in the beam | +20 dB | 79 km, beyond the 76 km radio horizon for 122 m and 55 m antennas, so line-of-sight-limited | 890 m |
+
+The beam is 52 m wide at 2 km, 209 m at 8 km, and 524 m at 20 km (1.5° beamwidth), so a whole show fits inside the beam only beyond several kilometres.
+
+| ID | Analysis | Method | Direction | Metric and threshold |
+| --- | --- | --- | --- | --- |
+| G1 | Show cluster against the fixed link and FSS earth station | N = 100, 500, and 2,000 drones placed in a show volume (proposed 300 m × 300 m × 100 m, base 20 m) at distances and offsets around each receiver; power sum in mW with `fs_drone_approach_rev1`; four MAC cases above (none, TDoA, TDMA per channel, independent at activity a) | Either | Time above each criterion per year ÷ apportioned allowance, with show duration and shows per year near a site frozen in the pre-registration. Same outcome rule |
+| G2 | Short-term criterion during one show | Peak cluster I/N over a show's duration (minutes) against the short-term allowances (142 s a year, ECC 251; 4.5×10⁻⁵%, ECC 327) | Worse | Pass only if one show can't use the whole short-term allowance at the frozen distances |
+| G3 | Aggregate method cross-check | Compare G1's Monte Carlo with the ITU-R SM.1757 section 2.3 aggregation methods (integral, Monte Carlo, summation, airborne model) | Either | Agreement within 1 dB, or the difference explained |
+
+How others treat many devices: ITU-R SM.1757 section 2.3 gives integral, Monte Carlo, and summation methods for aggregates of UWB devices, including an airborne aggregate model. ECC Report 64 sets aggregate interference objectives for fixed links in the 7 and 8 GHz bands, apportioned under ITU-R F.1094. ECC Report 327 models outdoor UWB by density (for example up to 400 devices per km² for fixed outdoor installations) and activity factor. Academic work on UAV swarms sharing 6 GHz with fixed links and FSS (SwarmShare, IEEE 2021) found no closed-form model for the swarm's aggregate interference and used Monte Carlo instead.
 
 # Regulatory scenarios (P8)
 
