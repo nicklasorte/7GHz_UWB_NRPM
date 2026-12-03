@@ -1,0 +1,9 @@
+rate,scenario,first_failing_IN_dB,gaussian_prediction_IN_dB
+1/2,"Gaussian",4,3.3491146137323
+1/2,"HRP, total-noise LLR",4,3.3491146137323
+1/2,"HRP, thermal-noise LLR",3,3.3491146137323
+1/2,"HRP, blanking 6 dB",4,3.3491146137323
+3/4,"Gaussian",-2,-2.41101072721971
+3/4,"HRP, total-noise LLR",-2,-2.41101072721971
+3/4,"HRP, thermal-noise LLR",-2,-2.41101072721971
+3/4,"HRP, blanking 6 dB",-2,-2.41101072721971
