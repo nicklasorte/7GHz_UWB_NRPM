@@ -1,0 +1,1 @@
+Scatter of the 99.99% peak-to-average ratio against the strongest device's share. Worst-case realizations: median share 21%, median ratio 10.8 dB. One device: 15.1 dB.

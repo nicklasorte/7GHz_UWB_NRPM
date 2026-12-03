@@ -1,0 +1,1 @@
+Two panels for the fixed link. (a) Long-term I/N from one ground device against distance with no clutter, clutter under two short-path rules, and indoors. (b) Aggregate long-term I/N with 95% intervals by population and rule. Without clutter one device reaches the fixed link's -20 dB criterion out to 7.4 km; in aggregate every case stays below it, at worst -20.0 dB.

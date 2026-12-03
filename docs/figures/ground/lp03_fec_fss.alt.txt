@@ -1,0 +1,1 @@
+Bars of FSS aggregate I/N by case against vertical lines at the post-FEC failure points (+1, +3, and -2 dB). Smallest margin 6.4 dB.

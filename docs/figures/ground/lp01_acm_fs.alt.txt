@@ -1,0 +1,1 @@
+Two panels. (a) Throughput against fade depth with and without the worst rare-peak ground case; the curves nearly coincide. (b) Throughput lost: single one-step losses at 0.9% of fade depths for the everyday worst case.

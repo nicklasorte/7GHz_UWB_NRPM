@@ -1,0 +1,1 @@
+At the FSS earth station, the worst-case aggregate is close to noise: rare peaks 10.2 dB above the mean, against 15.6 dB for one device and 9.6 dB for Gaussian noise

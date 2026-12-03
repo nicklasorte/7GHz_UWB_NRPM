@@ -1,0 +1,1 @@
+Even the satellite dish's worst rare peak sits 6.4 dB below where the most fragile modeled decoder fails; the everyday worst case sits 13.7 dB below
