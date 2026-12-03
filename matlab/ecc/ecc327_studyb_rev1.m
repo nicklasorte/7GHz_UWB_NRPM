@@ -129,16 +129,18 @@ for idep = 1:opts.n_dep
     ns(idep) = nnz(st);
     cs = c0(st); as = A(st); ds = d(st); hq = ih(st);
     tot = wk(idep) + zeros(opts.n_time, 1);
-    chunk = max(1, floor(2e7 / max(numel(cs), 1)));
-    for t0 = 1:chunk:opts.n_time
-        tt = t0:min(opts.n_time, t0 + chunk - 1);
-        on = rand(rs, numel(cs), numel(tt)) < as;               % activity per device and instance
-        [kk, jj] = find(on);
-        if isempty(kk), continue; end
+    % active (device, instance) pairs, drawn sparsely: each device's number of active instances is
+    % Poisson(n_time * AF) (Binomial for n_time >> 1), at random instances; repeats removed.
+    % A dense device-by-instance draw is too slow at peak power (thousands of strong devices).
+    nk = poissinv(rand(rs, numel(cs), 1), opts.n_time * as);
+    kk = repelem((1:numel(cs))', nk);
+    jj = randi(rs, opts.n_time, numel(kk), 1);
+    kj = unique([kk jj], 'rows'); kk = kj(:, 1); jj = kj(:, 2);
+    if ~isempty(kk)
         tp = 0.001 + (50 - 0.001) * rand(rs, numel(kk), 1);     % time percentage per path and instance
         Lk = zeros(numel(kk), 1);
         for q = unique(hq(kk))', s = hq(kk) == q; Lk(s) = F{q}(log10(ds(kk(s))), log10(tp(s))); end
-        tot(tt) = tot(tt) + accumarray(jj, 10.^((cs(kk) - Lk) / 10), [numel(tt) 1]);
+        tot = tot + accumarray(jj, 10.^((cs(kk) - Lk) / 10), [opts.n_time 1]);
     end
     idb = 10 * log10(tot);
     out.exceed_lt(idep) = mean(idb > -20);
