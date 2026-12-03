@@ -22,10 +22,10 @@ classdef test_ground_victim_interference_rev1 < matlab.unittest.TestCase
             % 10 km on azimuth, 1.5 m: depression to device 0.306 deg + curvature 0.034 deg,
             % boresight -0.135 deg -> phi about 0.20 deg, inside the 0.75 deg half beamwidth:
             % gain within 3 dB of 40.1 dBi. FSL(10 km) = 129.83 dB.
-            % I/N = -41.3 + G - 129.83 + 109 -> between -65.1 and -62.1 dB
+            % I/N = -41.3 + G - 129.83 - (-109) = G - 62.13 -> G in (37.1, 40.1] gives -25.03 to -22.03 dB
             g = ground_victim_interference_rev1("fs", 10, 0, model = "fs", clutter = false);
-            tc.verifyGreaterThan(g.in_dB, -65.1);
-            tc.verifyLessThan(g.in_dB, -62.0);
+            tc.verifyGreaterThan(g.in_dB, -25.1);
+            tc.verifyLessThan(g.in_dB, -21.9);
             tc.verifyLessThan(g.phi_deg, 0.75);
         end
 
