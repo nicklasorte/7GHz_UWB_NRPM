@@ -54,7 +54,7 @@ for k = 1:numel(cs)
     m0 = @(f) string(radio.mode(b.index(abs(fade - f) < 1e-9)));
     rows{k} = table(cs(k).name, cs(k).in_dB, r.rise_dB(1), mean(drop(fade <= 40)), max(b.throughput_Mbps - r.throughput_Mbps), ...
         mean(b.throughput_Mbps(fade <= 40) - r.throughput_Mbps(fade <= 40)), m0(0), m(0), m0(20), m(20), m0(30), m(30), ...
-        'VariableNames', {'case', 'IN_dB', 'threshold_rise_dB', 'share_of_fades_0_40dB_with_a_step_down', 'max_throughput_loss_Mbps', ...
+        'VariableNames', {'scenario', 'IN_dB', 'threshold_rise_dB', 'share_of_fades_0_40dB_with_a_step_down', 'max_throughput_loss_Mbps', ...
         'mean_throughput_loss_0_40dB_Mbps', 'mode_0dB_without', 'mode_0dB_with', 'mode_20dB_without', 'mode_20dB_with', 'mode_30dB_without', 'mode_30dB_with'});
 end
 A = vertcat(rows{:}); disp(A);
@@ -73,7 +73,7 @@ fc = struct('name', {"Long-term upper, no clutter < 0.25 km", "Long-term upper, 
     'in_dB', {up(D, "fss", lt, "none"), up(D, "fss", lt, "hold"), up(E, "fss", lt, "none"), ...
     up(D, "fss", "ITM, 0.03% of time, in-packet", "none"), up(D, "fss", "ITM, 0.005% of time, in-packet", "none")});
 B = table([fc.name]', [fc.in_dB]', 10 * log10(1 + 10.^([fc.in_dB]' / 10)), dvbs_ok - [fc.in_dB]', l12 - [fc.in_dB]', l34 - [fc.in_dB]', ...
-    'VariableNames', {'case', 'IN_dB', 'noise_rise_dB', 'margin_to_dvbs_error_free_limit_dB', 'margin_to_ldpc_half_failure_dB', 'margin_to_ldpc_3q_failure_dB'});
+    'VariableNames', {'scenario', 'IN_dB', 'noise_rise_dB', 'margin_to_dvbs_error_free_limit_dB', 'margin_to_ldpc_half_failure_dB', 'margin_to_ldpc_3q_failure_dB'});
 B.Properties.Description = sprintf('DVB-S error-free to %+g dB; LDPC 1/2 first fails at %+g dB, 3/4 at %+g dB (HRP, Es/N0 6 dB)', dvbs_ok, l12, l34);
 disp(B); writetable(B, fullfile(out, 'fss_fec_margin.csv'));
 
@@ -97,12 +97,12 @@ for q = 1:2
     single_seq{q} = pk{1};
     stats = @(x) [10 * log10(prctile(abs(x).^2, 99.99) / mean(abs(x).^2)), mean(abs(x).^2 > 10 * mean(abs(x).^2))];
     s1 = stats(pk{1});
-    wrows{end + 1, 1} = table(rxs(q).rx, "One device", 1, s1(1), s1(2), 'VariableNames', {'receiver', 'case', 'top_share', 'papr_9999_dB', 'share_symbols_10dB_above_mean'}); %#ok<SAGROW>
+    wrows{end + 1, 1} = table(rxs(q).rx, "One device", 1, s1(1), s1(2), 'VariableNames', {'receiver', 'scenario', 'top_share', 'papr_9999_dB', 'share_symbols_10dB_above_mean'}); %#ok<SAGROW>
     for K = [2 5 20]
         x = zeros(n, 1);
         for s = 1:K, x = x + circshift(pk{s}, randi(rs, n)) / sqrt(K); end
         sk = stats(x);
-        wrows{end + 1, 1} = table(rxs(q).rx, sprintf("%d equal devices", K), 1 / K, sk(1), sk(2), 'VariableNames', {'receiver', 'case', 'top_share', 'papr_9999_dB', 'share_symbols_10dB_above_mean'}); %#ok<SAGROW>
+        wrows{end + 1, 1} = table(rxs(q).rx, sprintf("%d equal devices", K), 1 / K, sk(1), sk(2), 'VariableNames', {'receiver', 'scenario', 'top_share', 'papr_9999_dB', 'share_symbols_10dB_above_mean'}); %#ok<SAGROW>
     end
     best = 0;
     for j = near'
@@ -110,7 +110,7 @@ for q = 1:2
         x = sqrt(o.rest_share(j)) * (randn(rs, n, 1) + 1i * randn(rs, n, 1)) / sqrt(2);
         for s = 1:n_pk, x = x + sqrt(w(s)) * circshift(pk{s}, randi(rs, n)); end
         sj = stats(x);
-        wrows{end + 1, 1} = table(rxs(q).rx, "97.5th-percentile realization", w(1), sj(1), sj(2), 'VariableNames', {'receiver', 'case', 'top_share', 'papr_9999_dB', 'share_symbols_10dB_above_mean'}); %#ok<SAGROW>
+        wrows{end + 1, 1} = table(rxs(q).rx, "97.5th-percentile realization", w(1), sj(1), sj(2), 'VariableNames', {'receiver', 'scenario', 'top_share', 'papr_9999_dB', 'share_symbols_10dB_above_mean'}); %#ok<SAGROW>
         if w(1) > best, best = w(1); agg_seq{q} = x / sqrt(mean(abs(x).^2)); end   % keep the least noise-like (largest top share)
     end
 end

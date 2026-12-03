@@ -1,4 +1,4 @@
-receiver,case,top_share,papr_9999_dB,share_symbols_10dB_above_mean
+receiver,scenario,top_share,papr_9999_dB,share_symbols_10dB_above_mean
 fs,One device,1,15.0981210327002,0.00592672413793103
 fs,2 equal devices,0.5,13.452009172679,0.00350215517241379
 fs,5 equal devices,0.2,11.0036136647363,0.000269396551724138
