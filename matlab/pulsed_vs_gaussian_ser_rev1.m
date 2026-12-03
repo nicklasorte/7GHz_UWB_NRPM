@@ -8,7 +8,8 @@ function out = pulsed_vs_gaussian_ser_rev1(i_sym, M, cn_dB, in_dB, opts)
 %   Gaussian I/N that gives the same SER as the real waveform (the
 %   noise-equivalent I/N). in_dB may be a vector.
 %
-%   Name-value options: n_sym (2e6 symbols per point), seed (1).
+%   Name-value options: n_sym (2e6 symbols per point), grid_step_dB (0.25,
+%   spacing of the Gaussian reference grid), seed (1).
 %   The interference is read cyclically from a random start, so its
 %   time structure (bursts, run lengths) is kept.
 %   Built-ins: qammod, qamdemod, RandStream, fzero (noise-equivalent I/N
@@ -19,6 +20,7 @@ arguments
     cn_dB (1,1) double
     in_dB (1,:) double
     opts.n_sym (1,1) double {mustBeInteger, mustBePositive} = 2e6
+    opts.grid_step_dB (1,1) double {mustBePositive} = 0.25
     opts.seed (1,1) double = 1
 end
 rs = RandStream('mrg32k3a', Seed=opts.seed);
@@ -39,7 +41,7 @@ for k = 1:numel(in_dB)
     ser_gauss(k) = ser(s + w + a * g);
 end
 % Noise-equivalent I/N: Gaussian I/N on a dense grid giving the same SER
-grid_dB = -40:0.25:20;
+grid_dB = -30:opts.grid_step_dB:10;
 ser_grid = zeros(size(grid_dB));
 for k = 1:numel(grid_dB)
     ser_grid(k) = ser(s + w + sig_n * 10^(grid_dB(k) / 20) * g);

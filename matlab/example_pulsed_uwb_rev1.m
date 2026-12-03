@@ -12,7 +12,7 @@
 %      symbols, as peak I/C (sanders_recreation.csv).
 %   D. The same FEC chain with the HRP waveform against Gaussian
 %      interference at equal I/N (fec_hrp_vs_gauss.csv).
-%   Run: matlab -batch "run('matlab/example_pulsed_uwb_rev1.m')"  (about 10 minutes)
+%   Run: matlab -batch "run('matlab/example_pulsed_uwb_rev1.m')"  (about 10 minutes; 2048 QAM uses 1e5 symbols)
 
 here = fileparts(mfilename('fullpath'));
 addpath(here);
@@ -49,7 +49,13 @@ n_rx = p.fs.n_dBm_MHz + 10 * log10(p.fs.radio.bw_MHz);
 B = cell(numel(Ms), 1);
 for k = 1:numel(Ms)
     cn = p.fs.radio.threshold_dBm(p.fs.radio.mode == modes(k)) - n_rx + 3;   % 3 dB above the mode's threshold C/N
-    t = pulsed_vs_gaussian_ser_rev1(hrp{1}.symbols_norm(hrp{1}.symbols_on), Ms(k), cn, [-20 -10 -6 0], n_sym = 1e6);
+    if Ms(k) == 2048
+        n_k = 1e5; step_k = 1;                                    % 2048 QAM (cross) demodulates exhaustively: 2 s per 1e5 symbols in R2025b
+    else
+        n_k = 1e6; step_k = 0.25;
+    end
+    t = pulsed_vs_gaussian_ser_rev1(hrp{1}.symbols_norm(hrp{1}.symbols_on), Ms(k), cn, [-20 -10 -6 0], ...
+        n_sym = n_k, grid_step_dB = step_k);
     t.mode = repmat(modes(k), height(t), 1); t.cn_dB = repmat(cn, height(t), 1);
     B{k} = t;
 end
