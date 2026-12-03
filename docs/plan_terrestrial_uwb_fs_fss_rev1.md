@@ -42,7 +42,7 @@ L = max(L_ITM(d, time %), L_FS(d)) + L_clutter(d, location %) + L_building
 
 ## Short-term criteria (RT-01)
 
-ITM has almost no time variability on paths of a few kilometres, and the port flags percentages below about 0.1% as far in the tail (README; core line 826). It has no ducting or multipath enhancement. So ITM isn't used for short-term criteria. The short-term level is bounded by free space plus clutter (clutter is a location statistic, independent of time), at in-packet power. That bound has no anomalous-propagation enhancement either; whether to add one, for example ITU-R P.530 multipath enhancement on line-of-sight paths, or to cross-check with `nicklasorte/itu_p2001`, is a decision for the pre-registration [Nick to decide].
+ITM has almost no time variability on paths of a few kilometres, and the port flags percentages below about 0.1% as far in the tail (README; core line 826). So ITM isn't used for short-term criteria. The short-term level is free space plus clutter (clutter is a location statistic, independent of time), at in-packet power. **Decision (Nick, December 3, 2026): no multipath or anomalous-propagation enhancement, and no ITU-R P.2001.** The paper states that the short-term bound has no enhancement term.
 
 ## Clutter
 
@@ -119,7 +119,7 @@ From `plan_further_analyses_fs_fss_rev1.md`:
 
 # Order of work
 
-1. Confirm the densities are active (ECC Report 327); decide the short-term enhancement question.
+1. Confirm the densities are active (ECC Report 327).
 2. Tests, then `ground_path_loss_rev1` and `ground_victim_interference_rev1`.
 3. T6 (regression) and T4, then T1, T5, T2, T3.
 4. Figure and paper section.
