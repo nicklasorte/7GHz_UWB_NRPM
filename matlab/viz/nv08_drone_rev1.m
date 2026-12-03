@@ -6,12 +6,13 @@ ax = tg_axes_rev1(fig, [0.10 0.15 0.62 0.52], c, '', 'Distance from the fixed-li
 S = {T.drone_beam_centerline_dB, T.drone_122m_dB, T.phone_outdoor_dB, T.phone_indoor_dB};
 lab = ["Drone in the beam", "Drone at 122 m (400 ft)", "Phone outdoors", "Phone indoors"];
 cols = [c.alert; c.text; c.accent; c.context];
+ynud = [4 -4 0 0];
 for k = 1:4
     semilogx(ax, T.distance_km, S{k}, '-o', 'Color', cols(k, :), 'MarkerFaceColor', cols(k, :), 'LineWidth', 2, 'MarkerSize', 6);
-    text(ax, T.distance_km(end) * 1.12, S{k}(end), lab(k), 'FontName', c.font, 'FontSize', 11, 'Color', cols(k, :), 'FontWeight', 'bold');
+    text(ax, T.distance_km(end) * 1.12, S{k}(end) + ynud(k), lab(k), 'FontName', c.font, 'FontSize', 11, 'Color', cols(k, :), 'FontWeight', 'bold');
 end
 yline(ax, p.fs.in_long_dB, '--', 'Everyday limit, -20 dB', 'Color', c.text, 'FontName', c.font, 'FontSize', 9, 'LabelHorizontalAlignment', 'left');
-set(ax, 'XScale', 'log'); xlim(ax, [0.4 12]); ylim(ax, [-90 30]);
+set(ax, 'XScale', 'log'); xlim(ax, [0.4 14]); ylim(ax, [-90 30]);
 set(ax, 'XTick', [0.5 1 2 5 10], 'XTickLabel', {'0.5', '1', '2', '5', '10'});
 [~, i2] = min(abs(T.distance_km - 2));
 gap = T.drone_beam_centerline_dB(i2) - T.phone_outdoor_dB(i2);

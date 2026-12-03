@@ -22,9 +22,9 @@ for k = 1:numel(cases)
         x0 = x0 + sh(k, j);
     end
 end
-set(ax, 'YTick', 1:numel(cases), 'YTickLabel', [cases.lab], 'YDir', 'reverse', 'FontSize', 11, 'TickLength', [0 0]); xlim(ax, [0 100]); ylim(ax, [0.4 numel(cases) + 0.6]);
+set(ax, 'YTick', 1:numel(cases), 'YTickLabel', [cases.lab], 'YDir', 'reverse', 'FontSize', 11, 'TickLength', [0 0]); xlim(ax, [0 100]); ylim(ax, [-0.2 numel(cases) + 0.6]);
 for j = 1:numel(blab)
-    text(ax, (j - 1) * 25, numel(cases) + 0.95, blab(j), 'FontName', c.font, 'FontSize', 10, 'Color', cols(j, :) * 0.8, 'FontWeight', 'bold');
+    text(ax, (j - 1) * 25, 0.05, blab(j), 'FontName', c.font, 'FontSize', 10, 'Color', cols(j, :) * 0.8, 'FontWeight', 'bold');
 end
 tg_page_rev1(fig, sprintf("At the satellite dish, devices within 250 m make up %.0f%% of the indoor-device interference under the cautious assumption; the question is what is next door, not what is across town", sh(1, 1)), ...
     "Mean aggregate from indoor devices (500 per km^2, traditional buildings), long-term, split by distance from the receiver. Cautious: no clutter loss within 250 m.", ...

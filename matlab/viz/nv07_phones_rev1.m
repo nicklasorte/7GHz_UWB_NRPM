@@ -10,8 +10,8 @@ set(ax, 'XTick', [0.3 0.5 1 2 5 10 20], 'XTickLabel', {'0.3', '0.5', '1', '2', '
 [~, i1] = min(abs(T.distance_km - 1));
 nfs = T.fs_devices_to_criterion_outdoor(i1); nfss = T.fss_devices_to_criterion_outdoor(i1);
 plot(ax, [1 1], [nfs nfss], 'o', 'MarkerFaceColor', c.text, 'MarkerEdgeColor', 'w', 'MarkerSize', 8);
-text(ax, 1.08, nfs, sprintf('Fixed link: %s phones at 1 km', local_fmt(nfs)), 'FontName', c.font, 'FontSize', 11, 'Color', c.accent, 'FontWeight', 'bold');
-text(ax, 1.08, nfss, sprintf('Satellite dish: %s phones at 1 km', local_fmt(nfss)), 'FontName', c.font, 'FontSize', 11, 'Color', c.context, 'FontWeight', 'bold');
+text(ax, 1.08, nfs / 4, sprintf('Fixed link: %s phones at 1 km', local_fmt(nfs)), 'FontName', c.font, 'FontSize', 11, 'Color', c.accent, 'FontWeight', 'bold');
+text(ax, 0.92, nfss * 4, sprintf('Satellite dish: %s phones at 1 km', local_fmt(nfss)), 'HorizontalAlignment', 'right', 'FontName', c.font, 'FontSize', 11, 'Color', c.context, 'FontWeight', 'bold');
 tg_page_rev1(fig, sprintf("It would take about %s phones transmitting at once, all 1 km from the fixed link on its path, to reach its everyday limit, and about %s for the satellite dish", local_fmt(nfs), local_fmt(nfss)), ...
     "Number of identical outdoor handheld devices, all at the same distance on the receiver's azimuth and all transmitting, whose combined power reaches I/N = -20 dB. ITM at 20% of time, clutter at 50% of locations.", ...
     "Source: nicklasorte/7GHz_UWB_NRPM, terrestrial UWB analysis; matlab/viz/nv07_phones_rev1.m.", ...
