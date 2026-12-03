@@ -10,7 +10,7 @@ for q = 1:2
     X = reshape(M.x_km, n, n); Y = reshape(M.y_km, n, n); Z = reshape(M.IN_dB, n, n);
     ax = tg_axes_rev1(fig, [0.06 + 0.47 * (q - 1) 0.15 0.36 0.52], c, ttl(q), 'East (km)', 'North (km)');
     imagesc(ax, X(1, :), Y(:, 1), Z); set(ax, 'YDir', 'normal'); colormap(ax, cm); clim(ax, [-80 0]);
-    [~, hc] = contour(ax, X, Y, Z, [lev{q} lev{q}], 'LineColor', c.alert, 'LineWidth', 1.4); %#ok<ASGLU> handle unused
+    contour(ax, X, Y, Z, [lev{q} lev{q}], 'LineColor', c.alert, 'LineWidth', 1.4);
     plot(ax, 0, 0, '^', 'MarkerFaceColor', c.text, 'MarkerEdgeColor', 'w', 'MarkerSize', 8);
     axis(ax, 'equal'); axis(ax, 'tight');
     cb = colorbar(ax); cb.Label.String = 'I/N, long-term (dB)'; cb.FontName = c.font; cb.Color = c.text;
