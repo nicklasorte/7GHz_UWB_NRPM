@@ -25,7 +25,7 @@ function [L, info] = ground_path_loss_rev1(d_km, f_mhz, h_rx_m, time_pct, loc_pc
 %   No ITU-R P.452. ITM percentages below about 0.1% are in its far tail;
 %   they are computed and counted in info.tail_cautions.
 %
-%   loc_pct and bel_p: scalars or columns matching d_km.
+%   d_km, loc_pct, and bel_p: scalars or columns of one length (scalars broadcast).
 %   info: floor_binds (logical, like L), itm_used (column),
 %   tail_cautions (count of ITM evaluations flagged far in the tail),
 %   clutter_dB and building_dB (columns).
@@ -48,7 +48,14 @@ arguments
     opts.dep_root (1,1) string = string(fileparts(fileparts(fileparts(mfilename('fullpath')))))
 end
 load_deps(opts.dep_root, opts.model, opts.clutter, opts.building ~= "");
-n = numel(d_km);
+m = max([numel(d_km), numel(loc_pct), numel(opts.bel_p)]);       % scalar inputs broadcast to the longest column
+if any([numel(d_km), numel(loc_pct), numel(opts.bel_p)] ~= 1 & [numel(d_km), numel(loc_pct), numel(opts.bel_p)] ~= m)
+    error('ground_path_loss_rev1:size', 'd_km, loc_pct, and bel_p must be scalars or columns of one length.');
+end
+d_km = d_km + zeros(m, 1);
+loc_pct = loc_pct + zeros(m, 1);
+opts.bel_p = opts.bel_p + zeros(m, 1);
+n = m;
 ae_m = 1000 * opts.k_factor * opts.re_km;
 d_m = 1000 * d_km;
 dz = opts.h_tx_m - h_rx_m - d_m.^2 / (2 * ae_m);                 % same geometry as fixed_victim_interference_rev1
