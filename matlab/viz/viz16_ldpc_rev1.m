@@ -34,13 +34,13 @@ for q = 1:2
     xline(ax, g, ':', 'Color', c.text);
     text(ax, g - 0.2, 0.55, sprintf('Gaussian\nprediction\n%+.1f dB', g), 'FontName', c.font, 'FontSize', 8, ...
         'Color', c.text, 'HorizontalAlignment', 'right');
-    xlim(ax, [min(B.level_dB) max(B.level_dB)]); ylim(ax, [0 1.05]);
+    xlim(ax, round(g) + [-3 3]); ylim(ax, [0 1.05]);           % zoom on the cliff around the Gaussian prediction
     xlabel(ax, 'I/N (dB)'); ylabel(ax, 'Frame error rate after LDPC');
     title(ax, sprintf('(%c) QPSK %s, Es/N0 = 6 dB', 'a' + q - 1, rates(q)), 'FontWeight', 'normal', 'FontSize', 10);
     set(ax, 'FontName', c.font, 'FontSize', 9, 'XColor', c.text, 'YColor', c.text); box(ax, 'off');
     if q == 1
         for k = 1:numel(cases)
-            text(ax, min(B.level_dB) + 0.3, 0.97 - 0.07 * (k - 1), lab(k), 'FontName', c.font, 'FontSize', 8.5, ...
+            text(ax, round(g) - 2.9, 0.97 - 0.07 * (k - 1), lab(k), 'FontName', c.font, 'FontSize', 8.5, ...
                 'Color', cols(k, :), 'FontWeight', 'bold');
         end
     end
@@ -58,23 +58,32 @@ for k = 1:numel(pri)
     series(k, 4) = dv.threshold_peak_IC_dB(dv.pri_symbols == pri(k));
     series(k, 5) = dv.published_threshold_dB(dv.pri_symbols == pri(k));
 end
+same = isequaln(series(:, 1), series(:, 2));              % the two noise estimators gave identical thresholds
+assert(same, 'viz16:estimators', 'Noise estimators differ in the pulse test; panel (c) shows them as one line.');
+show = [1 3 4 5];
 ccol = [c.accent; c.alert; c.text; c.context; c.context];
-slab = ["LDPC", "LDPC, floor-tracking", "LDPC, blanked", "DVB-S chain (model)", "Measured, TR-02-393"];
+lsty = ["-", "-", "-", "--", ":"];
+slab = ["LDPC", "", "LDPC, blanked", "DVB-S chain (model)", "Measured (TR-02-393)"];
 top = 85;                                                  % plotted at the top: no failure up to +80 dB
-for m = 1:5
+ends = zeros(1, 5);
+for m = show
     v = series(:, m); v(isnan(v)) = top;
-    plot(ax3, 100 ./ pri, v, ['-' char(mk(m))], 'Color', ccol(m, :), 'MarkerFaceColor', ccol(m, :), ...
-        'LineWidth', 1.4, 'MarkerSize', 6);
+    face = ccol(m, :); if m == 5, face = 'w'; end
+    plot(ax3, 100 ./ pri, v, [char(lsty(m)) char(mk(m))], 'Color', ccol(m, :), 'MarkerFaceColor', face, ...
+        'LineWidth', 1.6, 'MarkerSize', 7);
+    ends(m) = v(end);
 end
 yline(ax3, 80, ':', 'No failure up to +80 dB above this line', 'Color', c.text, 'FontName', c.font, 'FontSize', 8, ...
-    'LabelVerticalAlignment', 'top');
-set(ax3, 'XScale', 'log', 'XDir', 'reverse'); xlim(ax3, [0.07 14]); ylim(ax3, [-5 90]);
+    'LabelVerticalAlignment', 'bottom', 'LabelHorizontalAlignment', 'left');
+set(ax3, 'XScale', 'log', 'XDir', 'reverse'); xlim(ax3, [0.05 14]); ylim(ax3, [-5 92]);
 set(ax3, 'XTick', [0.1 1 10], 'XTickLabel', {'0.1%', '1%', '10%'});
 xlabel(ax3, 'Share of symbols hit by a pulse'); ylabel(ax3, 'First failing peak I/C (dB)');
 title(ax3, '(c) Pulses on a share of symbols', 'FontWeight', 'normal', 'FontSize', 10);
-for m = 1:5
-    text(ax3, 12, 72 - 6 * (m - 1), slab(m), 'FontName', c.font, 'FontSize', 8, ...
-        'Color', ccol(m, :), 'FontWeight', 'bold');           % stacked key at the top left, clear of the data
+lbl_y = struct('m', {1, 3, 4, 5}, 'y', {ends(1) + 4, 89, 77, ends(5) - 5});   % hand-placed so labels clear each other
+for q = 1:numel(lbl_y)
+    m = lbl_y(q).m;
+    text(ax3, 0.095, lbl_y(q).y, slab(m), 'FontName', c.font, 'FontSize', 8, 'Color', ccol(m, :), ...
+        'FontWeight', 'bold', 'HorizontalAlignment', 'right');
 end
 set(ax3, 'FontName', c.font, 'FontSize', 9, 'XColor', c.text, 'YColor', c.text); box(ax3, 'off');
 
