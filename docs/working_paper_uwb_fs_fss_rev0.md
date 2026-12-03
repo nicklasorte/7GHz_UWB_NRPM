@@ -14,6 +14,8 @@ This paper answers the Department of War (DoW) concerns about interference to FS
 
 - **Fixed link:** one drone flying in the link's main beam, transmitting at the regulatory limit, exceeds the long-term criterion out to 7.9 km. From 3.6 to 5.4 km out, the beam fills the whole band in which drones fly, so altitude limits don't keep a drone out of it. A drone crossing the beam at 15 mph is above the long-term criterion for 11-22 seconds per crossing. It exceeds the short-term criterion only within about 89 m of the receiver, and then for 0.15 seconds per crossing.
 - **FSS earth station:** the long-term free-space distance on boresight is 3.4 km. But at 400 ft, a drone meets the beam of a dish pointed at 10° only 550 m out, and it crosses that beam in about 21 seconds. Below 400 ft, the dish's side lobes reach 1.0 km.
+- **What the link actually loses (adaptive modulation).** With a public federal-band radio (Cambium PTP 820C NTIA), a drone 80 m out in the beam drops the link one modulation step, from 260 to 238 Mbit/s, for 0.35 seconds in clear sky. During a 30 dB fade it drops to QPSK for 2.55 seconds, without losing the link. A drone 2 km out matters only if a fade happens to sit within 0.6 dB of a modulation step.
+- **UWB pulses inside these receivers.** A real IEEE 802.15.4z packet is spikier than noise inside a 25-30 MHz receiver, but its hard hits are short (at most 3 symbols). Uncoded, it acts like noise 0.6-0.9 dB stronger. After FEC it acts almost like noise of equal power. The I/N criterion is close to the right yardstick for these receivers.
 - **Time, not distance, is what protects either receiver.** The long-term criteria allow interference for 20% of the time. A drone that transmits less than 20% of the time can't exceed them on its own, at any distance. Every cited study in this band assumes average activity of 5% or less.
 
 These are threshold distances against ITU-R sharing criteria for one drone. They aren't a finding of harmful interference as defined in 47 CFR 2.1.
@@ -43,7 +45,9 @@ These are threshold distances against ITU-R sharing criteria for one drone. They
 | --- | --- | --- |
 | Geometry | 40 km link over smooth earth (4/3 Earth), both ends 55 m above ground; the receiver points at the far end | Link length and height: modes of the CEPT data in ECC Report 327, sections 4.1.3-4.1.4 and Tables 8-9[^ecc327] (6 GHz data used as a stand-in) |
 | Frequency | 7400 MHz (inside channel 8) | Inside the Aviat WTM 4100 7 GHz tuning range, 7352-7443 MHz[^aviat] |
-| Radio | All-outdoor, mounted directly on the antenna | Aviat WTM 4100, 7 GHz (part W41-7H06-DP2)[^aviat] |
+| Radio, interference geometry | All-outdoor, mounted directly on the antenna | Aviat WTM 4100, 7 GHz (part W41-7H06-DP2)[^aviat] |
+| Radio, adaptive modulation | QPSK to 2048 QAM, 30 MHz channel; per-mode transmit power, receive threshold, and throughput | Cambium PTP 820C NTIA specification sheet, Rev08152018 (the Aviat datasheet doesn't publish per-mode thresholds)[^ptp820c] |
+| Receiver filter roll-off | 0.25 (assumed; 24 Msps in 30 MHz) | TODO: vendor value |
 | Antenna | CommScope VHLP6-7W, 1.8 m (6 ft), 7.125-8.500 GHz | CommScope datasheet[^commscope] |
 | Peak gain | 40.1 dBi (low band); 40.8 dBi (mid band, 7.813 GHz) | CommScope datasheet[^commscope] |
 | Beamwidth | 1.5° (horizontal and vertical) | CommScope datasheet[^commscope] |
@@ -171,8 +175,130 @@ What the recreation shows:
 - **The ECC Report 327 FS line-of-sight case reproduces to 1.1%.** That misses the plan's 1% check. The likely cause, not proven, is that this analysis uses P.452-18 and the report used P.452-16. The 50% and 90% clutter cases reproduce within 0.5%. The 1% and 10% cases don't, likely because of P.2108-1 against P.2108-0 (the report prints 31.6 dB at 1 km and 50% of locations; P.2108-1 gives 32.2 dB).
 - **The FSS figures reproduce only in part.** With the noise floor written as k·T0·F·B, which is how Table 14 states the FS criterion, the 9 m dish exceeds nowhere. With the receiver excess noise k·T0·(F − 1)·B, the 9 m circle and peak radii match: 34.6 m against 34 m. That suggests ECC's figure tool used excess noise; the report doesn't say so. Neither convention reproduces the 1.2 m dish or the main-beam distances. This paper uses k·T0·F·B, the physical receiver noise, for its own results.
 
+# From I/N to link performance
+
+The criteria above, and the −6 dB or −10 dB I/N criteria used in other federal studies, assume interference that acts like added Gaussian noise: a steady rise in the noise floor (1 dB at I/N = −6 dB). HRP UWB is pulsed. This section tests that assumption step by step, from I/N to what the link actually delivers.
+
+## The analysis ladder
+
+| Rung | Method | What it answers | In this paper |
+| --- | --- | --- | --- |
+| 1 | I/N against the ITU-R criterion | Does interference exceed the sharing criterion? | Link budget, Figures 1-2 |
+| 2 | Threshold degradation, 10 log10(1 + I/N) | How much fade margin does it cost? | Table below |
+| 3 | SINR against a fixed modulation | Does the link stay above its receiver threshold? | Wanted-link budget |
+| 4 | Adaptive coding and modulation (ACM) | How much throughput is lost, and for how long? | Figure 3 |
+| 5 | Is the UWB signal noise-like inside the victim receiver? | Is the I/N criterion the right yardstick? | Figure 4, panels a-b |
+| 6 | Uncoded symbol errors with the real waveform | How much worse than Gaussian noise of equal power? | Table below |
+| 7 | Forward error correction (FEC) | Does coding absorb the pulses? | Figure 4, panels c-d |
+| 8 | Availability and error performance (ITU-R P.530 fades, ITU-R F.1668 objectives) | Added outage time and errored seconds a year | Planned |
+| 9 | Aggregate drone traffic | Throughput lost over a year | Planned |
+| 10 | Hardware measurement | Measured BER, errored seconds, and ACM steps with a real 802.15.4z signal | Recommended |
+
+## Rungs 2-4: fade margin, SINR, and adaptive modulation
+
+Fixed links in this band run adaptive modulation: the radio steps down from its highest modulation as the signal fades or interference rises, trading throughput for reliability. The paper models the Cambium PTP 820C NTIA, an all-outdoor radio for the federal 7 GHz and 8 GHz bands, from its public specification sheet.[^ptp820c]
+
+**Wanted link** (40 km, 7400 MHz, CommScope VHLP6-7W at both ends, 30 MHz channel)
+
+| Mode | Transmit power | Clear-sky receive level | Threshold | Clear-sky margin | Implied C/N | Throughput |
+| --- | --- | --- | --- | --- | --- | --- |
+| QPSK | 28 dBm | -34.1 dBm | -87.0 dBm | 52.9 dB | 7.2 dB | 42 Mbit/s |
+| 8PSK | 28 dBm | -34.1 dBm | -81.5 dBm | 47.4 dB | 12.7 dB | 61 Mbit/s |
+| 16 QAM | 27 dBm | -35.1 dBm | -80.0 dBm | 44.9 dB | 14.2 dB | 86 Mbit/s |
+| 32 QAM | 26 dBm | -36.1 dBm | -76.5 dBm | 40.4 dB | 17.7 dB | 113 Mbit/s |
+| 64 QAM | 26 dBm | -36.1 dBm | -73.5 dBm | 37.4 dB | 20.7 dB | 139 Mbit/s |
+| 128 QAM | 26 dBm | -36.1 dBm | -70.5 dBm | 34.4 dB | 23.7 dB | 168 Mbit/s |
+| 256 QAM | 26 dBm | -36.1 dBm | -67.5 dBm | 31.4 dB | 26.7 dB | 193 Mbit/s |
+| 512 QAM | 24 dBm | -38.1 dBm | -65.5 dBm | 27.4 dB | 28.7 dB | 206 Mbit/s |
+| 1024 QAM strong FEC | 24 dBm | -38.1 dBm | -62.0 dBm | 23.9 dB | 32.2 dB | 224 Mbit/s |
+| 1024 QAM light FEC | 24 dBm | -38.1 dBm | -61.0 dBm | 22.9 dB | 33.2 dB | 238 Mbit/s |
+| 2048 QAM | 22 dBm | -40.1 dBm | -57.5 dBm | 17.4 dB | 36.7 dB | 260 Mbit/s |
+
+The path loss is 142.3 dB: free space (141.9 dB) plus gaseous absorption (0.44 dB, from the MATLAB `gaspl` function). The receiver noise in 30 MHz is -94.2 dBm (−109 dBm/MHz). The implied C/N in the table is each threshold minus that noise. The specification sheet doesn't state a bit error rate or whether the thresholds are typical or guaranteed.
+
+In clear sky the link runs at 2048 QAM with 17.4 dB of margin. Noise-like interference raises every threshold by 10 log10(1 + I/N): 0.04 dB at I/N = −20 dB, 1 dB at −6 dB, 3 dB at 0 dB.
+
+**What a crossing does**
+
+| Crossing | Fade | Mode without the drone | Lowest mode during the crossing | Time at a lower mode | Data lost |
+| --- | --- | --- | --- | --- | --- |
+| 80 m out | 0 dB | 2048 QAM (260 Mbit/s) | 1024 QAM light FEC | 0.35 s | 7.7 Mbit |
+| 80 m out | 20 dB | 1024 QAM light FEC (238 Mbit/s) | 32 QAM | 1.75 s | 98.8 Mbit |
+| 80 m out | 30 dB | 256 QAM (193 Mbit/s) | QPSK | 2.55 s | 160.3 Mbit |
+| 2 km out | 0 dB | 2048 QAM (260 Mbit/s) | No change | 0.00 s | 0.0 Mbit |
+| 2 km out | 20 dB | 1024 QAM light FEC (238 Mbit/s) | No change | 0.00 s | 0.0 Mbit |
+| 2 km out | 30 dB | 256 QAM (193 Mbit/s) | No change | 0.00 s | 0.0 Mbit |
+
+- A drone 80 m out, in the beam, raises the thresholds by about 19.9 dB at its peak. In clear sky the link drops one step, from 260 to 238 Mbit/s, for 0.35 s. During a 30 dB fade, it drops from 256 QAM to QPSK for 2.55 s. It never loses the link in these cases.
+- A drone 2 km out, in the beam, raises the thresholds by 0.6 dB. That changes the mode only if a fade happens to sit within 0.6 dB of a step. At the fade depths in the table, it never does.
+
+![Figure 3: A drone crossing an adaptive-modulation fixed link: margin of each mode, throughput against time, and throughput against fade depth.](figures/viz/viz13_fs_acm.png){width=6.3in}
+
+## Rungs 5-7: the pulsed nature of UWB
+
+**Rung 5: is it noise-like?** The analysis generates a full IEEE 802.15.4z HRP ranging packet with the MATLAB Communications Toolbox (`lrwpanWaveformGenerator`, BPRF mode, 62.4 MHz mean pulse repetition frequency, 20-byte payload, scrambled timestamp sequence). It shifts the packet to the victim channel and passes it through a 0.25 roll-off receive filter (the roll-off is assumed; the datasheet doesn't give it).
+
+| Receiver | Offset from the UWB center | Symbol rate | 99.99% peak-to-average, HRP | Same, Gaussian | Symbols >10 dB above the mean, HRP | Same, Gaussian | Longest run of hit symbols |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Fixed link, 7400 MHz, 30 MHz | -88 MHz | 24 Msps | 15.2 dB | 9.6 dB | 0.59% | 0.0045% | 3 |
+| FSS earth station, 7575 MHz, 25 MHz | +87 MHz | 20 Msps | 15.4 dB | 9.6 dB | 0.48% | 0.0045% | 2 |
+
+Inside both receivers, the packet has a heavier tail than Gaussian noise: the 99.99% peak-to-average ratio is about 15 dB against 9.6 dB, and 0.48-0.59% of symbols land more than 10 dB above the mean, against 0.005% for Gaussian noise. But each hit lasts at most 3 symbols. The mean pulse rate (62.4 MHz) is above the receiver bandwidth (25 MHz or 30 MHz), so the pulses mostly overlap into noise, as theory predicts;[^chiani] the spikes come from the packet's burst structure.
+
+**Rung 6: uncoded symbol errors.** With the HRP waveform and with Gaussian noise of equal mean power, the analysis runs each modulation 3 dB above its threshold C/N and finds the Gaussian I/N that gives the same symbol error rate (the noise-equivalent I/N).
+
+| Modulation | C/N | I/N | SER, HRP | SER, Gaussian | Noise-equivalent I/N of the HRP waveform | Penalty |
+| --- | --- | --- | --- | --- | --- | --- |
+| 256 QAM | 29.7 dB | -20 dB | 1.71e-03 | 1.76e-03 | -24.1 dB | Not resolved (thermal noise sets the SER) |
+| 256 QAM | 29.7 dB | -10 dB | 3.02e-03 | 2.81e-03 | -9.4 dB | +0.63 dB |
+| 256 QAM | 29.7 dB | -6 dB | 6.49e-03 | 5.51e-03 | -5.3 dB | +0.68 dB |
+| 256 QAM | 29.7 dB | 0 dB | 3.77e-02 | 3.49e-02 | 0.2 dB | +0.22 dB |
+| 1024 QAM light FEC | 36.2 dB | -20 dB | 9.31e-04 | 9.30e-04 | -19.9 dB | Not resolved (thermal noise sets the SER) |
+| 1024 QAM light FEC | 36.2 dB | -10 dB | 1.73e-03 | 1.55e-03 | -9.2 dB | +0.80 dB |
+| 1024 QAM light FEC | 36.2 dB | -6 dB | 4.19e-03 | 3.20e-03 | -5.1 dB | +0.95 dB |
+| 1024 QAM light FEC | 36.2 dB | 0 dB | 2.88e-02 | 2.53e-02 | 0.3 dB | +0.32 dB |
+| 2048 QAM | 39.7 dB | -20 dB | 3.90e-04 | 2.90e-04 | -12.8 dB | Not resolved (thermal noise sets the SER) |
+| 2048 QAM | 39.7 dB | -10 dB | 6.90e-04 | 5.80e-04 | -9.1 dB | +0.92 dB |
+| 2048 QAM | 39.7 dB | -6 dB | 2.03e-03 | 1.42e-03 | -5.1 dB | +0.92 dB |
+| 2048 QAM | 39.7 dB | 0 dB | 1.89e-02 | 1.51e-02 | 0.4 dB | +0.44 dB |
+
+At I/N of −10 dB and −6 dB, the HRP waveform causes the symbol errors of Gaussian noise 0.6-0.9 dB stronger. At I/N = 0 dB the penalty shrinks, because the interference is large enough that its mean power, not its spikes, sets the errors. At I/N = −20 dB thermal noise sets the error rate, and the run can't resolve a difference. These are uncoded symbols; the radio's FEC comes next.
+
+**Rung 7: forward error correction.** Fixed-link radios and FSS modems use FEC with interleaving. The analysis first recreates the one public measurement of pulses into a coded digital earth station receiver, NTIA TR-02-393:[^tr02393] a QPSK receiver at about 20 Msps with Viterbi decoding, Reed-Solomon coding, and interleaving. The model uses the public DVB-S chain (ETSI EN 300 421):[^dvbs] RS(204,188), a Forney interleaver (I = 12), and the rate-1/2, K = 7 convolutional code with soft-decision Viterbi decoding, at an assumed C/N of 6 dB.
+
+| One-symbol pulse every | Share of symbols hit | First post-FEC error, recreated (peak I/C) | Measured, NTIA TR-02-393 |
+| --- | --- | --- | --- |
+| 10 symbols | 10% | +7.5 dB | About +0 dB |
+| 100 symbols | 1% | +12.5 dB | About +20 dB |
+| 1000 symbols | 0.1% | No errors up to +80 dB | About +70 dB |
+
+The recreation follows the measured trend: the rarer the pulses, the higher they can be before FEC fails, and pulses on 0.1% of symbols cause no errors at any level the model reaches. The recreated thresholds are 7.5 dB higher than measured at one pulse in 10 and 7.5 dB lower at one in 100. TR-02-393 doesn't state its C/N or code rate, and its highest threshold was set by receiver overload, which the model doesn't include, so the match is in trend, not in decibels. [CONFIRM: TR-02-393 operating point.]
+
+The same chain with the HRP waveform from the FSS receiver, against Gaussian interference of equal power:
+
+Both are error-free after FEC up to I/N = +1 dB at C/N = 6 dB. At I/N = +2 dB, the post-FEC bit error rate is 8.0e-03 with the HRP waveform and 2.1e-04 with Gaussian noise: the HRP cliff comes slightly earlier, by about half a dB. Before FEC the two give nearly the same bit error rate.
+
+![Figure 4: Is HRP UWB noise-like inside the victim receivers, and does FEC help?](figures/viz/viz14_pulsed_fec.png){width=6.3in}
+
+**Does FEC help?** Yes, for the kind of pulses HRP UWB produces in these receivers. Coding spreads short bursts across many codewords, so a few hard-hit symbols cost almost nothing. Coding fails when hits are long or frequent: NTIA measured failure once more than about 5% of symbols were hit continuously. Two cautions:
+
+- **Modern LDPC decoders.** Most current FSS modems (DVB-S2) and fixed-link radios use low-density parity-check (LDPC) codes. Belief-propagation decoders that assume Gaussian noise can degrade under impulsive interference unless the receiver blanks or reweights the hit symbols.[^ldpc] The DVB-S2 LDPC run is planned (rung 7, MATLAB `dvbs2ldpc`).
+- **Unknown modems.** The X-band FSS earth stations DoW operates may use other modems. [CONFIRM: modem and FEC.]
+
+**The satellite downlink.** The FSS earth station receives a weak downlink, typically at low C/N, with long-frame FEC. That combination is the most sensitive to raised noise, and the least sensitive to short, rare spikes. NTIA's C-band measurements found that some UWB signal types act like Gaussian noise and some are more harmful, and that burst duration, burst interval, on-time, and peak-to-average ratio predict which.[^tr06437] Other measurements point the same way: in public safety radios, average UWB power in the receiver bandwidth predicted interference regardless of signal type,[^tr03402] and a generated 28 MHz QAM link showed no measurable impact from pulsed UWB radar at I/N = −20 dB.[^jrc] For the HRP packet modeled here, the I/N criterion is close to the right yardstick, and slightly optimistic for uncoded symbols.
+
+**Is −6 dB (or −20 dB) the right I/N for pulsed UWB?** For the receivers modeled here, mostly yes:
+
+- The mean pulse rate is above the receiver bandwidth, so most of the packet arrives as noise.
+- The residual spikes are short enough for FEC to absorb.
+- ITU-R and CEPT add a separate peak criterion for fixed links, I_P50/N_A50 ≤ +5 dB in 50 MHz, because the mean criterion alone doesn't cover pulses. Report ITU-R SM.2057 found that both criteria are needed.[^ecc327]
+
+The answer would differ for a narrower receiver (a few MHz), where HRP bursts resolve into separate pulses, or for a low-rate impulse radio below the receiver bandwidth.
+
 # Scope and limitations
 
+- **Generic FEC.** The FEC runs use the public DVB-S chain, not the vendor's or DoW's codes. Most current radios and FSS modems use LDPC codes, which aren't modeled yet.
+- **No hysteresis.** Adaptive-modulation switching delay and hysteresis aren't in the datasheet, so a mode change is instant in the model.
 - **One drone at a time.** The aggregate Monte Carlo analysis in the plan isn't in this revision.
 - **Co-channel only.** The drone's emission is assumed to fill the victim's reference bandwidth (both receivers here are inside channel 8). The channel 9 skirt into 7250-7737.6 MHz isn't computed.
 - **Free space and worst-case pointing.** The UWB antenna is isotropic at the limit, and the receiver points its boresight along the link or azimuth. There is no clutter or terrain shielding.
@@ -187,6 +313,10 @@ What the recreation shows:
 - The CommScope radiation pattern envelope (RPE 7081D) in machine-readable form, to replace the F.699 envelope.
 - The FSS recreation gap for the 1.2 m dish and the main-beam distances: ECC's own inputs or code, or P.452-16 and P.2108-0, would settle it.
 - Aggregate drones, the channel 9 skirt, and the U.S. allocation rows for 7125-8500 MHz (NTIA Manual, Chapter 4), as in the plan.
+
+- DVB-S2 LDPC run with the HRP waveform (MATLAB `dvbs2ldpc`), with and without blanking of hit symbols.
+- Availability and errored seconds from P.530 fade statistics and drone occupancy (rung 8), and aggregate traffic (rung 9).
+- A laboratory measurement: an 802.15.4z signal injected into a PTP 820C-class radio and an FSS modem (rung 10).
 
 # References
 
@@ -203,5 +333,13 @@ What the recreation shows:
 [^p2108]: Recommendation ITU-R P.2108-1, section 3.2; MATLAB port at https://github.com/nicklasorte/itu_p2108 of the NTIA reference implementation.
 [^commscope]: CommScope, VHLP6-7W, 1.8 m (6 ft) ValuLine High Performance Low Profile Antenna, 7.125-8.500 GHz, product datasheet (revised March 12, 2025), https://www.commscope.com/globalassets/digizuite/471785-p360-vhlp6-7w-4wh-d-external.pdf; radiation pattern envelope RPE 7081D, https://Commscope.com/globalassets/digizuite/46707-7081d-pdf.pdf.
 [^aviat]: Aviat Networks, WTM 4000 all-outdoor radio datasheet (ANSI), https://aviat-store.aviatnetworks.com/amfile/file/download/file/299/product/15240; WTM 4100 7 GHz model W41-7H06-DP2, https://aviat-store.aviatnetworks.com/W41-7H06-DP2.
+[^ptp820c]: Cambium Networks, NTIA PTP 820C Specification Sheet, Rev08152018, transmit power, receive sensitivity (30 MHz), and Ethernet throughput tables, https://www.cambiumnetworks.com/wp-content/uploads/2017/05/PTP-820C-NTIA-FIPS-Jan-2019.pdf.
+[^tr02393]: F. H. Sanders, *Measurements of Pulsed Co-Channel Interference in a 4-GHz Digital Earth Station Receiver*, NTIA Report TR-02-393 (May 2002), https://its.ntia.gov/publications/download/TR-02-393.pdf.
+[^tr06437]: M. Cotton, R. Achatz, J. Wepman, and R. Dalke, *Interference Potential of Ultrawideband Signals, Part 3: Measurement of Ultrawideband Interference to C-Band Satellite Digital Television Receivers*, NTIA Report TR-06-437 (February 2006), https://its.ntia.gov/publications/download/06-437.pdf; Part 1, NTIA Report TR-05-419 (February 2005), https://its.ntia.gov/publications/download/TR-05-419.pdf.
+[^ldpc]: Belief-propagation decoding in impulsive interference: A. Savard et al., PIMRC 2018 and WCNC 2019, https://pro.univ-lille.fr/fileadmin/user_upload/pages_pros/anne_savard/publi/pimrc_2018.pdf; *An optimized initialization for LDPC decoding over GF(q) in impulsive noise environments*, PLOS One (2021), https://doi.org/10.1371/journal.pone.0250930.
+[^tr03402]: NTIA Report TR-03-402, UWB interference to public safety P25 and analog radios (June 2003), https://its.ntia.gov/publications/download/TR-03-402.pdf.
+[^jrc]: D. Fuehrer, E. Cano-Pons, and J. Fortuny-Guasch, *Interference from Low-Duty Cycle 26 GHz Automotive Short Range Radar (SRR)*, European Commission Joint Research Centre, EUR 24833 EN (2011), https://core.ac.uk/download/38621443.pdf.
+[^chiani]: M. Chiani and A. Giorgetti, "Coexistence between UWB and narrow-band wireless communication systems," *Proceedings of the IEEE*, vol. 97, no. 2, pp. 231-254 (2009), doi:10.1109/JPROC.2008.2008778.
+[^dvbs]: ETSI EN 300 421, *Digital Video Broadcasting (DVB); Framing structure, channel coding and modulation for 11/12 GHz satellite services* (DVB-S).
 
 DRAFT//PRE-DECISIONAL
