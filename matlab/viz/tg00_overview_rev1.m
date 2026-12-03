@@ -27,7 +27,7 @@ for q = 1:2
     yline(ax, -20, '--', 'I/N -20 dB', 'Color', c.text, 'FontName', c.font, 'FontSize', 9, 'LabelHorizontalAlignment', 'right');
     set(ax, 'XScale', 'log', 'XTick', [0.03 0.1 0.3 1 3 10 30], 'XTickLabel', {'0.03', '0.1', '0.3', '1', '3', '10', '30'});
     xlim(ax, [0.03 35]); ylim(ax, [-90 0]);
-    L = A(A.criterion == "Long-term" & A.receiver == rxs(q), :);
+    L = A(A.criterion == "Long-term" & A.receiver == rxs(q) & A.propagation == "ITM", :);
     short = replace(replace(replace(L.population, "Handheld outdoors, 7/km^2", "Handheld"), "Indoor, 500/km^2, traditional", "Indoor, traditional"), ...
         "Indoor, 500/km^2, 50/50 mix", "Indoor, 50/50 mix");
     L.lbl = short + replace(replace(L.short_path_rule, "none", ", no clutter < 0.25 km"), "hold", ", 0.25 km held");
