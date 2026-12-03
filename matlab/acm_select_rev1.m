@@ -34,7 +34,7 @@ arguments
 end
 n_mode = numel(radio.mode);
 rise = 10 * log10(1 + 10.^(in_dB / 10));
-grid = zeros(size(fade_dB + in_dB));
+grid = zeros(size(fade_dB)) + zeros(size(in_dB));   % implicit-expansion size of the two inputs
 idx = zeros(size(grid));
 margin = NaN(size(grid));
 for k = 1:n_mode
