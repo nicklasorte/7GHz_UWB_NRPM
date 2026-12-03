@@ -75,32 +75,32 @@ disp(M);
 %% Figure
 fig = figure('Visible', 'off', 'Units', 'inches', 'Position', [0 0 11 8.5], 'Color', 'w');
 % (a) clear-sky margin of each mode
-ax1 = axes(fig, 'Position', [0.07 0.15 0.27 0.55]); hold(ax1, 'on');
+ax1 = axes(fig, 'Position', [0.16 0.15 0.20 0.55]); hold(ax1, 'on');
 nm = numel(radio.mode);
 barh(ax1, 1:nm, budget.clear_sky_margin_dB, 0.6, 'FaceColor', c.context, 'EdgeColor', 'none');
 barh(ax1, nm, budget.clear_sky_margin_dB(nm), 0.6, 'FaceColor', c.accent, 'EdgeColor', 'none');
 rise = 10 * log10(1 + 10.^(max(in_t, [], 2) / 10));
 for k = 1:2
     xline(ax1, rise(k), '--', 'Color', c.text, 'LineWidth', 1.2);
-    text(ax1, rise(k) + 0.6, 0.6 + 0.9 * (k - 1), sprintf('Drone %s: %.1f dB', lab(k), rise(k)), ...
+    text(ax1, rise(k) + 0.6, nm + 0.45 - 0.9 * (k - 1), sprintf('Drone %s: %.1f dB', lab(k), rise(k)), ...
         'FontName', c.font, 'FontSize', 8.5, 'Color', c.text, 'FontWeight', 'bold');
 end
 set(ax1, 'YTick', 1:nm, 'YTickLabel', radio.mode, 'FontName', c.font, 'FontSize', 8.5, 'XColor', c.text, 'YColor', c.text);
-xlim(ax1, [0 56]); ylim(ax1, [0 nm + 0.7]);
+xlim(ax1, [0 56]); ylim(ax1, [0 nm + 1.2]);
 xlabel(ax1, 'Clear-sky margin above the threshold (dB)');
 title(ax1, '(a) Margin of each mode; the drone raises every threshold', 'FontWeight', 'normal', 'FontSize', 10);
 box(ax1, 'off');
 % (b) throughput against time, 80 m crossing
-ax2 = axes(fig, 'Position', [0.42 0.15 0.25 0.55]); hold(ax2, 'on');
+ax2 = axes(fig, 'Position', [0.44 0.15 0.23 0.55]); hold(ax2, 'on');
 show = [0 20 30];
 cols = [c.accent; c.text; c.alert];
 for f = 1:numel(show)
     r_t = acm_select_rev1(radio, path_gain, show(f), in_t(1, :));
     stairs(ax2, t, r_t.throughput_Mbps, '-', 'Color', cols(f, :), 'LineWidth', 1.8);
-    text(ax2, 13, r_t.throughput_Mbps(1) + 6, sprintf('%d dB fade', show(f)), 'FontName', c.font, ...
+    text(ax2, 0.8, r_t.throughput_Mbps(1) + 8, sprintf('%d dB fade', show(f)), 'FontName', c.font, ...
         'FontSize', 8.5, 'Color', cols(f, :), 'FontWeight', 'bold');
 end
-xlim(ax2, [-15 30]); ylim(ax2, [0 280]);
+xlim(ax2, [-3 3]); ylim(ax2, [0 280]);
 xlabel(ax2, 'Time from the beam centre (s)'); ylabel(ax2, 'Throughput (Mbit/s)');
 title(ax2, '(b) Drone 80 m out crosses the beam', 'FontWeight', 'normal', 'FontSize', 10);
 set(ax2, 'FontName', c.font, 'FontSize', 9, 'XColor', c.text, 'YColor', c.text); box(ax2, 'off');
@@ -115,8 +115,8 @@ for k = 1:2
     stairs(ax3, fd, rk.throughput_Mbps, '-', 'Color', col_c(k, :), 'LineWidth', 1.6);
 end
 text(ax3, 1, 272, 'No drone', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.context, 'FontWeight', 'bold');
-text(ax3, 20, 35, 'Drone 80 m out', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.accent, 'FontWeight', 'bold');
-text(ax3, 30, 160, sprintf('Drone 2 km out\n(on the no-drone line)'), 'FontName', c.font, 'FontSize', 8.5, 'Color', c.text, 'FontWeight', 'bold');
+text(ax3, 1, 120, 'Drone 80 m out', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.accent, 'FontWeight', 'bold');
+text(ax3, 38, 200, sprintf('Drone 2 km out\n(on the no-drone line)'), 'FontName', c.font, 'FontSize', 8.5, 'Color', c.text, 'FontWeight', 'bold');
 xlim(ax3, [0 60]); ylim(ax3, [0 280]);
 xlabel(ax3, 'Fade depth (dB)'); ylabel(ax3, 'Throughput (Mbit/s)');
 title(ax3, '(c) Throughput at peak interference', 'FontWeight', 'normal', 'FontSize', 10);
