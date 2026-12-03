@@ -1,0 +1,5 @@
+in_dB,ser_real,ser_gauss,noise_equiv_in_dB,penalty_dB,waveform
+-10,0.001617,0.00155,-9.68859649122807,0.311403508771928,"Aggregate, least noise-like 97.5th-percentile realization"
+-6,0.003462,0.003201,-5.70918367346939,0.290816326530612,"Aggregate, least noise-like 97.5th-percentile realization"
+-10,0.001756,0.00155,-9.12012987012987,0.879870129870129,"One device (same seed set)"
+-6,0.00424,0.003201,-5.01136363636364,0.988636363636363,"One device (same seed set)"
