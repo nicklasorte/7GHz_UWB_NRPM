@@ -1,6 +1,6 @@
 %EXAMPLE_GROUND_FIGURES_REV1 Data for the ten step-by-step figures of the terrestrial UWB working paper.
 %   Writes docs/dow_results/ground_fig/*.csv for matlab/viz/tg01-tg10
-%   (plan_terrestrial_figures_rev1.md):
+%   (plan_terrestrial_figures_rev0.md):
 %     tg_gain.csv         receiver gain toward a 1.5 m device (step 2)
 %     tg_loss.csv         ITM over flat terrain against free space (step 3)
 %     tg_clutter.csv      P.2108 loss by distance and location % (step 4)
