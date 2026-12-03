@@ -107,7 +107,7 @@ writetable(vertcat(rows{:}), fullfile(out, 'tg_budget.csv'));
 %% step 7: plan view, one outdoor device, clutter 50%, no clutter below 0.25 km, ITM 20%
 span = [10 2];
 for q = 1:2
-    g1 = linspace(-span(q), span(q), 161);
+    g1 = linspace(-span(q), span(q), 160);                        % even count: no point at the receiver itself
     [X, Y] = meshgrid(g1, g1);
     o = ground_victim_interference_rev1(rx(q), X, Y);
     writetable(table(X(:), Y(:), o.in_dB(:), 'VariableNames', {'x_km', 'y_km', 'IN_dB'}), fullfile(out, "tg_map_" + rx(q) + ".csv"));
