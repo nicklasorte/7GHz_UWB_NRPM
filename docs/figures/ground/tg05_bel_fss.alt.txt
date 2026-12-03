@@ -1,0 +1,1 @@
+Cumulative distributions of building entry loss at 7575 MHz. Medians at 0 degrees: 17.1 dB traditional and 32.9 dB thermally efficient.

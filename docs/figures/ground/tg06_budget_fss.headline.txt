@@ -1,0 +1,1 @@
+One outdoor device 1 km out gives I/N = -62.2 dB at the FSS earth station, 42 dB below the -20 dB criterion; clutter is the term that keeps it low

@@ -1,0 +1,1 @@
+Waterfall from EIRP through feeder loss, antenna gain, basic loss, clutter, and building loss to the interference level, against the noise line, for the FSS earth station. Outdoor I/N -62.2 dB; indoor -79.6 dB.

@@ -1,0 +1,1 @@
+Over flat terrain, ITM equals free space out to 26 km for the fixed link, then adds loss toward the 35.6 km radio horizon

@@ -1,0 +1,1 @@
+Clutter loss against distance at three location percentages, 7400 MHz. Median 32.2 dB at 1 km and 21.2 dB at 0.25 km; undefined below 0.25 km.

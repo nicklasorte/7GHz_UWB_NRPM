@@ -1,0 +1,1 @@
+Over flat terrain, ITM equals free space out to 14 km for the FSS earth station, then adds loss toward the 25.7 km radio horizon

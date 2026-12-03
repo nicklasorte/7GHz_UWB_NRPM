@@ -1,0 +1,1 @@
+A ground device always sits below the FSS dish's beam; one 200 m out is 16.7° off the dish axis

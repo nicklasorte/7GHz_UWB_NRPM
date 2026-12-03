@@ -1,0 +1,1 @@
+Waterfall from EIRP through feeder loss, antenna gain, basic loss, clutter, and building loss to the interference level, against the noise line, for the fixed link. Outdoor I/N -50.5 dB; indoor -68.1 dB.

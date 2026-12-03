@@ -1,0 +1,1 @@
+Plan-view map of single-device I/N around the FSS earth station. One outdoor device reaches the FSS earth station's -20 dB long-term criterion only within 164 m, where no clutter loss applies.
