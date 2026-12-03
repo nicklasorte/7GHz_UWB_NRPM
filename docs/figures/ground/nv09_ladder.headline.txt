@@ -1,1 +1,1 @@
-Starting from the most cautious case, the satellite dish's worst case falls from -15.7 dB to -41.7 dB as each assumption is made more realistic, 22 dB below the limit
+The satellite dish's worst case falls from -15.7 dB to -32.4 dB, 12 dB under the limit, as three cautious assumptions are relaxed, and to -41.7 dB if the densities count all devices

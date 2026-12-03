@@ -1,1 +1,1 @@
-Ground UWB devices are under the limit in 12 of 14 checks; the rest depend on assuming nothing blocks devices within 250 m
+Ground UWB devices are under the limit in 12 of 14 checks; the other 2 depend on assuming nothing blocks devices within 250 m
