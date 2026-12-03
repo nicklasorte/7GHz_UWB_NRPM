@@ -51,6 +51,9 @@ p.fss.el_deg = 10;                  % ECC Report 327 sec. 5.3.1.1 (10 deg uptilt
 p.fss.n_dBm_MHz = -174 + 60 + p.fss.nf_dB;   % k T0 F B in 1 MHz (the physical receiver noise)
 p.fss.in_long_dB = -20;             % ITU-R S.1432-1 recommends 4 (1% for all other sources); ECC Report 327 sec. 5.3.1.1
 p.fss.in_short_dB = -1.33;          % ECC Report 327 Table 38, 0.005% of time (ECC choice, not an ITU-R Recommendation)
+p.fss.in_long2_dB = -10.5;          % 20% of time (80%), as specified by Nick on 2026-12-03 [CONFIRM: source document]
+p.fss.in_short2_dB = -6;            % 0.03% of time (99.97%), as specified by Nick on 2026-12-03 [CONFIRM: source document]
+p.fss.pct_short2 = 0.03;            % percent of time for in_short2_dB
 p.fss.pct_short = 0.005;
 
 %% Geometry
