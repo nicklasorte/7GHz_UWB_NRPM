@@ -1,0 +1,29 @@
+basis,receiver,criterion,criterion_IN_dB,time_pct,short_path_rule,worst_population,worst_p97_5_IN_dB,margin_dB
+"ECC 327, U.S. rules",fs,"Long-term, F.758",-20,20,none,handheld,-25.6711682918778,5.67116829187778
+"ECC 327, U.S. rules",fs,"Long-term, F.758",-20,20,hold,handheld,-40.5389768310408,20.5389768310408
+"ECC 327, U.S. rules",fs,"Short-term, ECC 251",19,0.00045,none,handheld,-18.3592710219159,37.3592710219159
+"ECC 327, U.S. rules",fs,"Short-term, ECC 251",19,0.00045,hold,handheld,-32.8881178944386,51.8881178944386
+"ECC 327, U.S. rules",fs,"Short-term, ECC 327",19,4.5e-05,none,handheld,-18.3576907067493,37.3576907067493
+"ECC 327, U.S. rules",fs,"Short-term, ECC 327",19,4.5e-05,hold,handheld,-32.8435065362287,51.8435065362287
+"ECC 327, U.S. rules",fss,"Long-term, S.1432",-20,20,none,handheld,-22.0279189976714,2.02791899767143
+"ECC 327, U.S. rules",fss,"Long-term, S.1432",-20,20,hold,handheld,-40.727964784468,20.727964784468
+"ECC 327, U.S. rules",fss,"Long-term, -10.5 dB",-10.5,20,none,handheld,-22.0279189976714,11.5279189976714
+"ECC 327, U.S. rules",fss,"Long-term, -10.5 dB",-10.5,20,hold,handheld,-40.727964784468,30.227964784468
+"ECC 327, U.S. rules",fss,"Short-term, -6 dB",-6,0.03,none,handheld,-14.727775178003,8.72777517800305
+"ECC 327, U.S. rules",fss,"Short-term, -6 dB",-6,0.03,hold,handheld,-33.4173169171249,27.4173169171249
+"ECC 327, U.S. rules",fss,"Short-term, ECC 327",-1.33,0.005,none,handheld,-14.7277256442843,13.3977256442843
+"ECC 327, U.S. rules",fss,"Short-term, ECC 327",-1.33,0.005,hold,handheld,-33.4136555818623,32.0836555818623
+"ECC 327 x2, uneven channels",fs,"Long-term, F.758",-20,20,none,handheld,-24.5850917859697,4.58509178596971
+"ECC 327 x2, uneven channels",fs,"Long-term, F.758",-20,20,hold,handheld,-37.9166046921707,17.9166046921707
+"ECC 327 x2, uneven channels",fs,"Short-term, ECC 251",19,0.00045,none,handheld,-17.266577375259,36.266577375259
+"ECC 327 x2, uneven channels",fs,"Short-term, ECC 251",19,0.00045,hold,handheld,-30.2343586254735,49.2343586254735
+"ECC 327 x2, uneven channels",fs,"Short-term, ECC 327",19,4.5e-05,none,handheld,-17.2641202241595,36.2641202241595
+"ECC 327 x2, uneven channels",fs,"Short-term, ECC 327",19,4.5e-05,hold,handheld,-30.1859505731283,49.1859505731283
+"ECC 327 x2, uneven channels",fss,"Long-term, S.1432",-20,20,none,handheld,-21.1027761062689,1.10277610626886
+"ECC 327 x2, uneven channels",fss,"Long-term, S.1432",-20,20,hold,handheld,-38.0898726618188,18.0898726618188
+"ECC 327 x2, uneven channels",fss,"Long-term, -10.5 dB",-10.5,20,none,handheld,-21.1027761062689,10.6027761062689
+"ECC 327 x2, uneven channels",fss,"Long-term, -10.5 dB",-10.5,20,hold,handheld,-38.0898726618188,27.5898726618188
+"ECC 327 x2, uneven channels",fss,"Short-term, -6 dB",-6,0.03,none,handheld,-13.8025436316774,7.80254363167743
+"ECC 327 x2, uneven channels",fss,"Short-term, -6 dB",-6,0.03,hold,handheld,-30.7782703830283,24.7782703830283
+"ECC 327 x2, uneven channels",fss,"Short-term, ECC 327",-1.33,0.005,none,handheld,-13.8024635649312,12.4724635649312
+"ECC 327 x2, uneven channels",fss,"Short-term, ECC 327",-1.33,0.005,hold,handheld,-30.7742814597091,29.4442814597091
