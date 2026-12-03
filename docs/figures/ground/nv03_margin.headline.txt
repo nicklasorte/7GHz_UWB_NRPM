@@ -1,0 +1,1 @@
+Ground devices stay under 6 of 7 limits even with the most cautious assumption; the exception, the dish's -20 dB everyday limit, has 9.5 dB of room once nearby buildings count

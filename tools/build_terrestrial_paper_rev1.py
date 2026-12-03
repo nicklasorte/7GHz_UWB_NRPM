@@ -75,6 +75,12 @@ for ch, tag in (("Base", "BASE"), ("0.25 km clutter loss held", "HOLD"), ("Densi
                 ("Measured device EIRP (-0.54 dB)", "EIRP"), ("Monte Carlo boundary at 10 km", "MC10"), ("Second random seed", "SEED")):
     for rx in ("fs", "fss"):
         vals[f"{rx}_{tag}"] = mm(sens[(rx, ch)]) if tag == "BASE" else f"{d(rx, ch):+.1f}".replace("-", "−")
+import glob, os
+for hf in glob.glob("docs/figures/ground/nv*.headline.txt"):
+    stem = os.path.basename(hf).split(".")[0]
+    h = open(hf).read().strip()
+    h = re.sub(r"(?<![\w.])-(?=\d)", "\u2212", h)
+    vals["HL_" + stem.upper()] = h[0].upper() + h[1:] + "."
 out = tpl
 for k, v in vals.items():
     out = out.replace("{" + k + "}", v)

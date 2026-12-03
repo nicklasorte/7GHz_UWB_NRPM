@@ -1,0 +1,1 @@
+Bars of noise-floor rise. The -20 dB limit itself is a 0.04 dB rise; the worst ground case at the satellite dish is 0.12 dB; the -6 dB limit is 0.97 dB.

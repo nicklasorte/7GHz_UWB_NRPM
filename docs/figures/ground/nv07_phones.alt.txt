@@ -1,0 +1,1 @@
+Log-log lines of phones needed against distance. At 1 km: 1,100 for the fixed link and 17,000 for the satellite dish.

@@ -1,0 +1,11 @@
+receiver,step,assumption,median_IN_dB,p97_5_IN_dB,criterion_IN_dB
+fs,1,"Most conservative: no clutter within 250 m, all devices active, traditional buildings, EIRP at the limit",-22.2548301179433,-20.0255062128984,-20
+fs,2,"Hold the 0.25 km clutter loss",-27.9584360478495,-27.1804014637128,-20
+fs,3,"Add a 50/50 mix of thermally efficient buildings",-30.5208715131233,-29.5187659370846,-20
+fs,4,"Use measured device EIRP (-0.54 dB)",-31.0608715131233,-30.0587659370846,-20
+fs,5,"Count densities as totals at 5% activity",-44.4210428304189,-41.3393276476422,-20
+fss,1,"Most conservative: no clutter within 250 m, all devices active, traditional buildings, EIRP at the limit",-18.497283670509,-15.6828464506336,-20
+fss,2,"Hold the 0.25 km clutter loss",-33.8928990691818,-29.469581610512,-20
+fss,3,"Add a 50/50 mix of thermally efficient buildings",-36.5476239403483,-31.8241295080676,-20
+fss,4,"Use measured device EIRP (-0.54 dB)",-37.0876239403483,-32.3641295080676,-20
+fss,5,"Count densities as totals at 5% activity",-52.6726189162887,-41.6856820290588,-20

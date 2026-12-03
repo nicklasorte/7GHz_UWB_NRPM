@@ -13,9 +13,9 @@ This paper explains, step by step, what UWB devices on the ground do to the two 
 **Result:**
 
 - **One device in the open.** A phone 1 km out on a receiver's azimuth gives I/N = −50.5 dB at the fixed link and −62.2 dB at the FSS earth station (Figure 6). Clutter does most of the work.
-- **Fixed link, in aggregate.** Every short-term criterion is met by at least 31.6 dB. The long-term criterion is met by every population except indoor devices with no clutter loss within 250 m, which sit at the criterion (Figure 9).
-- **FSS earth station, in aggregate.** Every short-term criterion is met, including I/N −6 dB at 0.03% of the time (2.4 dB margin), and so is the −10.5 dB long-term criterion (5.2 dB margin). The −20 dB long-term criterion is exceeded by up to 4.3 dB, but only if devices within 250 m of the dish get no clutter loss.
-- **Two assumptions decide the answer (Figure 10).** Holding the 0.25 km clutter loss lowers the FSS worst case by 13.8 dB, and every criterion at both receivers is then met with at least 7.2 dB to spare. Counting the device densities as totals at 5% activity, not as active devices, lowers it by 8.5 dB.
+- **Fixed link, in aggregate.** Every short-term criterion is met by at least 31.6 dB. The long-term criterion is met by every population except indoor devices with no clutter loss within 250 m, which sit at the criterion (Figures 9 and 10).
+- **FSS earth station, in aggregate.** Every short-term criterion is met, including I/N −6 dB at 0.03% of the time (2.4 dB margin), and so is the −10.5 dB long-term criterion (5.2 dB margin). The −20 dB long-term criterion is exceeded by up to 4.3 dB, but only if devices within 250 m of the dish get no clutter loss (Figures 11 to 13).
+- **Two assumptions decide the answer (Figure 14).** Holding the 0.25 km clutter loss lowers the FSS worst case by 13.8 dB, and every criterion at both receivers is then met with at least 7.2 dB to spare. Counting the device densities as totals at 5% activity, not as active devices, lowers it by 8.5 dB.
 - **What it means for drones.** Under the conservative short-path rule, ground devices already use most of the long-term allowance at both receivers. Drone UWB should be judged against what remains.
 
 These are comparisons with ITU-R and ECC sharing criteria. They aren't a finding of harmful interference as defined in 47 CFR 2.1.
@@ -140,7 +140,17 @@ Under the no-clutter rule, indoor devices within 250 m give 75% of the aggregate
 
 # Step 9: the aggregate against every criterion
 
-![Figure 9: Aggregate I/N over location realizations against the criteria.](figures/ground/tg09_cdf.png){width=6.3in}
+Each receiver and criterion gets its own figure. Solid lines assume no clutter loss within 250 m; dashed lines hold the 0.25 km loss. The headline of each figure states the verdict for the worst population.
+
+![Figure 9: Fixed link, long-term criterion (I/N −20 dB, 20% of time).](figures/ground/tg09a_fs_long.png){width=6.3in}
+
+![Figure 10: Fixed link, short-term criterion (I/N +19 dB, 0.000045% of time, in-packet power).](figures/ground/tg09b_fs_short.png){width=6.3in}
+
+![Figure 11: FSS earth station, long-term criteria (I/N −20 dB and −10.5 dB, 20% of time).](figures/ground/tg09c_fss_long.png){width=6.3in}
+
+![Figure 12: FSS earth station, short-term criterion (I/N −6 dB, 0.03% of time, in-packet power).](figures/ground/tg09d_fss_short_6.png){width=6.3in}
+
+![Figure 13: FSS earth station, short-term criterion (I/N −1.33 dB, 0.005% of time, in-packet power).](figures/ground/tg09e_fss_short_133.png){width=6.3in}
 
 Long-term aggregate I/N, median and upper end (97.5th percentile over 1,000 location realizations):
 
@@ -169,7 +179,7 @@ The ITM estimate and the free-space bound differ by at most 0.3 dB on every shor
 
 # Step 10: what moves the result
 
-![Figure 10: One-at-a-time sensitivity of the worst cases, and the margin to each criterion.](figures/ground/tg10_verdict.png){width=6.3in}
+![Figure 14: One-at-a-time sensitivity of the worst cases, and the margin to each criterion.](figures/ground/tg10_verdict.png){width=6.3in}
 
 Changes to the upper long-term aggregate for indoor traditional devices with no clutter loss inside 0.25 km:
 
@@ -185,6 +195,55 @@ Changes to the upper long-term aggregate for indoor traditional devices with no 
 
 The last two rows show the run's own noise, about ±0.3 dB. The fixed link's indoor case is therefore at the criterion, not clearly above or below it.
 
+# Plain-language views
+
+The ten figures in this section restate the results for readers who aren't engineers, and each one is built to stand alone as a slide. They use the same result files as Steps 1 to 10. Each headline is computed from the data, so it changes if the results change. The figures use four plain terms:
+
+- **Everyday limit:** a long-term criterion, which interference may exceed no more than 20% of the time.
+- **Rare-peak limit:** a short-term criterion, which applies to a tiny fraction of the time at full in-packet power.
+- **Cautious:** no clutter loss for devices within 250 m of the receiver.
+- **Buildings counted:** the 0.25 km clutter loss held for devices closer than 250 m.
+
+![Figure 15: How close one phone must be to reach the everyday limit.](figures/ground/nv01_distance.png){width=6.3in}
+
+**Figure 15 takeaway:** One phone can only reach the everyday limit if it is in the open and close: 7.4 km on the fixed link's path, 185 m from the dish.
+
+![Figure 16: What weakens one phone's signal on the way to the fixed link.](figures/ground/nv02_weaker.png){width=6.3in}
+
+**Figure 16 takeaway:** Buildings and trees alone make a phone's signal 1,600 times weaker before it reaches the fixed link.
+
+![Figure 17: Room left under every limit, under both short-path assumptions.](figures/ground/nv03_margin.png){width=6.3in}
+
+**Figure 17 takeaway:** Ground devices stay under 6 of 7 limits even with the most cautious assumption; the exception, the dish's −20 dB everyday limit, has 9.5 dB of room once nearby buildings count.
+
+![Figure 18: How much the worst case raises each receiver's noise floor.](figures/ground/nv04_noise.png){width=6.3in}
+
+**Figure 18 takeaway:** Even the worst ground case raises the satellite dish's noise floor by 0.12 dB, about 3%, for 20% of the time.
+
+![Figure 19: Share of 1,000 neighborhood layouts that go over the everyday limit.](figures/ground/nv05_share.png){width=6.3in}
+
+**Figure 19 takeaway:** In 8 of 12 cases, none of 1,000 neighborhood layouts goes over the everyday limit; every case that does go over assumes no clutter loss within 250 m.
+
+![Figure 20: Where the interference comes from, by distance from the receiver.](figures/ground/nv06_where.png){width=6.3in}
+
+**Figure 20 takeaway:** At the satellite dish, devices within 250 m make up 99% of the indoor-device interference under the cautious assumption; the question is what is next door, not what is across town.
+
+![Figure 21: How many phones it would take to reach the everyday limit.](figures/ground/nv07_phones.png){width=6.3in}
+
+**Figure 21 takeaway:** It would take about 1,100 phones transmitting at once, all 1 km from the fixed link on its path, to reach its everyday limit, and about 17,000 for the satellite dish.
+
+![Figure 22: A phone on the ground compared with a drone at the same distance.](figures/ground/nv08_drone.png){width=6.3in}
+
+**Figure 22 takeaway:** At 2 km a drone flying in the fixed link's beam is 42 dB stronger at the fixed link than a phone on the ground at the same distance.
+
+![Figure 23: The worst case as cautious assumptions are relaxed one at a time.](figures/ground/nv09_ladder.png){width=6.3in}
+
+**Figure 23 takeaway:** The satellite dish's worst case falls from −15.7 dB to −32.4 dB, 12 dB under the limit, as three cautious assumptions are relaxed, and to −41.7 dB if the densities count all devices.
+
+![Figure 24: Scorecard of every limit under both short-path assumptions.](figures/ground/nv10_scorecard.png){width=6.3in}
+
+**Figure 24 takeaway:** Ground UWB devices are under the limit in 12 of 14 checks; the other 2 depend on assuming nothing blocks devices within 250 m.
+
 # What this means
 
 - Under the conservative short-path rule, ground UWB devices legal today use most of the long-term allowance at both receivers, and they can exceed the FSS earth station's −20 dB criterion. They meet the −10.5 dB long-term criterion and every short-term criterion.
@@ -194,7 +253,7 @@ The last two rows show the run's own noise, about ±0.3 dB. The fixed link's ind
 # Scope and limitations
 
 - **Flat terrain.** Real terrain can give a nearby device a clear path. A device 30 m up with line of sight reaches −20 dB out to 7.7 km at the fixed link (DoW working paper, terrestrial section).
-- **Densities.** Treated as active devices. If they count all devices, results fall by about 13 dB at 5% activity.
+- **Densities.** Treated as active devices. If they count all devices at 5% activity, the FSS worst case falls by 8.5 dB (Figure 23).
 - **Short paths.** P.2108 isn't defined below 0.25 km; the two rules bracket the answer.
 - **Antenna near field.** Far-field gain is used everywhere; inside 160 m of the fixed-link dish it's an upper bound.
 - **No body loss.** Handheld devices have no body loss, which is conservative.
@@ -209,7 +268,7 @@ The last two rows show the run's own noise, about ±0.3 dB. The fixed link's ind
 
 # References
 
-- Code: `matlab/ground_path_loss_rev1.m`, `ground_victim_interference_rev1.m`, `ground_aggregate_rev1.m`, `example_ground_figures_rev1.m`, and `matlab/viz/tg01`-`tg10` in nicklasorte/7GHz_UWB_NRPM. This paper is generated from the result files by `tools/build_terrestrial_paper_rev1.py`.
+- Code: `matlab/ground_path_loss_rev1.m`, `ground_victim_interference_rev1.m`, `ground_aggregate_rev1.m`, `example_ground_figures_rev1.m`, `example_ground_plain_data_rev1.m`, and `matlab/viz/tg01`-`tg10` and `nv01`-`nv10` in nicklasorte/7GHz_UWB_NRPM. This paper is generated from the result files by `tools/build_terrestrial_paper_rev1.py`.
 - Data: `docs/dow_results/ground_fig/`.
 
 [^cfr519]: 47 CFR 15.519, technical requirements for hand-held UWB systems, https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-F/section-15.519.

@@ -1,0 +1,1 @@
+Cumulative distributions of aggregate I/N for three populations under two short-path rules, with criterion lines. Fixed link, short-term (0.000045% of time, in-packet power): every case is below the criterion, by at least 31.6 dB with no clutter loss within 250 m and 38.1 dB with the 0.25 km loss held.
