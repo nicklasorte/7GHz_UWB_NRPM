@@ -1,1 +1,0 @@
-Two panels of gain against distance. The fixed link reaches its main beam toward ground devices on its azimuth beyond 3.6 km; 90 degrees off, it stays in the far sidelobes. The FSS dish gives ground devices at most 12.0 dBi.
