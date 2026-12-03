@@ -2,7 +2,7 @@
 %   Computed here at each receiver's frequency with bel_itu_p2109_rev1
 %   (nicklasorte/BEL_itu_p2109); tg_bel.csv holds 7.4 GHz only.
 [c, p, ~, out_dir] = tg_setup_rev1();
-root = string(fileparts(fileparts(fileparts(mfilename('fullpath')))));
+root = string(fileparts(fileparts(fileparts(fileparts(mfilename('fullpath'))))));   % folder holding the sibling clones
 ground_uwb_deps_rev1(root, false, false, true);
 rx = ["fs", "fss"]; nml = ["fixed link", "FSS earth station"]; fr = [p.fs.f_MHz p.fss.f_MHz];
 pb = (0.01:0.01:0.99)';

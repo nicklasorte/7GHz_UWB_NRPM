@@ -2,7 +2,7 @@
 %   Computed here at each receiver's frequency with p2108_terrestrial_rev1
 %   (nicklasorte/itu_p2108); tg_clutter.csv holds 7.4 GHz only.
 [c, p, ~, out_dir] = tg_setup_rev1();
-root = string(fileparts(fileparts(fileparts(mfilename('fullpath')))));
+root = string(fileparts(fileparts(fileparts(fileparts(mfilename('fullpath'))))));   % folder holding the sibling clones
 ground_uwb_deps_rev1(root, false, true, false);
 rx = ["fs", "fss"]; nml = ["fixed link", "FSS earth station"]; fr = [p.fs.f_MHz p.fss.f_MHz];
 d = logspace(log10(0.03), log10(40), 200)'; pl = [5 50 95]; cl = [c.context; c.accent; c.text];
