@@ -25,8 +25,8 @@ semilogy(ax1, A.level_dB_re_mean, A.apd_gaussian, '-', 'Color', c.context, 'Line
 semilogy(ax1, A.level_dB_re_mean, A.apd_fixed_link, '-', 'Color', c.accent, 'LineWidth', 1.8);
 semilogy(ax1, A.level_dB_re_mean, A.apd_fss, '--', 'Color', c.text, 'LineWidth', 1.4);
 set(ax1, 'YScale', 'log'); xlim(ax1, [-10 20]); ylim(ax1, [1e-5 1]);
-text(ax1, 9.8, 2e-5, 'Gaussian noise', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.context, 'FontWeight', 'bold');
-text(ax1, 11, 1.5e-3, sprintf('HRP packet, fixed link\n(%.1f dB peak-to-average at 99.99%%)', R.papr_9999_dB(1)), ...
+text(ax1, 11.2, 4e-5, 'Gaussian noise', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.context, 'FontWeight', 'bold');
+text(ax1, 3, 3e-4, sprintf('HRP packet: fixed link (solid), FSS (dashed)\n%.1f dB peak-to-average at 99.99%%', R.papr_9999_dB(1)), ...
     'FontName', c.font, 'FontSize', 8.5, 'Color', c.accent, 'FontWeight', 'bold');
 xlabel(ax1, 'Instantaneous power above the in-packet mean (dB)'); ylabel(ax1, 'Share of time exceeded');
 title(ax1, '(a) Amplitude probability distribution in the receiver', 'FontWeight', 'normal', 'FontSize', 10);
@@ -40,12 +40,21 @@ text(ax2, 2, 12.5, sprintf('10 dB above the mean: %.2f%% of symbols, at most %d 
 xlim(ax2, [0 max(E.t_us)]); ylim(ax2, [-30 20]);
 xlabel(ax2, 'Time in the packet (\mus)'); ylabel(ax2, 'Power above the mean (dB)');
 title(ax2, sprintf('(b) One %.0f \\mus ranging packet in a 30 MHz fixed-link receiver', R.packet_us(1)), 'FontWeight', 'normal', 'FontSize', 10);
+text(ax2, 5, -26, 'Preamble', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.text);
+text(ax2, 70, -26, 'Timestamp sequence', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.text);
+text(ax2, 124, -26, 'Header and payload', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.text);
 set(ax2, 'FontName', c.font, 'FontSize', 9, 'XColor', c.text, 'YColor', c.text); box(ax2, 'off');
 % (c) Sanders recreation
 ax3 = axes(fig, 'Position', [0.07 0.10 0.38 0.24]); hold(ax3, 'on');
 semilogx(ax3, C.pri_symbols, C.published_threshold_dB, 's', 'MarkerSize', 9, 'MarkerFaceColor', c.context, 'MarkerEdgeColor', c.context);
 semilogx(ax3, C.pri_symbols, C.threshold_peak_IC_dB, 'o-', 'MarkerSize', 7, 'Color', c.accent, 'MarkerFaceColor', c.accent, 'LineWidth', 1.5);
-set(ax3, 'XScale', 'log'); xlim(ax3, [5 2000]); ylim(ax3, [-10 90]);
+none = isnan(C.threshold_peak_IC_dB);
+plot(ax3, C.pri_symbols(none), 80 * ones(nnz(none), 1), '^', 'MarkerSize', 8, 'Color', c.accent, 'MarkerFaceColor', c.accent);
+if any(none)
+    text(ax3, C.pri_symbols(find(none, 1)) * 0.55, 87, 'No errors up to +80 dB', 'FontName', c.font, 'FontSize', 8.5, ...
+        'Color', c.accent, 'FontWeight', 'bold', 'HorizontalAlignment', 'right');
+end
+set(ax3, 'XScale', 'log'); xlim(ax3, [5 2000]); ylim(ax3, [-10 95]);
 text(ax3, 12, 75, 'Gray: measured, NTIA TR-02-393', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.context, 'FontWeight', 'bold');
 text(ax3, 12, 64, 'Blue: recreated, DVB-S FEC chain', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.accent, 'FontWeight', 'bold');
 xlabel(ax3, 'One-symbol pulse every N symbols'); ylabel(ax3, 'Peak I/C at first error (dB)');
