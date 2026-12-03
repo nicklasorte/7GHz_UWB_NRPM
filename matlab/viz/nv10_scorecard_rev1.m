@@ -16,9 +16,13 @@ for k = 1:height(C)
     pr = "ITM, 20% of time"; if C.time_pct(k) ~= 20, pr = "ITM, " + string(C.time_pct(k)) + "% of time, in-packet"; end
     for s = 1:2
         m = C.IN_dB(k) - tg_upper_rev1(D, C.receiver(k), pr, rules(s));
-        if m >= 0.3, col = c.accent; t = sprintf('Under by %.1f dB', m); npass = npass + 1;
-        elseif m > -0.3, col = c.context; t = 'At the limit';
-        else, col = c.alert; t = sprintf('Over by %.1f dB', -m); end
+        if m >= 0.3
+            col = c.accent; t = sprintf('Under by %.1f dB', m); npass = npass + 1;
+        elseif m > -0.3
+            col = c.context; t = 'At the limit';
+        else
+            col = c.alert; t = sprintf('Over by %.1f dB', -m);
+        end
         rectangle(ax, 'Position', [xc(s) - 1.4 y - 0.38 2.8 0.76], 'FaceColor', col, 'EdgeColor', 'w', 'Curvature', 0.15);
         text(ax, xc(s), y, t, 'HorizontalAlignment', 'center', 'FontName', c.font, 'FontSize', 11, 'Color', 'w', 'FontWeight', 'bold');
     end
