@@ -55,15 +55,15 @@ for q = 1:numel(rates)
         r = ldpc_pulsed_dvbs2_rev1(cases(k).interf, esn0, in_lev, rate = rates(q), n_frames = n_fr, ...
             noise_est = cases(k).est, blank_dB = cases(k).blank);
         r.rate = repmat(rates(q), height(r), 1);
-        r.case = repmat(cases(k).label, height(r), 1);
+        r.scenario = repmat(cases(k).label, height(r), 1);
         rows{end + 1, 1} = r; %#ok<SAGROW> eight runs
         jf = find(r.fer > 0, 1, 'first');
         f_in = NaN; if ~isempty(jf), f_in = r.level_dB(jf); end
-        fail{end + 1, 1} = table(rates(q), cases(k).label, f_in, 'VariableNames', {'rate', 'case', 'first_failing_IN_dB'}); %#ok<SAGROW>
+        fail{end + 1, 1} = table(rates(q), cases(k).label, f_in, 'VariableNames', {'rate', 'scenario', 'first_failing_IN_dB'}); %#ok<SAGROW>
     end
 end
 TB = vertcat(rows{:});
-TB = movevars(TB, {'rate', 'case'}, 'Before', 1);
+TB = movevars(TB, {'rate', 'scenario'}, 'Before', 1);
 writetable(TB, fullfile(out_dir, 'ldpc_hrp_vs_gauss.csv'));
 F = vertcat(fail{:});
 % Gaussian prediction: fails where Es/(N+I) falls below the Table 13 threshold
@@ -85,7 +85,7 @@ for k = 1:numel(pri)
         jf = find(r.fer > 0, 1, 'first');
         t1 = NaN; if ~isempty(jf), t1 = r.level_dB(jf); end
         rows{end + 1, 1} = table(pri(k), 100 / pri(k), pc(m).label, t1, any(r.fer(jf:end) == 0), ...
-            'VariableNames', {'pri_symbols', 'share_symbols_hit_pct', 'case', 'first_failing_peak_IC_dB', 'recovers_at_higher_level'}); %#ok<SAGROW>
+            'VariableNames', {'pri_symbols', 'share_symbols_hit_pct', 'scenario', 'first_failing_peak_IC_dB', 'recovers_at_higher_level'}); %#ok<SAGROW>
     end
 end
 TC = vertcat(rows{:});

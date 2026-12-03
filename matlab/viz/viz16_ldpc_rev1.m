@@ -27,10 +27,10 @@ pos = [0.07 0.15 0.25 0.55; 0.39 0.15 0.25 0.55];
 for q = 1:2
     ax = axes(fig, 'Position', pos(q, :)); hold(ax, 'on');
     for k = 1:numel(cases)
-        s = B(B.rate == rates(q) & B.case == cases(k), :);
+        s = B(B.rate == rates(q) & B.scenario == cases(k), :);
         plot(ax, s.level_dB, s.fer, sty(k), 'Color', cols(k, :), 'LineWidth', 1.8 + 0.8 * (k == 1));
     end
-    g = F.gaussian_prediction_IN_dB(F.rate == rates(q) & F.case == cases(1));
+    g = F.gaussian_prediction_IN_dB(F.rate == rates(q) & F.scenario == cases(1));
     xline(ax, g, ':', 'Color', c.text);
     text(ax, g - 0.2, 0.55, sprintf('Gaussian\nprediction\n%+.1f dB', g), 'FontName', c.font, 'FontSize', 8, ...
         'Color', c.text, 'HorizontalAlignment', 'right');
@@ -53,7 +53,7 @@ mk = ["o", "s", "d", "^", "v"];
 series = zeros(numel(pri), 5);
 for k = 1:numel(pri)
     for m = 1:3
-        series(k, m) = C.first_failing_peak_IC_dB(C.pri_symbols == pri(k) & C.case == pc(m));
+        series(k, m) = C.first_failing_peak_IC_dB(C.pri_symbols == pri(k) & C.scenario == pc(m));
     end
     series(k, 4) = dv.threshold_peak_IC_dB(dv.pri_symbols == pri(k));
     series(k, 5) = dv.published_threshold_dB(dv.pri_symbols == pri(k));
@@ -79,7 +79,7 @@ end
 set(ax3, 'FontName', c.font, 'FontSize', 9, 'XColor', c.text, 'YColor', c.text); box(ax3, 'off');
 
 f12 = F(F.rate == "1/2", :);
-pick = @(cs) f12.first_failing_IN_dB(f12.case == cs);
+pick = @(cs) f12.first_failing_IN_dB(f12.scenario == cs);
 viz_page_rev1(fig, ...
     sprintf("DVB-S2 LDPC fails at the same I/N for the HRP packet as for Gaussian noise (%+.0f dB at QPSK 1/2); rare strong pulses break it from %+.0f dB unless the receiver blanks them", ...
         pick(cases(2)), series(3, 1)), ...
