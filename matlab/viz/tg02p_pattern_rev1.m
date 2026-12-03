@@ -21,7 +21,7 @@ for q = 1:2
     semilogx(ax, phi, gp{q}, '-', 'Color', c.accent, 'LineWidth', 2.2);
     p90 = G.(rx(q) + "_phi_90deg"); g90 = G.(rx(q) + "_gain_dBi_90deg");
     plot(ax, median(p90), median(g90), 'o', 'MarkerFaceColor', c.context, 'MarkerEdgeColor', 'w', 'MarkerSize', 9);
-    text(ax, median(p90) * 0.55, median(g90) + 4, sprintf('Devices 90%s off azimuth', char(176)), 'FontName', c.font, 'FontSize', 10, 'Color', c.context, 'FontWeight', 'bold', 'HorizontalAlignment', 'right');
+    text(ax, median(p90) * 0.85, median(g90) - 5, sprintf('Devices 90%s off azimuth', char(176)), 'FontName', c.font, 'FontSize', 10, 'Color', c.context, 'FontWeight', 'bold', 'HorizontalAlignment', 'right');
     text(ax, sqrt(min(pa) * max(pa)), 46, 'Angles to devices on the azimuth, 30 m to 40 km', 'FontName', c.font, 'FontSize', 10, 'Color', c.text, 'HorizontalAlignment', 'center');
     set(ax, 'XScale', 'log', 'XTick', [0.01 0.1 1 10 90 180], 'XTickLabel', {'0.01', '0.1', '1', '10', '90', '180'});
     xlim(ax, [0.01 180]); ylim(ax, [-20 50]);

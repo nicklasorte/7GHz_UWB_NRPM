@@ -21,9 +21,10 @@ text(ax, 1, 40, sprintf('Blue: worst ground case, rare peak (I/N %.1f dB)', A.IN
 xlim(ax, [0 50]); ylim(ax, [0 280]);
 ax2 = tg_axes_rev1(fig, [0.57 0.15 0.40 0.52], c, '(b) Throughput lost, by case', 'Fade depth (dB)', 'Throughput lost (Mbit/s)');
 cl = [c.alert; c.context; c.text; c.accent];
-for k = [4 1]
+lw = [3.5 0 0 1.4];
+for k = [1 4]                                                     % everyday case wide underneath, rare peak thin on top
     loss = S.no_interference_Mbps - S.(sprintf('case%d_Mbps', k));
-    stem(ax2, S.fade_dB(loss > 0), loss(loss > 0), 'Color', cl(k, :), 'Marker', 'none', 'LineWidth', 1.6);
+    stem(ax2, S.fade_dB(loss > 0), loss(loss > 0), 'Color', cl(k, :), 'Marker', 'none', 'LineWidth', lw(k));
 end
 text(ax2, 1, 42, sprintf('Rare peak (I/N %.1f dB): a step down in %.1f%% of fade depths', A.IN_dB(4), 100 * A.share_of_fades_0_40dB_with_a_step_down(4)), 'FontName', c.font, 'FontSize', 9.5, 'Color', c.accent, 'FontWeight', 'bold');
 text(ax2, 1, 37, sprintf('Everyday upper (I/N %.1f dB): %.1f%% of fade depths', A.IN_dB(1), 100 * A.share_of_fades_0_40dB_with_a_step_down(1)), 'FontName', c.font, 'FontSize', 9.5, 'Color', c.alert, 'FontWeight', 'bold');

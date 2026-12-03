@@ -20,7 +20,7 @@ for q = 1:2
     for k = 1:numel(cases)
         s = S(S.receiver == rxs(q) & S.scenario == cases(k), :);
         semilogx(ax, s.distance_km, s.IN_on_azimuth_dB, sty(k), 'Color', cols(k, :), 'LineWidth', 2);
-        yk = -52 - 7 * (k - 1);                                   % key block, lower left
+        yk = -70 - 5.5 * (k - 1);                                 % key block, lower left, below the curves
         semilogx(ax, [0.035 0.06], [yk yk], sty(k), 'Color', cols(k, :), 'LineWidth', 2);
         text(ax, 0.065, yk, lab(k), 'FontName', c.font, 'FontSize', 9.5, 'Color', cols(k, :), 'FontWeight', 'bold');
     end
@@ -43,7 +43,9 @@ for q = 1:2
     dnc = Dd.farthest_km_at_or_above(Dd.receiver == rxs(q) & Dd.scenario == "No clutter" & Dd.criterion == "Long-term");
     w = max(L.ci_high_dB); wh = max(L.ci_high_dB(L.short_path_rule == "hold"));
     if dnc >= 1, dtxt = sprintf("%.1f km", dnc); else, dtxt = sprintf("%.0f m", 1000 * dnc); end
-    if w >= -20
+    if abs(w + 20) < 0.3                                          % within the run's +/-0.3 dB noise
+        hl = sprintf("Without clutter one device reaches the %s's -20 dB criterion out to %s; in aggregate the worst case sits at the criterion (%.1f dB), and %.1f dB once the 0.25 km clutter loss is held", nml(q), dtxt, w, wh);
+    elseif w >= -20
         hl = sprintf("Without clutter one device reaches the %s's -20 dB criterion out to %s; in aggregate the worst case reaches %.1f dB, and %.1f dB once the 0.25 km clutter loss is held", nml(q), dtxt, w, wh);
     else
         hl = sprintf("Without clutter one device reaches the %s's -20 dB criterion out to %s; in aggregate every case stays below it, at worst %.1f dB", nml(q), dtxt, w);
