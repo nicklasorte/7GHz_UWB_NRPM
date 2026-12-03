@@ -1,0 +1,1 @@
+With no clutter loss inside 0.25 km, devices within 250 m give 99% of the indoor aggregate at the FSS earth station; with the 0.25 km loss held, devices within 5 km give 95%

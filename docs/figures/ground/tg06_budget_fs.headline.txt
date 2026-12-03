@@ -1,0 +1,1 @@
+One outdoor device 1 km out gives I/N = -50.5 dB at the fixed link, 30 dB below the -20 dB criterion; clutter is the term that keeps it low

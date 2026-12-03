@@ -1,0 +1,1 @@
+With clutter, one outdoor device never reaches the fixed link's -20 dB long-term criterion; the peak is -27.2 dB

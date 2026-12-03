@@ -1,1 +1,0 @@
-Cumulative share of the mean aggregate against radius. With no clutter loss inside 0.25 km, the nearest devices dominate (75 and 99 percent); with the 0.25 km loss held, the contribution spreads out to several kilometres.

@@ -1,0 +1,1 @@
+Ground devices cost the fixed link a modulation step only when a fade sits within 0.04 dB of a boundary: 0.9% of fade depths at the everyday worst case, an average of 0.18 Mbit/s

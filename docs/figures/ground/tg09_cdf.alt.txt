@@ -1,1 +1,0 @@
-Four panels of cumulative distributions of aggregate I/N against criteria lines. At the FSS earth station under the no-clutter rule, the upper 2.5 percent reaches -15.7 dB, above the -20 dB criterion and below -10.5 dB. Short-term criteria are met in every case.

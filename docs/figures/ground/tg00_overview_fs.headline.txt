@@ -1,0 +1,1 @@
+Without clutter one device reaches the fixed link's -20 dB criterion out to 7.4 km; in aggregate the worst case sits at the criterion (-20.0 dB), and -27.2 dB once the 0.25 km clutter loss is held

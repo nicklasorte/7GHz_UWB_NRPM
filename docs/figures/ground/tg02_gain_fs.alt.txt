@@ -1,0 +1,1 @@
+Gain against distance for the fixed link, on its azimuth and 90 degrees off. On its azimuth the fixed link points almost straight at ground devices beyond 3.6 km; 90° off, they sit in its far sidelobes.

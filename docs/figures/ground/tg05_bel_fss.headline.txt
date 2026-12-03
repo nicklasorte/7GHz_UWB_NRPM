@@ -1,0 +1,1 @@
+Indoor devices lose a median 17 dB getting out of a traditional building and 33 dB from a thermally efficient one at the FSS earth station's frequency, with a wide spread

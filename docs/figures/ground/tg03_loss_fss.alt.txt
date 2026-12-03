@@ -1,0 +1,1 @@
+Two panels for the FSS earth station. (a) Loss against distance for free space and ITM at 50, 20, and 0.005 percent of time. (b) ITM minus free space: zero to 14 km, then rising past the radio horizon at 25.7 km.

@@ -1,0 +1,1 @@
+Clutter takes 32 dB off a ground device's signal 1 km from the fixed link (50% of locations); inside 0.25 km nothing is defined, and the rule choice is worth 21 dB

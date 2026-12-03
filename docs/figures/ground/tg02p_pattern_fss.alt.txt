@@ -1,0 +1,1 @@
+Gain against off-axis angle for the FSS earth station. Devices on the FSS dish's azimuth sit at least 10° off its axis, in the sidelobes: at most 12.0 dBi, 19.5 dB below the peak.

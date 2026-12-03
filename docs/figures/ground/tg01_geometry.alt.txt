@@ -1,1 +1,0 @@
-Two side views. (a) The fixed link's beam slopes down toward a 1.5 m device and contains it beyond 3.5 km. (b) The FSS dish points 10 degrees up from 25 m; a device 200 m out is 16.7 degrees off the dish axis.

@@ -1,0 +1,6 @@
+scenario,IN_dB,threshold_rise_dB,share_of_fades_0_40dB_with_a_step_down,max_throughput_loss_Mbps,mean_throughput_loss_0_40dB_Mbps,mode_0dB_without,mode_0dB_with,mode_20dB_without,mode_20dB_with,mode_30dB_without,mode_30dB_with
+"Long-term upper, no clutter < 0.25 km",-20.0255062128983,0.0429619338928125,0.00873907615480649,29,0.183520599250936,2048 QAM,2048 QAM,1024 QAM light FEC,1024 QAM light FEC,256 QAM,256 QAM
+"Long-term upper, 0.25 km loss held",-27.1804014637127,0.00830479390048568,0,0,0,2048 QAM,2048 QAM,1024 QAM light FEC,1024 QAM light FEC,256 QAM,256 QAM
+"Long-term upper, ECC 327 densities",-25.6711682918778,0.0117511343865585,0,0,0,2048 QAM,2048 QAM,1024 QAM light FEC,1024 QAM light FEC,256 QAM,256 QAM
+"Short-term upper (in-packet), no clutter < 0.25 km",-12.5539980565467,0.234743967506982,0.034956304619226,29,0.734082397003745,2048 QAM,2048 QAM,1024 QAM light FEC,1024 QAM light FEC,256 QAM,256 QAM
+"Long-term median, no clutter < 0.25 km",-22.2548301179433,0.0257639510360854,0,0,0,2048 QAM,2048 QAM,1024 QAM light FEC,1024 QAM light FEC,256 QAM,256 QAM

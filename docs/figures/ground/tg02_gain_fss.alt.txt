@@ -1,0 +1,1 @@
+Gain against distance for the FSS earth station, on its azimuth and 90 degrees off. The FSS dish gives a ground device at most 12.0 dBi, 19.5 dB below its 31.5 dBi peak.

@@ -1,0 +1,1 @@
+At the fixed link, the worst-case aggregate is close to noise: rare peaks 10.8 dB above the mean, against 15.1 dB for one device and 9.6 dB for Gaussian noise
