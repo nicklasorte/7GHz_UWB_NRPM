@@ -47,7 +47,7 @@ arguments
     opts.re_km (1,1) double = 6371
     opts.dep_root (1,1) string = string(fileparts(fileparts(fileparts(mfilename('fullpath')))))
 end
-load_deps(opts.dep_root, opts.model, opts.clutter, opts.building ~= "");
+ground_uwb_deps_rev1(opts.dep_root, opts.model == "itm", opts.clutter, opts.building ~= "");
 m = max([numel(d_km), numel(loc_pct), numel(opts.bel_p)]);       % scalar inputs broadcast to the longest column
 if any([numel(d_km), numel(loc_pct), numel(opts.bel_p)] ~= 1 & [numel(d_km), numel(loc_pct), numel(opts.bel_p)] ~= m)
     error('ground_path_loss_rev1:size', 'd_km, loc_pct, and bel_p must be scalars or columns of one length.');
@@ -102,20 +102,3 @@ info = struct('floor_binds', floor_binds, 'itm_used', itm_used, 'tail_cautions',
     'clutter_dB', clut, 'building_dB', bel, 'free_space_dB', L_fs);
 end
 
-function load_deps(root, model, clutter, building)
-%LOAD_DEPS Put the sibling-clone dependencies on the path; error naming the repo if one is missing.
-need = {};
-if model == "itm", need(end + 1, :) = {'itm_p2p_rev1', 'matlab_itm', ''}; end
-if clutter, need(end + 1, :) = {'p2108_terrestrial_rev1', 'itu_p2108', 'src'}; end
-if building, need(end + 1, :) = {'bel_itu_p2109_rev1', 'BEL_itu_p2109', ''}; end
-for k = 1:size(need, 1)
-    if isempty(which(need{k, 1}))
-        folder = fullfile(root, need{k, 2}, need{k, 3});
-        if ~isfolder(folder)
-            error('ground_path_loss_rev1:dependency', '%s not on the path and %s not found. Clone github.com/nicklasorte/%s next to this repo.', ...
-                need{k, 1}, folder, need{k, 2});
-        end
-        addpath(folder);
-    end
-end
-end

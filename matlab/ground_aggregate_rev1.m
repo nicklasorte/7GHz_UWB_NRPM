@@ -41,6 +41,7 @@ arguments
     opts.n_iter (1,1) double {mustBeInteger, mustBePositive} = 2000
     opts.seed (1,1) double = 1
 end
+ground_uwb_deps_rev1(string(fileparts(fileparts(fileparts(mfilename('fullpath'))))), opts.model == "itm", true, pop.building ~= "");
 p = uwb_fs_fss_params_rev1();
 if receiver == "fs", f = p.fs.f_MHz; h_rx = p.fs.h_m; else, f = p.fss.f_MHz; h_rx = p.fss.h_m; end
 % base loss table (no clutter, no building) at the shared time percentage
