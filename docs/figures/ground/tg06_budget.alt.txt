@@ -1,0 +1,1 @@
+Two waterfall charts from EIRP through feeder loss, antenna gain, basic loss, clutter, and building loss to the interference level, against the noise line. Outdoor I/N is -50.5 dB at the fixed link and -62.2 dB at the FSS earth station.

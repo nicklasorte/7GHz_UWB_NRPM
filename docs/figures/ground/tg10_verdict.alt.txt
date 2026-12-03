@@ -1,0 +1,1 @@
+Three panels. Two tornado charts of changes to the upper aggregate I/N; the short-path rule (13.8 dB lower at the FSS) and the density basis (8.5 dB lower) dominate. A dot chart of margins to each criterion for both short-path rules, with 10 and 20 dB apportionment lines.

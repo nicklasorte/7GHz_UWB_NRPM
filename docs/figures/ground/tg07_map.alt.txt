@@ -1,0 +1,1 @@
+Two plan-view maps of single-device I/N. Around the fixed link the peak is -27.2 dB, on the link azimuth close in; around the FSS earth station I/N reaches -20 dB only within 164 m of the dish.
