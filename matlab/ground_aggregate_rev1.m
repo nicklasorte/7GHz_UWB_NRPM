@@ -26,7 +26,10 @@ function out = ground_aggregate_rev1(receiver, pop, opts)
 %     The annulus grows to r_max_km; out.outer_tail_share reports the share
 %     contributed by the last 10% of radius (a check that r_max is enough).
 %   out: in_dB (n_iter-by-1), median_dB, ci95_dB, inner_dB, outer_dB,
-%   outer_tail_share, mean_devices_inner.
+%   outer_tail_share, mean_devices_inner, top_p (n_iter-by-20: the 20
+%   largest single-device shares of each realization's total, largest
+%   first), top_share (top_p(:, 1)), rest_share (1 - sum(top_p, 2): the
+%   other inner devices plus the outer annulus).
 %   Built-ins: poissrnd via the RandStream (poissrnd(lambda) with the
 %   stream's rand), griddedInterpolant, implicit expansion.
 arguments
@@ -91,12 +94,15 @@ tail_share = sum(ring(r > 0.9 * opts.r_max_km)) / outer;
 rs = RandStream('mrg32k3a', Seed = opts.seed);
 lam = pop.density_per_km2 * pi * opts.r_inner_km^2;
 inner = zeros(opts.n_iter, 1);
+n_top = 20;
+top_raw = zeros(opts.n_iter, n_top);                              % largest single-device I/N (linear) per realization
 for it = 1:opts.n_iter
     n = poissinv(rand(rs), lam);                                % Poisson count from the seeded stream
     d = opts.r_inner_km * sqrt(rand(rs, n, 1));
     a = 360 * rand(rs, n, 1);
     keep = d >= 0.02;
     d = d(keep); a = a(keep);
+    if isempty(d), continue; end                                % no device in the inner disk: inner(it) stays 0
     gi = geo(d .* sind(a), d .* cosd(a));
     L = Fb(log10(d)) + clut(d, 100 * rand(rs, numel(d), 1));
     if pop.building ~= ""
@@ -108,12 +114,18 @@ for it = 1:opts.n_iter
         bl(typ == 2) = Tb{2}(u(typ == 2), thd(typ == 2));
         L = L + bl;
     end
-    inner(it) = sum(10.^((gi.in_dB + gi.loss_dB - L) / 10));
+    pk = 10.^((gi.in_dB + gi.loss_dB - L) / 10);
+    inner(it) = sum(pk);
+    pk = sort(pk(:), 'descend');
+    m = min(n_top, numel(pk));
+    top_raw(it, 1:m) = pk(1:m).';
 end
+top_p = top_raw ./ (inner + outer);                             % share of each realization's total
+rest_share = 1 - sum(top_p, 2);
 tot = 10 * log10(inner + outer);
 out = struct('in_dB', tot, 'median_dB', median(tot), 'ci95_dB', prctile(tot, [2.5 97.5]), ...
     'inner_dB', 10 * log10(median(inner)), 'outer_dB', 10 * log10(outer), 'outer_tail_share', tail_share, ...
-    'mean_devices_inner', lam);
+    'mean_devices_inner', lam, 'top_p', top_p, 'top_share', top_p(:, 1), 'rest_share', rest_share);
 end
 
 function L = clutter_term(f_mhz, d_km, p_loc, short_rule)
