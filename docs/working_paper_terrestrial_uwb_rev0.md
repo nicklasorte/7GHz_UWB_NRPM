@@ -234,7 +234,7 @@ The ten figures in this section restate the results for readers who aren't engin
 
 ![Figure 22: A phone on the ground compared with a drone at the same distance.](figures/ground/nv08_drone.png){width=6.3in}
 
-**Figure 22 takeaway:** At 2 km a drone flying in the fixed link's beam is 42 dB stronger than a phone on the ground: the drone, not the phone, is what the limits need to manage.
+**Figure 22 takeaway:** At 2 km a drone flying in the fixed link's beam is 42 dB stronger at the fixed link than a phone on the ground at the same distance.
 
 ![Figure 23: The worst case as cautious assumptions are relaxed one at a time.](figures/ground/nv09_ladder.png){width=6.3in}
 
