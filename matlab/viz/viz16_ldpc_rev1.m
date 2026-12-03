@@ -65,13 +65,11 @@ ccol = [c.accent; c.alert; c.text; c.context; c.context];
 lsty = ["-", "-", "-", "--", ":"];
 slab = ["LDPC", "", "LDPC, blanked", "DVB-S chain (model)", "Measured (TR-02-393)"];
 top = 85;                                                  % plotted at the top: no failure up to +80 dB
-ends = zeros(1, 5);
 for m = show
     v = series(:, m); v(isnan(v)) = top;
     face = ccol(m, :); if m == 5, face = 'w'; end
     plot(ax3, 100 ./ pri, v, [char(lsty(m)) char(mk(m))], 'Color', ccol(m, :), 'MarkerFaceColor', face, ...
         'LineWidth', 1.6, 'MarkerSize', 7);
-    ends(m) = v(end);
 end
 yline(ax3, 80, ':', 'No failure up to +80 dB above this line', 'Color', c.text, 'FontName', c.font, 'FontSize', 8, ...
     'LabelVerticalAlignment', 'bottom', 'LabelHorizontalAlignment', 'left');
@@ -79,11 +77,11 @@ set(ax3, 'XScale', 'log', 'XDir', 'reverse'); xlim(ax3, [0.05 14]); ylim(ax3, [-
 set(ax3, 'XTick', [0.1 1 10], 'XTickLabel', {'0.1%', '1%', '10%'});
 xlabel(ax3, 'Share of symbols hit by a pulse'); ylabel(ax3, 'First failing peak I/C (dB)');
 title(ax3, '(c) Pulses on a share of symbols', 'FontWeight', 'normal', 'FontSize', 10);
-lbl_y = struct('m', {1, 3, 4, 5}, 'y', {ends(1) + 4, 89, 77, ends(5) - 5});   % hand-placed so labels clear each other
-for q = 1:numel(lbl_y)
-    m = lbl_y(q).m;
-    text(ax3, 0.095, lbl_y(q).y, slab(m), 'FontName', c.font, 'FontSize', 8, 'Color', ccol(m, :), ...
-        'FontWeight', 'bold', 'HorizontalAlignment', 'right');
+slab(4) = "DVB-S chain, model (dashed)"; slab(5) = "Measured, TR-02-393 (dotted)";
+for q = 1:numel(show)                                      % stacked key in the empty upper left of the panel
+    m = show(q);
+    text(ax3, 13, 74 - 6 * (q - 1), slab(m), 'FontName', c.font, 'FontSize', 8, 'Color', ccol(m, :), ...
+        'FontWeight', 'bold', 'HorizontalAlignment', 'left');
 end
 set(ax3, 'FontName', c.font, 'FontSize', 9, 'XColor', c.text, 'YColor', c.text); box(ax3, 'off');
 
