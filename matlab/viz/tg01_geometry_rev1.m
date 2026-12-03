@@ -8,17 +8,17 @@ x_in = fzero(@(x) hb(x, el_fs - half) - 1.5, [0.5 20]);           % lower half-p
 half_fss = fzero(@(t) rr_ap7_gain_rev1(t, p.fss.diam_m, p.fss.f_MHz, p.fss.g_dBi) - (p.fss.g_dBi - 3), [0.01 5]);   % -3 dB angle of the Appendix 7/8 pattern
 dep200 = atand((p.fss.h_m - 1.5) / 200);
 fig = figure('Visible', 'off', 'Units', 'inches', 'Position', [0 0 11 8.5], 'Color', 'w');
-ax = tg_axes_rev1(fig, [0.07 0.15 0.40 0.52], c, '(a) Fixed link: 55 m tower, beam along a 40 km link', 'Distance along the link (km)', 'Height above ground (m)');
-x = linspace(0, 40, 400);
+ax = tg_axes_rev1(fig, [0.07 0.15 0.40 0.52], c, '(a) Fixed link: 55 m tower, first 10 km of a 40 km link', 'Distance along the link (km)', 'Height above ground (m)');
+x = linspace(0, 10, 400);
 patch(ax, [x fliplr(x)], [hb(x, el_fs + half) fliplr(hb(x, el_fs - half))], c.accent, 'FaceAlpha', 0.15, 'EdgeColor', 'none');
 plot(ax, x, hb(x, el_fs), '-', 'Color', c.accent, 'LineWidth', 1.8);
 plot(ax, [0 0], [0 p.fs.h_m], '-', 'Color', c.text, 'LineWidth', 3);
 xr = x(x >= x_in); patch(ax, [xr fliplr(xr)], [zeros(size(xr)) 3 * ones(size(xr))], c.alert, 'FaceAlpha', 0.35, 'EdgeColor', 'none');
-plot(ax, [0.6 2 x_in 12], 1.5 * ones(1, 4), 'o', 'MarkerFaceColor', c.text, 'MarkerEdgeColor', 'w', 'MarkerSize', 6);
-text(ax, x_in + 0.5, 12, sprintf('Ground devices inside the half-power beam beyond %.1f km', x_in), 'FontName', c.font, 'FontSize', 9, 'Color', c.alert, 'FontWeight', 'bold');
-text(ax, 15, hb(15, el_fs) + 10, sprintf('Beam centerline and 1.5%s beamwidth', char(176)), 'FontName', c.font, 'FontSize', 9, 'Color', c.accent, 'FontWeight', 'bold');
+plot(ax, [0.6 2 x_in 8], 1.5 * ones(1, 4), 'o', 'MarkerFaceColor', c.text, 'MarkerEdgeColor', 'w', 'MarkerSize', 6);
+text(ax, x_in + 0.2, 10, sprintf('Ground devices inside the half-power\nbeam beyond %.1f km', x_in), 'FontName', c.font, 'FontSize', 9, 'Color', c.alert, 'FontWeight', 'bold');
+text(ax, 5.5, hb(5.5, el_fs) + 18, sprintf('Beam centerline and 1.5%s beamwidth', char(176)), 'FontName', c.font, 'FontSize', 9, 'Color', c.accent, 'FontWeight', 'bold');
 text(ax, 0.8, p.fs.h_m + 4, '55 m', 'FontName', c.font, 'FontSize', 9, 'Color', c.text);
-xlim(ax, [0 40]); ylim(ax, [0 120]);
+xlim(ax, [0 10]); ylim(ax, [0 120]);
 ax2 = tg_axes_rev1(fig, [0.57 0.15 0.40 0.52], c, sprintf('(b) FSS earth station: 25 m rooftop, dish at %d%s', p.fss.el_deg, char(176)), 'Distance along the azimuth (m)', 'Height above ground (m)');
 xm = linspace(0, 1000, 300);
 patch(ax2, [xm fliplr(xm)], [p.fss.h_m + xm * tand(p.fss.el_deg + half_fss) fliplr(p.fss.h_m + xm * tand(p.fss.el_deg - half_fss))], c.accent, 'FaceAlpha', 0.15, 'EdgeColor', 'none');

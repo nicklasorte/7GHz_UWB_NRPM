@@ -16,10 +16,10 @@ for q = 1:2
         patch(ax, k + [-0.35 0.35 0.35 -0.35], [y0 y0 y1 y1], col, 'EdgeColor', 'none');
         text(ax, k, max(y0, y1) + 4, sprintf('%+.1f', steps(k)), 'HorizontalAlignment', 'center', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.text);
     end
-    patch(ax, 7 + [-0.35 0.35 0.35 -0.35], [0 0 lvl(end) lvl(end)], c.alert, 'EdgeColor', 'none');
+    patch(ax, 7 + [-0.35 0.35 0.35 -0.35], [-200 -200 lvl(end) lvl(end)], c.alert, 'EdgeColor', 'none');   % from the axis floor, so it doesn't cover the text
     yline(ax, r.N_dBm_MHz, '--', sprintf('Noise N = %.1f dBm/MHz', r.N_dBm_MHz), 'Color', c.text, 'FontName', c.font, 'FontSize', 8, 'LabelHorizontalAlignment', 'left');
     o = T(T.receiver == rx(q) & ~T.indoor, :);
-    text(ax, 4.6, -15, sprintf('Indoor: I/N = %.1f dB\nOutdoor (no building loss): I/N = %.1f dB', r.IN_dB, o.IN_dB), 'FontName', c.font, 'FontSize', 9.5, 'Color', c.alert, 'FontWeight', 'bold');
+    text(ax, 2.6, 35, sprintf('Indoor: I/N = %.1f dB\nOutdoor (no building loss): I/N = %.1f dB', r.IN_dB, o.IN_dB), 'FontName', c.font, 'FontSize', 9.5, 'Color', c.alert, 'FontWeight', 'bold');
     set(ax, 'XTick', 1:7, 'XTickLabel', labs, 'XTickLabelRotation', 30); xlim(ax, [0.4 7.6]); ylim(ax, [-200 50]);
 end
 fsr = T(T.receiver == "fs" & ~T.indoor, :); fssr = T(T.receiver == "fss" & ~T.indoor, :);

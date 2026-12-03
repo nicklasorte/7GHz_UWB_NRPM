@@ -9,7 +9,7 @@ for q = 1:2
     n = sqrt(height(M));
     X = reshape(M.x_km, n, n); Y = reshape(M.y_km, n, n); Z = reshape(M.IN_dB, n, n);
     ax = tg_axes_rev1(fig, [0.06 + 0.47 * (q - 1) 0.15 0.36 0.52], c, ttl(q), 'East (km)', 'North (km)');
-    imagesc(ax, X(1, :), Y(:, 1), Z); set(ax, 'YDir', 'normal'); colormap(ax, cm); clim(ax, [-80 0]);
+    imagesc(ax, X(1, :), Y(:, 1), Z); set(ax, 'YDir', 'normal'); colormap(ax, cm); clim(ax, [-70 -10]);
     contour(ax, X, Y, Z, [lev{q} lev{q}], 'LineColor', c.alert, 'LineWidth', 1.4);
     plot(ax, 0, 0, '^', 'MarkerFaceColor', c.text, 'MarkerEdgeColor', 'w', 'MarkerSize', 8);
     axis(ax, 'equal'); axis(ax, 'tight');
@@ -17,11 +17,12 @@ for q = 1:2
     pk = max(Z(:)); [i, j] = find(Z == pk, 1);
     text(ax, X(1, 1) + 0.04 * range(X(1, :)), Y(end, 1) - 0.06 * range(Y(:, 1)), sprintf('Peak %.1f dB at (%.2f, %.2f) km', pk, X(i, j), Y(i, j)), ...
         'FontName', c.font, 'FontSize', 8.5, 'Color', c.text, 'FontWeight', 'bold');
-    share(q) = mean(Z(:) >= lev{q}(1)); %#ok<SAGROW> fraction of the mapped area at or above the long-term criterion
+    pkv(q) = pk; %#ok<SAGROW>
+    R = hypot(X, Y); rr = R(Z >= lev{q}(1)); rmax(q) = 0; if ~isempty(rr), rmax(q) = max(rr); end %#ok<SAGROW> farthest point at or above -20 dB
 end
-viz_page_rev1(fig, sprintf("One outdoor device reaches the long-term criterion only on tiny patches: %.2f%% of the mapped area at the fixed link and %.1f%% at the FSS earth station", 100 * share(1), 100 * share(2)), ...
+viz_page_rev1(fig, sprintf("With clutter, one outdoor device never reaches the long-term criterion at the fixed link (peak %.1f dB); at the FSS earth station it does only within %.0f m, where no clutter loss applies", pkv(1), 1000 * rmax(2)), ...
     "Step 7. One device at 1.5 m, ITM at 20% of time over flat terrain, P.2108 at 50% of locations, no clutter loss inside 0.25 km. Purple contours: long-term criteria (-20 dB; FSS also -10.5 dB).", ...
     "Source: nicklasorte/7GHz_UWB_NRPM, matlab/example_ground_figures_rev1.m and matlab/viz/tg07_map_rev1.m.", ...
-    sprintf("Two plan-view maps of single-device I/N. Exceedance is confined to the area close to each receiver where no clutter loss applies: %.2f percent of the 20 km square around the fixed link and %.1f percent of the 4 km square around the FSS earth station.", 100 * share(1), 100 * share(2)), ...
+    sprintf("Two plan-view maps of single-device I/N. Around the fixed link the peak is %.1f dB, on the link azimuth close in; around the FSS earth station I/N reaches -20 dB only within %.0f m of the dish.", pkv(1), 1000 * rmax(2)), ...
     "tg07_map", out_dir);
 close(fig);

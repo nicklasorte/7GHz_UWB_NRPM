@@ -10,7 +10,7 @@ for k = 1:3
     semilogx(ax, T.distance_km, T.("loc" + pl(k) + "_none_dB"), '-', 'Color', cl(k, :), 'LineWidth', 1.8);
     semilogx(ax, T.distance_km, T.("loc" + pl(k) + "_hold_dB"), '--', 'Color', cl(k, :), 'LineWidth', 1.2);
     [~, i] = min(abs(T.distance_km - 10));
-    text(ax, 11, T.("loc" + pl(k) + "_none_dB")(i), sprintf('%d%% of locations', pl(k)), 'FontName', c.font, 'FontSize', 9, 'Color', cl(k, :), 'FontWeight', 'bold');
+    text(ax, 11, T.("loc" + pl(k) + "_none_dB")(i) + 1.6, sprintf('%d%% of locations', pl(k)), 'FontName', c.font, 'FontSize', 9, 'Color', cl(k, :), 'FontWeight', 'bold');
 end
 text(ax, 0.035, 25, 'Dashed: 0.25 km loss held. Solid: no clutter loss', 'FontName', c.font, 'FontSize', 9, 'Color', c.text);
 set(ax, 'XScale', 'log'); xlim(ax, [0.03 40]); ylim(ax, [0 50]);

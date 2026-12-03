@@ -12,12 +12,14 @@ semilogx(ax, L.distance_km, L.fs_ITM20_dB, '-', 'Color', c.accent, 'LineWidth', 
 semilogx(ax, L.distance_km, L.fs_ITM0p005_dB, '--', 'Color', c.alert, 'LineWidth', 1.4);
 xline(ax, hzn(1), ':', sprintf('Radio horizon %.1f km', hzn(1)), 'Color', c.text, 'FontName', c.font, 'FontSize', 8);
 set(ax, 'XScale', 'log'); xlim(ax, [1 60]); ylim(ax, [100 230]);
+set(ax, 'XTick', [1 2 5 10 20 50], 'XTickLabel', {'1', '2', '5', '10', '20', '50'});
 text(ax, 1.2, 214, 'Free space (gray), ITM 50% (dark), 20% (blue), 0.005% (dashed)', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.text);
 ax2 = tg_axes_rev1(fig, [0.57 0.15 0.40 0.52], c, '(b) What ITM adds over free space', 'Distance (km)', 'ITM minus free space (dB)');
 semilogx(ax2, L.distance_km, L.fs_ITM20_dB - L.fs_FS_dB, '-', 'Color', c.accent, 'LineWidth', 1.8);
 semilogx(ax2, L.distance_km, L.fss_ITM20_dB - L.fss_FS_dB, '-', 'Color', c.context, 'LineWidth', 1.8);
 xline(ax2, hzn(1), ':', 'Color', c.accent); xline(ax2, hzn(2), ':', 'Color', c.context);
 set(ax2, 'XScale', 'log'); xlim(ax2, [1 60]); ylim(ax2, [-1 60]);
+set(ax2, 'XTick', [1 2 5 10 20 50], 'XTickLabel', {'1', '2', '5', '10', '20', '50'});
 d0 = L.distance_km(find(L.fs_ITM20_dB - L.fs_FS_dB > 0.5, 1)); d1 = L.distance_km(find(L.fss_ITM20_dB - L.fss_FS_dB > 0.5, 1));
 text(ax2, 1.2, 8, sprintf('Fixed link: ITM equals free space to %.0f km', d0), 'FontName', c.font, 'FontSize', 9, 'Color', c.accent, 'FontWeight', 'bold');
 text(ax2, 1.2, 3, sprintf('FSS: ITM equals free space to %.0f km', d1), 'FontName', c.font, 'FontSize', 9, 'Color', c.context, 'FontWeight', 'bold');

@@ -18,9 +18,9 @@ for q = 1:2
         text(ax, dv(k) + sign(dv(k) + eps) * 0.5, k, sprintf('%+.1f', dv(k)), 'FontName', c.font, 'FontSize', 8, 'Color', c.text, ...
             'HorizontalAlignment', ternary_align(dv(k)));
     end
-    set(ax, 'YTick', 1:height(s), 'YTickLabel', s.change, 'YDir', 'reverse', 'FontSize', 8); xlim(ax, [-16 4]); ylim(ax, [0.4 height(s) + 0.6]);
+    set(ax, 'YTick', 1:height(s), 'YTickLabel', s.change, 'YDir', 'reverse', 'FontSize', 8); xlim(ax, [-20 4]); ylim(ax, [0.4 height(s) + 0.6]);
     xline(ax, 0, '-', 'Color', c.text);
-    text(ax, -15.5, height(s) + 0.45, sprintf('Base %.1f dB', b), 'FontName', c.font, 'FontSize', 8, 'Color', c.text, 'VerticalAlignment', 'top');
+    text(ax, -19.5, height(s) + 0.45, sprintf('Base %.1f dB', b), 'FontName', c.font, 'FontSize', 8, 'Color', c.text, 'VerticalAlignment', 'top');
 end
 % (c) margin to each criterion, worst population, by short-path rule
 ax3 = tg_axes_rev1(fig, [0.74 0.15 0.23 0.52], c, '(c) Margin to each criterion (worst case)', 'Margin (dB, positive = below)', '');
@@ -42,14 +42,14 @@ xline(ax3, 0, '-', 'Criterion', 'Color', c.text, 'FontName', c.font, 'FontSize',
 xline(ax3, 10, ':', '10 dB', 'Color', c.text, 'FontName', c.font, 'FontSize', 8, 'LabelVerticalAlignment', 'bottom');
 xline(ax3, 20, ':', '20 dB', 'Color', c.text, 'FontName', c.font, 'FontSize', 8, 'LabelVerticalAlignment', 'bottom');
 set(ax3, 'YTick', 1:height(C), 'YTickLabel', lbl, 'YDir', 'reverse', 'FontSize', 8); ylim(ax3, [0.4 height(C) + 0.6]); xlim(ax3, [-8 45]);
-text(ax3, 22, height(C) + 0.45, sprintf('Blue: no clutter < 0.25 km\nGray: 0.25 km loss held'), 'FontName', c.font, 'FontSize', 8, 'Color', c.text, 'VerticalAlignment', 'top');
+text(ax3, 26, 4.5, sprintf('Blue: no clutter\n< 0.25 km\nGray: 0.25 km\nloss held'), 'FontName', c.font, 'FontSize', 8, 'Color', c.text);
 sf = S(S.receiver == "fss", :); bf = sf.p97_5_IN_dB(sf.change == "Base");
 hf = sf.p97_5_IN_dB(sf.change == "0.25 km clutter loss held") - bf;
 df = sf.p97_5_IN_dB(sf.change == "Densities are totals at 5% activity") - bf;
-viz_page_rev1(fig, sprintf("Two assumptions decide the ground result: holding the 0.25 km clutter loss moves the FSS worst case by %.1f dB, and counting densities as totals moves it by %.1f dB", hf, df), ...
+viz_page_rev1(fig, sprintf("Two assumptions decide the ground result: holding the 0.25 km clutter loss lowers the FSS worst case by %.1f dB, and counting densities as totals lowers it by %.1f dB", -hf, -df), ...
     "Step 10. (a)-(b): one-at-a-time changes to the 97.5th-percentile long-term aggregate for indoor traditional devices with no clutter loss inside 0.25 km. (c): margin of the worst population to each criterion, both short-path rules.", ...
     "Source: nicklasorte/7GHz_UWB_NRPM, matlab/example_ground_figures_rev1.m and matlab/viz/tg10_verdict_rev1.m.", ...
-    sprintf("Three panels. Two tornado charts of changes to the upper aggregate I/N; the short-path rule (%.1f dB at the FSS) and the density basis (%.1f dB) dominate. A dot chart of margins to each criterion for both short-path rules, with 10 and 20 dB apportionment lines.", hf, df), ...
+    sprintf("Three panels. Two tornado charts of changes to the upper aggregate I/N; the short-path rule (%.1f dB lower at the FSS) and the density basis (%.1f dB lower) dominate. A dot chart of margins to each criterion for both short-path rules, with 10 and 20 dB apportionment lines.", -hf, -df), ...
     "tg10_verdict", out_dir);
 close(fig);
 

@@ -22,7 +22,8 @@ for k = 1:4
     end
     xlim(ax, [-60 25]); ylim(ax, [0 1]);
 end
-text(fig.Children(end), -58, 0.9, sprintf('Gray: handheld\nBlue: indoor, traditional\nDark: indoor, mix\nDashed: 0.25 km loss held'), 'FontName', c.font, 'FontSize', 8, 'Color', c.text);
+axk = findobj(fig, 'Type', 'axes'); axk = axk(end - 1);                 % panel (b): empty right half
+text(axk, -4, 0.45, sprintf('Gray: handheld\nBlue: indoor, trad.\nDark: indoor, mix\nDashed: 0.25 km\nloss held'), 'FontName', c.font, 'FontSize', 8, 'Color', c.text);
 L = D(D.propagation == "ITM, 20% of time" & D.receiver == "fss" & D.short_path_rule == "none", :);
 p975 = groupsummary(L, 'population', @(x) prctile(x, 97.5), 'IN_dB');
 viz_page_rev1(fig, sprintf("Only the FSS long-term criteria are at risk: the worst 2.5%% of realizations reach %.1f dB, above -20 dB but below -10.5 dB; every short-term criterion is met", max(p975{:, end})), ...
