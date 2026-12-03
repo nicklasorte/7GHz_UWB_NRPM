@@ -92,19 +92,19 @@ cols = [c.accent; c.text; c.context];
 % (a)
 ax1 = axes(fig, 'Position', [0.07 0.15 0.27 0.55]); hold(ax1, 'on');
 patch(ax1, [0.03 d_ff_m / 1000 d_ff_m / 1000 0.03], [-60 -60 40 40], c.context, 'FaceAlpha', 0.12, 'EdgeColor', 'none');
-text(ax1, 0.033, -55, sprintf('Inside %.0f m:\nupper bound', d_ff_m), 'FontName', c.font, 'FontSize', 8, 'Color', c.text);
+text(ax1, 0.15, -52, sprintf('Inside %.0f m:\nupper bound', d_ff_m), 'FontName', c.font, 'FontSize', 8, 'Color', c.text);
 for k = numel(h_paths):-1:1
     semilogx(ax1, x, in_a(k, :), '-', 'Color', cols(k, :), 'LineWidth', 1.8 + 0.6 * (k == 1));
 end
 set(ax1, 'XScale', 'log', 'XDir', 'reverse');
-yline(ax1, -20, '--', 'I/N -20 dB', 'Color', c.text, 'FontName', c.font, 'FontSize', 8, 'LabelHorizontalAlignment', 'left');
-yline(ax1, -6, ':', 'I/N -6 dB', 'Color', c.text, 'FontName', c.font, 'FontSize', 8, 'LabelHorizontalAlignment', 'left');
+yline(ax1, -20, '--', 'I/N -20 dB', 'Color', c.text, 'FontName', c.font, 'FontSize', 8, 'LabelHorizontalAlignment', 'right', 'LabelVerticalAlignment', 'bottom');
+yline(ax1, -6, ':', 'I/N -6 dB', 'Color', c.text, 'FontName', c.font, 'FontSize', 8, 'LabelHorizontalAlignment', 'right', 'LabelVerticalAlignment', 'bottom');
 r20 = M.range_m(M.path == path_lab(1) & M.event == "I/N reaches -20 dB");
 plot(ax1, r20 / 1000, -20, 'o', 'MarkerFaceColor', c.accent, 'MarkerEdgeColor', 'w', 'MarkerSize', 7);
-text(ax1, r20 / 1000 * 0.9, -16, sprintf('%.1f km', r20 / 1000), 'FontName', c.font, 'FontSize', 8.5, 'Color', c.accent, 'FontWeight', 'bold');
+text(ax1, r20 / 1000 * 0.95, -25, sprintf('%.1f km', r20 / 1000), 'FontName', c.font, 'FontSize', 8.5, 'Color', c.accent, 'FontWeight', 'bold');
 text(ax1, 0.35, 12, 'Centreline', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.accent, 'FontWeight', 'bold');
-text(ax1, 0.12, -43, '122 m', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.context, 'FontWeight', 'bold');
-text(ax1, 1.5, -30, '60 m', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.text, 'FontWeight', 'bold');
+text(ax1, 1.2, -26, '122 m', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.context, 'FontWeight', 'bold');
+text(ax1, 0.4, 6, '60 m', 'FontName', c.font, 'FontSize', 8.5, 'Color', c.text, 'FontWeight', 'bold');
 xlim(ax1, [0.03 10]); ylim(ax1, [-60 40]);
 set(ax1, 'XTick', [0.03 0.1 0.3 1 3 10], 'XTickLabel', {'0.03', '0.1', '0.3', '1', '3', '10'});
 xlabel(ax1, 'Distance from the receiver (km), flying in'); ylabel(ax1, 'I/N (dB)');
