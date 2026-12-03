@@ -42,7 +42,12 @@ L = max(L_ITM(d, time %), L_FS(d)) + L_clutter(d, location %) + L_building
 
 ## Short-term criteria (RT-01)
 
-ITM has almost no time variability on paths of a few kilometres, and the port flags percentages below about 0.1% as far in the tail (README; core line 826). So ITM isn't used for short-term criteria. The short-term level is free space plus clutter (clutter is a location statistic, independent of time), at in-packet power. **Decision (Nick, December 3, 2026): no multipath or anomalous-propagation enhancement, and no ITU-R P.2001.** The paper states that the short-term bound has no enhancement term.
+Short-term levels are computed two ways, and both are reported. **Decision (Nick, December 3, 2026): ITM may be used for short-term; no multipath or anomalous-propagation enhancement; no ITU-R P.2001.**
+
+- **ITM estimate.** ITM over flat terrain at the criterion's time percentage (0.005%, 0.00045%, 4.5×10⁻⁵%), with the free-space floor, plus clutter, at in-packet power. These percentages are in ITM's far tail: the port raises `itm:validity:Caution` below about 0.1% (README; core line 826), and every such warning is logged. On paths of a few kilometres ITM's time variability is almost zero, so the estimate there is close to the median loss.
+- **Free-space bound.** Free space plus clutter (a location statistic, independent of time), at in-packet power. With the floor, the ITM estimate can never show more interference than this bound.
+
+The paper states that neither has an enhancement term, and gives the verdict under both; a verdict that differs between them is reported as depending on the short-term propagation model.
 
 ## Clutter
 
@@ -78,7 +83,7 @@ From `plan_further_analyses_fs_fss_rev1.md`:
 
 | ID | Analysis | Method | Output |
 | --- | --- | --- | --- |
-| T1 | One device near each receiver | I/N against ground distance along the receiver's azimuth and at 90° off it, handheld and indoor (each floor), location 50% and 5%, both short-path rules, long-term (ITM) and short-term (bound) | Distance at which I/N reaches each criterion; the main-beam band (fixed link: depression under 0.75° beyond about 4.2 km, out to the 35.6 km radio horizon) reported separately (RT-11) |
+| T1 | One device near each receiver | I/N against ground distance along the receiver's azimuth and at 90° off it, handheld and indoor (each floor), location 50% and 5%, both short-path rules, long-term (ITM) and short-term (ITM estimate and free-space bound) | Distance at which I/N reaches each criterion; the main-beam band (fixed link: depression under 0.75° beyond about 4.2 km, out to the 35.6 km radio horizon) reported separately (RT-11) |
 | T2 | Aggregate of ground devices | Rings out to the horizon and beyond until a ring adds under 0.1 dB to the total. Inner rings (to 5 km): Monte Carlo with Poisson devices. Outer rings: the ITU-R SM.1757 integral (mean) method, since millions of devices make the sum converge to its mean (RT-04). | I/N at each criterion's percentile with a 95% interval |
 | T3 | Ground compared with drones | On a common propagation basis (free space plus clutter for both) and on the mixed basis (RT-08) | dB difference |
 | T4 | ITM against free space | T4a: ITM flat against free space, no clutter. T4b: free space plus P.2108 against ITM plus P.2108 (RT-07) | dB difference by distance; how often the floor binds |
