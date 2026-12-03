@@ -38,8 +38,8 @@ dd = [0.5 1 2 5 10]';
 dr = fs_drone_approach_rev1(dd, 0, NaN);
 dh = fs_drone_approach_rev1(dd, 0, p.drone.h_max_m);
 ph = ground_victim_interference_rev1("fs", dd, 0);
-pi = ground_victim_interference_rev1("fs", dd, 0, building = "traditional");
-writetable(table(dd, dr.in_dB(:), dh.in_dB(:), ph.in_dB(:), pi.in_dB(:), 'VariableNames', ...
+pin = ground_victim_interference_rev1("fs", dd, 0, building = "traditional");
+writetable(table(dd, dr.in_dB(:), dh.in_dB(:), ph.in_dB(:), pin.in_dB(:), 'VariableNames', ...
     {'distance_km', 'drone_beam_centerline_dB', 'drone_122m_dB', 'phone_outdoor_dB', 'phone_indoor_dB'}), fullfile(out, 'nv_drone.csv'));
 
 %% nv09: assumption ladder (cumulative), indoor population, long-term
